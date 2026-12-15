@@ -341,6 +341,49 @@
       color: var(--ink);
       box-shadow: 0 20px 80px #0009;
     }
+    #review {
+      font-size: 14px;
+      color: var(--lime);
+      padding: 7px 12px;
+      border: 1px solid #565b43;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    #review:hover {
+      background: #32372a;
+    }
+    #yearDialog {
+      width: min(93vw, 510px);
+      max-width: none;
+      padding: 22px;
+    }
+    #yearDialog .row {
+      margin: 0 42px 16px 0;
+      gap: 10px;
+    }
+    #yearDialog h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    #poster {
+      width: min(100%, 49vh);
+      margin: auto;
+      box-shadow: none;
+    }
+    #yearDialog p {
+      margin: 12px 0 0;
+      font-size: 13px;
+    }
+    @media (max-width: 550px) {
+      #review {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .kicker {
+        font-size: 10px;
+        letter-spacing: 0;
+      }
+    }
     dialog::backdrop {
       background: #05050abc;
       backdrop-filter: blur(6px);
@@ -503,7 +546,10 @@
       </div>
     </section>
     <section>
-      <div class="kicker" id="source"></div>
+      <div class="row">
+        <div class="kicker" id="source"></div>
+        <button id="review" data-i="review"></button>
+      </div>
       <h1 data-i="title"></h1>
       <p data-i="lede"></p>
       <div class="metric">
@@ -533,6 +579,16 @@
     </section>
   </main>
   <footer><span id="note"></span><button id="demo" data-i="demo"></button></footer>
+  <dialog id="yearDialog" aria-labelledby="yearTitle">
+    <button class="close" id="yearClose">×</button>
+    <div class="row">
+      <h2 id="yearTitle" data-i="yearTitle"></h2>
+      <select id="year"></select>
+    </div>
+    <canvas width="1080" height="1440" id="poster" role="img"></canvas>
+    <p data-i="yearHelp"></p>
+    <button id="yearSave" class="hot" data-i="yearSave"></button>
+  </dialog>
   <dialog id="dialog">
     <button class="close" id="close">×</button>
     <h2 id="subject"></h2>
@@ -547,5 +603,6 @@
   <script src="archive.js"></script>
   <script src="sound.js"></script>
   <script src="cover.js"></script>
+  <script src="recap.js"></script>
   <script src="app.js"></script>
 </html>
