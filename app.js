@@ -1,0 +1,388 @@
+const dict = {
+  en: {
+    lang: '中文',
+    guide: 'How it works',
+    load: 'Import history',
+    title: 'Your AI rhythm.',
+    lede: 'Turn your AI chat habits into 12 seconds of music. Play solo, compare months, or add a friend’s melody.',
+    total: 'Your prompts',
+    peak: 'Peak hours',
+    match: 'Rhythm overlap',
+    you: 'You',
+    friend: 'Friend',
+    past: 'Previous month',
+    solo: 'Solo',
+    duet: 'Add a friend',
+    share: 'Get my code',
+    png: 'Cover PNG ↓',
+    wav: 'Audio WAV ↓',
+    demo: 'Reset to demo ↺',
+    note: 'Offline · Local time · No uploads',
+    local: 'Imported history',
+    sample: 'Demo data',
+    all: 'All dates',
+    play: 'Play',
+    pause: 'Pause',
+    range: 'Period',
+    seek: 'Playback position',
+    close: 'Close',
+    about:
+      'Only the time of each recognized user message counts. The 12 bars are two-hour blocks in this device’s time zone. Each track is scaled to its own peak. Taller bars play higher, stronger notes. The second voice enters a quarter second later. Overlap compares the normalized bar distributions. It describes timing only. Previous month compares the selected month to its calendar predecessor and requires data for both.',
+    importHelp:
+      'Choose unzipped ChatGPT or Claude conversations JSON, or Claude Code / Codex session JSONL files. Up to 32 MiB combined. Select each file once. This replaces the current mix. All parsing stays in memory on this device.',
+    choose: 'Choose files',
+    failed: 'No supported messages. Check the export format and try again.',
+    large: 'Files exceed 32 MiB.',
+    skip: 'Skipped rows',
+    dup: 'Duplicate IDs',
+    emptyFiles: 'Files without new messages',
+    codeHelp:
+      'This code represents your 12 relative activity levels. It can reveal approximate hours of activity. It has no message text, names, dates or total counts. Only send it to someone you trust.',
+    pairHelp:
+      'Paste a friend’s PD1 code. The pink track plays their relative activity in their local time. No account or upload is needed.',
+    copy: 'Copy code',
+    apply: 'Mix tracks',
+    try: 'Use a sample partner',
+    bad: 'Invalid code. Check the full PD1 code.',
+    copied: 'Copied',
+    manual: 'Select the code and copy it manually.',
+    demoPartner: 'Demo friend',
+    sampleCode: 'Demo code',
+    busy: 'Reading files…',
+    audioFail: 'Playback unavailable. Download the WAV to listen.',
+    needMonth: 'Choose a month with data from its previous month.',
+    reset: 'Clear imported data ↺',
+  },
+  zh: {
+    lang: 'EN',
+    guide: '使用说明',
+    load: '导入记录',
+    title: '听见你的 AI 节奏',
+    lede: '把提问时段谱成 12 秒音乐。听听上个月的自己，或与朋友合奏。',
+    total: '你的提问数',
+    peak: '活跃高峰',
+    match: '节奏重合度',
+    you: '你',
+    friend: '朋友',
+    past: '上个月',
+    solo: '独奏',
+    duet: '与朋友合奏',
+    share: '我的短码',
+    png: '封面 PNG ↓',
+    wav: '音乐 WAV ↓',
+    demo: '重置示例 ↺',
+    note: '离线运行 · 本机时区 · 无上传',
+    local: '已导入记录',
+    sample: '演示数据',
+    all: '全部日期',
+    play: '播放',
+    pause: '暂停',
+    range: '统计区间',
+    seek: '播放进度',
+    close: '关闭',
+    about:
+      '只统计识别到的用户消息时间。按本机时区每两小时一组，各自按最高值缩放。柱形越高，音符越高、越响。第二声部延迟四分之一秒进入。重合度是归一化后各时段较小占比之和，只反映使用时段。选择月份且上一个自然月有数据时，可对比前后变化。',
+    importHelp:
+      '选择解压后的 ChatGPT 或 Claude 对话 JSON，也可多选 Claude Code 或 Codex 会话 JSONL，合计不超过 32 MiB。避免重复导入相同记录。新数据将替换当前曲目，文件仅在本机内存解析。',
+    choose: '选择文件',
+    failed: '未识别到有效消息，请检查文件格式。',
+    large: '文件合计超过 32 MiB。',
+    skip: '跳过的记录',
+    dup: '重复 ID',
+    emptyFiles: '无新消息的文件',
+    codeHelp:
+      '短码仅含 12 个时段的相对活跃度，可推测大致作息。不含对话正文、姓名、日期或总数。请只发给信任的人。',
+    pairHelp: '粘贴朋友的 PD1 短码，粉色声部将按对方当地时间的分布演奏。无需账号，无需上传。',
+    copy: '复制短码',
+    apply: '开始合奏',
+    try: '尝试示例搭档',
+    bad: '短码无效，请检查完整的 PD1 短码。',
+    copied: '已复制',
+    manual: '请选中短码手动复制。',
+    demoPartner: '示例搭档',
+    sampleCode: '示例短码',
+    busy: '正在读取…',
+    audioFail: '无法播放，请下载 WAV 文件试听。',
+    needMonth: '请选择上一个自然月也有数据的月份。',
+    reset: '清除导入数据 ↺',
+  },
+}
+const el = (id) => document.getElementById(id)
+let lang = navigator.language.startsWith('zh') ? 'zh' : 'en'
+const t = (k) => dict[lang][k]
+const sample = new Map([
+  ['2026-11', [6, 2, 1, 10, 51, 75, 60, 91, 76, 62, 40, 14]],
+  ['2026-12', [58, 9, 1, 2, 21, 85, 48, 89, 57, 103, 146, 97]],
+])
+const partner = Duet.quantize([10, 3, 8, 94, 118, 69, 40, 97, 80, 78, 35, 12])
+let months = sample,
+  mode = 'duet',
+  friend = partner,
+  key = '2026-12',
+  a,
+  b,
+  stats,
+  blobURL
+const music = el('music'),
+  dialog = el('dialog')
+function label(node, text) {
+  node.title = text
+  node.setAttribute('aria-label', text)
+}
+function localize() {
+  document.documentElement.lang = lang
+  document.querySelectorAll('[data-i]').forEach((n) => (n.textContent = t(n.dataset.i)))
+  for (const [id, name] of [
+    ['period', 'range'],
+    ['seek', 'seek'],
+    ['close', 'close'],
+    ['info', 'guide'],
+  ])
+    label(el(id), t(name))
+  el('demo').textContent = t(months === sample ? 'demo' : 'reset')
+  const range = el('period')
+  range.replaceChildren(new Option(t('all'), ''))
+  const dates = Array.from(months.keys()).sort().reverse()
+  for (const year of new Set(dates.map((d) => d.slice(0, 4)))) {
+    range.add(new Option(year, year))
+    dates.filter((d) => d.startsWith(year)).forEach((d) => range.add(new Option(d, d)))
+  }
+  range.value = key
+  render()
+}
+function render() {
+  music.pause()
+  const counts = Duet.aggregate(months, key)
+  a = Duet.quantize(counts)
+  const prev = key.length === 7 ? months.get(Duet.previous(key)) : null
+  if (!prev && mode === 'past') mode = 'solo'
+  b = mode === 'past' ? Duet.quantize(prev) : mode === 'duet' ? friend : null
+  el('past').disabled = !prev
+  el('past').title = prev ? '' : t('needMonth')
+  el('source').textContent = 'AI WRAPPED  /  ' + t(months === sample ? 'sample' : 'local')
+  el('note').textContent =
+    t('note') +
+    (stats
+      ? ` · ${t('skip')} ${stats.skipped} · ${t('dup')} ${stats.duplicates} · ${t('emptyFiles')} ${stats.emptyFiles}`
+      : '')
+  el('total').textContent = Duet.sum(counts).toLocaleString('en')
+  const h = counts.indexOf(Math.max(...counts)) * 2
+  const hour = (x) => ('0' + x).slice(-2)
+  el('peak').textContent = hour(h) + ':00–' + hour(h + 2) + ':00'
+  const overlap = b ? Duet.overlap(a, b) + '%' : '—'
+  el('overlap').textContent = overlap
+  el('dot').hidden = el('guest').hidden = !b
+  el('guest').textContent = t(mode === 'past' ? 'past' : friend === partner ? 'demoPartner' : 'friend')
+  el('bars').replaceChildren()
+  for (let i = 0; i < 12; i++) {
+    const column = document.createElement('div')
+    const text =
+      hour(i * 2) +
+      ':00–' +
+      hour(i * 2 + 2) +
+      ':00 · ' +
+      t('you') +
+      ' ' +
+      counts[i] +
+      ' (' +
+      a[i] +
+      '/15)' +
+      (b ? ' · ' + el('guest').textContent + ' ' + b[i] + '/15' : '')
+    label(column, text)
+    column.setAttribute('role', 'img')
+    for (const val of b ? [a[i], b[i]] : [a[i]]) {
+      const bar = document.createElement('i')
+      bar.style.height = (val * 100) / 15 + '%'
+      column.append(bar)
+    }
+    el('bars').append(column)
+  }
+  for (const name of ['solo', 'past', 'duet']) el(name).setAttribute('aria-pressed', mode === name)
+  const caption = h < 6 ? 'Night Shift' : h < 12 ? 'First Light' : h < 18 ? 'Day Drift' : 'After Hours'
+  album(
+    el('cover'),
+    a,
+    b,
+    caption,
+    b ? overlap + ' OVERLAP' : 'SOLO MIX',
+    months === sample || (mode === 'duet' && friend === partner),
+  )
+  if (blobURL) URL.revokeObjectURL(blobURL)
+  blobURL = null
+  music.removeAttribute('src')
+  music.load()
+  update(0)
+  playState()
+}
+function audio() {
+  if (!blobURL) {
+    blobURL = URL.createObjectURL(new Blob([Score.wav(Score.mix(a, b))], { type: 'audio/wav' }))
+    music.src = blobURL
+  }
+  return blobURL
+}
+function update(time) {
+  el('seek').value = time
+  el('seek').style.background = `linear-gradient(90deg,#d4fb70 ${(time / 12) * 100}%,#38383f 0)`
+  el('clock').textContent = '0:' + String(Math.floor(time)).padStart(2, '0') + ' / 0:12'
+  Array.from(el('bars').children).forEach((c, i) =>
+    c.classList.toggle('active', !music.paused && i === Math.floor(time)),
+  )
+}
+function playState() {
+  label(el('play'), t(music.paused ? 'play' : 'pause'))
+  el('play').innerHTML =
+    `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${music.paused ? 'M5 3v18l16-9Z' : 'M5 3h5v18H5zm9 0h5v18h-5Z'}"/></svg>`
+}
+el('play').onclick = async () => {
+  if (!music.paused) return music.pause()
+  audio()
+  try {
+    await music.play()
+  } catch {
+    el('note').textContent = t('audioFail')
+  }
+}
+music.onplay = music.onpause = () => {
+  playState()
+  update(music.currentTime)
+}
+music.ontimeupdate = () => update(music.currentTime)
+el('seek').oninput = (e) => {
+  const time = Number(e.target.value)
+  audio()
+  music.currentTime = time
+  update(time)
+}
+el('period').onchange = (e) => {
+  key = e.target.value
+  render()
+}
+el('lang').onclick = () => {
+  lang = lang === 'zh' ? 'en' : 'zh'
+  localize()
+}
+el('solo').onclick = el('past').onclick = (e) => {
+  mode = e.currentTarget.id
+  render()
+}
+el('demo').onclick = () => {
+  months = sample
+  key = '2026-12'
+  mode = 'duet'
+  friend = partner
+  stats = null
+  localize()
+}
+const code = el('code'),
+  ok = el('ok'),
+  feedback = el('feedback')
+function modal(subject, description, action, input = false) {
+  el('subject').textContent = t(subject)
+  el('desc').textContent = t(description)
+  el('example').hidden = true
+  code.hidden = !input
+  code.readOnly = false
+  code.value = ''
+  label(code, t(subject))
+  feedback.textContent = ''
+  ok.hidden = !action
+  ok.disabled = false
+  ok.textContent = t(action) || ''
+  dialog.showModal()
+}
+el('close').onclick = () => dialog.close()
+el('info').onclick = () => modal('guide', 'about')
+el('share').onclick = () => {
+  modal(months === sample ? 'sampleCode' : 'share', 'codeHelp', 'copy', true)
+  code.readOnly = true
+  code.value = Duet.encode(a)
+  ok.onclick = async () => {
+    code.select()
+    try {
+      await navigator.clipboard.writeText(code.value)
+      feedback.textContent = t('copied')
+    } catch {
+      feedback.textContent = t('manual')
+    }
+  }
+}
+el('duet').onclick = () => {
+  modal('duet', 'pairHelp', 'apply', true)
+  el('example').hidden = false
+  code.placeholder = 'PD1-XXXXXXXXXXXX-XX'
+  code.focus()
+  ok.onclick = () => {
+    try {
+      friend = Duet.decode(code.value)
+      mode = 'duet'
+      dialog.close()
+      render()
+    } catch {
+      feedback.textContent = t('bad')
+    }
+  }
+}
+el('example').onclick = () => {
+  friend = partner
+  mode = 'duet'
+  dialog.close()
+  render()
+}
+el('import').onclick = () => {
+  modal('load', 'importHelp', 'choose')
+  ok.onclick = () => el('files').click()
+}
+let turn = 0
+dialog.onclose = () => {
+  turn++
+  code.value = ''
+}
+el('files').onchange = async (event) => {
+  const files = Array.from(event.target.files)
+  event.target.value = ''
+  if (!files.length) return
+  if (files.reduce((s, f) => s + f.size, 0) > 32 * 1024 * 1024) {
+    feedback.textContent = t('large')
+    return
+  }
+  const request = ++turn
+  ok.disabled = true
+  feedback.textContent = t('busy')
+  const lib = Duet.library()
+  let emptyFiles = 0
+  for (const file of files) {
+    const before = Duet.sum(Duet.aggregate(lib.months))
+    try {
+      lib.ingest(await file.text())
+    } catch {}
+    if (turn !== request) return
+    if (before === Duet.sum(Duet.aggregate(lib.months))) emptyFiles++
+  }
+  ok.disabled = false
+  if (!lib.months.size) {
+    feedback.textContent = t('failed')
+    return
+  }
+  months = lib.months
+  stats = { ...lib.summary(), emptyFiles }
+  key = ''
+  mode = 'solo'
+  friend = partner
+  dialog.close()
+  localize()
+}
+function download(href, name) {
+  const link = document.createElement('a')
+  link.download = 'PromptDuet.' + name
+  link.href = href
+  link.click()
+}
+el('png').onclick = () =>
+  el('cover').toBlob((blob) => {
+    const url = URL.createObjectURL(blob)
+    download(url, 'png')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  })
+el('wav').onclick = () => download(audio(), 'wav')
+localize()

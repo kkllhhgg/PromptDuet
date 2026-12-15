@@ -1,0 +1,39 @@
+# PromptDuet
+
+**Turn the hours you talk to AI into a 12-second duet.** Play your own track, hear how it changed since last month, or exchange compact activity codes with a friend.
+
+[中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav)
+
+![Synthetic data showing two melodies over 12 time slots](docs/studio.png)
+
+## Play locally
+
+Open `index.html` from a local checkout, or run `node build.cjs` with Node 22+ and open `dist/PromptDuet.html`. The portable HTML needs no server or installation. The initial track is synthetic. Press Play, switch to Solo, then try Previous month. No account, network connection or audio packs are needed.
+
+1. Choose **Import history** and select unzipped JSON or JSONL files, up to 32 MiB combined. Only select each record once.
+2. Choose all dates, a year, or a month. Previous month requires both consecutive calendar months to be present. Review the counts and partial-import indicators. The local time zone of the device is used for all dates.
+3. **Get my code** copies your relative distribution. A friend can paste it into **Add a friend**. Swap the codes to hear the other arrangement. The overlap is symmetric, the parts are different.
+4. Export a 1350 × 1350 PNG or a 24 kHz stereo WAV loop. Reset clears the imported summary from the UI.
+
+### Data model
+
+| Example source | Accepted shape | Limits |
+|---|---|---|
+| ChatGPT | JSON array with `mapping`, `current_node`, user messages with Unix `create_time` | Counts visible branch only |
+| Claude | JSON conversations with `chat_messages`, `sender: human` and `created_at` | No inferred branch selection |
+| Codex | JSONL `event_msg` with `payload.type=user_message` and ISO timestamp | Ignores alternate response items |
+| Claude Code | JSONL `user` with user text and timestamp | Skips tool results, sidechains, compact summaries and meta flags |
+
+These are format adapters tested on synthetic examples, with no official integration. Unrecognized formats and events can be ignored. IDs are deduplicated where available. Repeated files without IDs can inflate counts. The app does not open ZIPs or scan your computer. Selected files are read into browser memory, including any text they contain. Only time buckets and import counters are used by the studio after parsing. No analytics or remote fonts.
+
+### What the numbers mean
+
+Two local hours become one second of audio. Each track has 12 counts, scaled independently to a peak of 15 and rounded. Higher values raise pitch and intensity. The second melody enters a quarter second later. Sustained chords, percussion and bass connect the notes. Cover curves are generated from the same bins. **Overlap** is the sum of pairwise minima of the two normalized distributions, rounded as a percentage. It measures similar hours, never productivity or actual simultaneous activity. Low counts can round to zero.
+
+A `PD1` code contains 12 hex digits of relative activity and a two-digit typo check. It contains no names, messages, exact dates or totals. A recipient can read your rough schedule. It is not encrypted. The audio and artwork also reflect timing. Share only with people you trust.
+
+## Verify and contribute
+
+Run `node --test test.cjs` and `node build.cjs`. Optional browser tests require Playwright and Chromium. Install with `npm install --no-save playwright` and `npx playwright install chromium` or point `CHROME_PATH` to a local Chrome executable. Run `node browser.cjs`. Test outputs live in `artifacts/`.
+
+The parsing and exchange format live in `core.js`. `sound.js` renders PCM, `cover.js` draws the sleeve, and `app.js` connects the controls. Useful first contributions include synthetic format fixtures, more accessible playback controls and original instrument presets. Never attach personal chat logs. Please describe the expected result and how you verified it. AI-assisted prototype, MIT license.

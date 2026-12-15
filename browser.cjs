@@ -1,0 +1,82 @@
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict'),
+  fs = require('node:fs'),
+  path = require('node:path')
+const { pathToFileURL } = require('node:url')
+require('./build.cjs')
+fs.mkdirSync('artifacts', { recursive: true })
+async function inspect() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+    downloadsPath: path.resolve('artifacts'),
+  })
+  try {
+    const p = await browser.newPage({ locale: 'en-US', viewport: { width: 1440, height: 900 } })
+    p.setDefaultTimeout(30000)
+    const errors = []
+    p.on('pageerror', (e) => errors.push(String(e)))
+    p.on('request', (r) => {
+      if (/^https?:/.test(r.url())) errors.push(r.url())
+    })
+    await p.goto(pathToFileURL('dist/PromptDuet.html').href)
+    await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
+    await p.click('#play')
+    await p.waitForFunction(() => document.querySelector('audio').currentTime > 0.2)
+    await p.click('#play')
+    for (const type of ['wav', 'png']) {
+      const dl = p.waitForEvent('download')
+      await p.click('#' + type)
+      const file = 'artifacts/duet.' + type
+      await (await dl).saveAs(file)
+      console.log('Saved', file)
+      const data = fs.readFileSync(file)
+      if (type === 'png') assert.equal(data.readUInt32BE(16), 1350)
+      else assert.equal(data.length, 1152044)
+    }
+    await p.click('#lang')
+    await p.screenshot({ path: 'artifacts/chinese.png', fullPage: true })
+    await p.setViewportSize({ width: 390, height: 844 })
+    await p.screenshot({ path: 'artifacts/mobile.png', fullPage: true })
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await p.click('#share')
+    const code = await p.inputValue('#code')
+    await p.click('#close')
+    await p.click('#duet')
+    await p.fill('#code', 'oops')
+    await p.click('#ok')
+    assert.ok(await p.innerText('#feedback'))
+    await p.fill('#code', code)
+    await p.click('#ok')
+    assert.equal(await p.innerText('#overlap'), '100%')
+    await p.click('#past')
+    assert.notEqual(await p.innerText('#overlap'), '100%')
+    await p.click('#import')
+    const upload = (str) =>
+      p.setInputFiles('#files', {
+        name: 'sample.jsonl',
+        mimeType: 'text/plain',
+        buffer: Buffer.from(str),
+      })
+    await upload('bad input')
+    await p.waitForFunction(() => document.querySelector('#feedback').textContent.includes('未识别'))
+    await upload(
+      JSON.stringify({
+        type: 'event_msg',
+        timestamp: '2026-10-05T02:00:00Z',
+        payload: { type: 'user_message', message: 'sensitive phrase' },
+      }),
+    )
+    await p.waitForFunction(() => document.querySelector('#total').textContent === '1')
+    assert.ok(!(await p.content()).includes('sensitive phrase'))
+    assert.deepEqual(errors, [])
+    console.log(
+      'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',
+    )
+  } finally {
+    await browser.close()
+  }
+}
+inspect().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})

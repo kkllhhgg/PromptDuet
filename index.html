@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; media-src blob:; img-src blob: data:"
+  />
+  <title>PromptDuet — AI Wrapped</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    :root {
+      color-scheme: dark;
+      --ink: #f6f3ef;
+      --lime: #d4fb70;
+      --muted: #aba9b8;
+      --line: #333339;
+      --pink: #fd96c4;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 15% 48%, #201e3022, transparent 65%), #101014;
+      color: var(--ink);
+      font:
+        16px/1.5 'Segoe UI',
+        Arial,
+        'Microsoft YaHei',
+        sans-serif;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      padding: 0;
+      font-weight: 600;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+    button:hover:not(:disabled) {
+      color: var(--lime);
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 4px;
+    }
+    button.hot {
+      background: var(--lime);
+      border-radius: 99px;
+      color: #161916;
+      padding: 11px 22px;
+    }
+    button.hot:hover:not(:disabled) {
+      color: black;
+      background: #e7ffa7;
+    }
+    header,
+    nav,
+    .row,
+    .player,
+    footer,
+    .metric,
+    .choice,
+    .legend {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    .row,
+    footer {
+      justify-content: space-between;
+    }
+    header,
+    main,
+    footer {
+      max-width: 1190px;
+      width: 90%;
+      margin: auto;
+    }
+    header {
+      height: 92px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-weight: 750;
+      letter-spacing: -1.1px;
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand svg {
+      color: var(--lime);
+    }
+    nav {
+      gap: 27px;
+      font-size: 14px;
+    }
+    nav button:not(.hot) {
+      color: #dcdbe5;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.03fr 1fr;
+      gap: clamp(50px, 6.5vw, 105px);
+      align-items: center;
+      margin: clamp(30px, 6vh, 74px) auto;
+    }
+    section {
+      min-width: 0;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 24px 65px #0006;
+      border: 1px solid #ffffff20;
+    }
+    .player {
+      margin: 23px 0 0;
+      gap: 17px;
+    }
+    #play {
+      width: 50px;
+      height: 50px;
+      flex: none;
+      padding: 0;
+    }
+    #play svg {
+      width: 21px;
+      height: 21px;
+    }
+    #seek {
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 10px;
+      background: #38383f;
+      cursor: pointer;
+      margin: 0;
+    }
+    #seek::-webkit-slider-thumb {
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    time {
+      font: 13px monospace;
+      white-space: nowrap;
+      color: #cbc8d1;
+    }
+    .kicker,
+    footer,
+    .minor {
+      font:
+        12px/1.45 Consolas,
+        monospace;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kicker {
+      color: var(--lime);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .kicker:before {
+      content: '';
+      height: 8px;
+      width: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    h1 {
+      font-size: clamp(34px, 3.55vw, 55px);
+      line-height: 1.1;
+      margin: 20px 0 16px;
+      letter-spacing: -0.05em;
+    }
+    html[lang='zh'] h1 {
+      letter-spacing: -0.025em;
+    }
+    p {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .metric {
+      margin: 27px 0 24px;
+      gap: clamp(20px, 4vw, 56px);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .metric b {
+      display: block;
+      font-size: clamp(22px, 2vw, 31px);
+      color: var(--ink);
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric > div:last-child b {
+      color: var(--pink);
+    }
+    select {
+      font-size: 14px;
+      padding: 6px 12px;
+      background: #25252b;
+      border: 1px solid #42414c;
+      border-radius: 9px;
+    }
+    .legend {
+      font-size: 13px;
+      gap: 9px;
+      color: #c7c5d1;
+    }
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: var(--lime);
+      border-radius: 50%;
+      margin-left: 8px;
+    }
+    .legend i:last-of-type {
+      background: var(--pink);
+    }
+    #bars {
+      height: 90px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin: 15px 0 0;
+      gap: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    #bars div {
+      height: 100%;
+      display: flex;
+      align-items: end;
+      flex: 1;
+      gap: 3px;
+      padding: 0 4px;
+      justify-content: center;
+    }
+    #bars div.active {
+      background: #ffffff18;
+      border-radius: 6px 6px 0 0;
+    }
+    #bars i {
+      background: var(--lime);
+      border-radius: 3px 3px 0 0;
+      max-width: 16px;
+      flex: 1;
+    }
+    #bars i + i {
+      background: var(--pink);
+    }
+    .hours {
+      font: 12px/1.6 monospace;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .choice {
+      gap: 6px;
+      margin: 23px 0 19px;
+      padding: 5px;
+      background: #222229;
+      border: 1px solid #303039;
+      border-radius: 14px;
+    }
+    .choice button {
+      flex: 1;
+      font-size: 14px;
+      padding: 10px 0;
+      color: #bebdca;
+      border-radius: 9px;
+    }
+    .choice button[aria-pressed='true'] {
+      background: #464550;
+      color: white;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .actions button,
+    .outline {
+      height: 48px;
+      border: 1px solid #494851;
+      border-radius: 13px;
+      font-size: 14px;
+    }
+    .actions button:first-child {
+      background: var(--ink);
+      color: #17171a;
+    }
+    .actions button:first-child:hover {
+      background: var(--lime);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 32px;
+      letter-spacing: 0.2px;
+      text-transform: none;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    dialog {
+      border: 1px solid #484550;
+      background: #1b1b22;
+      border-radius: 20px;
+      max-width: min(460px, 92%);
+      padding: 30px;
+      line-height: 1.6;
+      color: var(--ink);
+      box-shadow: 0 20px 80px #0009;
+    }
+    dialog::backdrop {
+      background: #05050abc;
+      backdrop-filter: blur(6px);
+    }
+    .close {
+      position: absolute;
+      right: 22px;
+      top: 15px;
+      font-size: 25px;
+    }
+    h2 {
+      margin: 0 30px 12px 0;
+      font-size: 24px;
+    }
+    dialog p {
+      margin-bottom: 17px;
+    }
+    dialog input {
+      display: block;
+      padding: 14px;
+      border-radius: 9px;
+      width: 100%;
+      border: 1px solid #53515f;
+      background: #111117;
+      margin: 15px 0;
+      font: 18px monospace;
+    }
+    dialog .hot,
+    dialog .outline {
+      width: 100%;
+      margin-top: 9px;
+    }
+    #feedback {
+      color: var(--pink);
+      margin: 10px 0 0;
+      font-size: 14px;
+    }
+    @media (max-width: 920px) {
+      main {
+        gap: 36px;
+      }
+      .choice button,
+      .actions button {
+        font-size: 13px;
+      }
+      #bars div {
+        padding: 0 1px;
+      }
+      .metric {
+        gap: 24px;
+      }
+    }
+    @media (max-width: 780px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 29px;
+        margin: 25px auto;
+      }
+      main,
+      header,
+      footer {
+        width: 91%;
+        max-width: 530px;
+      }
+      section {
+        width: 100%;
+      }
+      .player {
+        margin-top: 14px;
+      }
+      header {
+        height: 70px;
+      }
+      .brand {
+        font-size: 21px;
+        gap: 7px;
+      }
+      .brand svg {
+        width: 28px;
+      }
+      nav {
+        gap: 15px;
+        font-size: 13px;
+      }
+      nav .hot {
+        padding: 9px 14px;
+      }
+      #info span {
+        display: none;
+      }
+      .metric {
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .metric b {
+        font-size: 23px;
+      }
+      h1 {
+        margin: 14px 0;
+      }
+      .legend {
+        gap: 6px;
+      }
+      .actions {
+        gap: 7px;
+      }
+    }
+    @media (max-width: 380px) {
+      nav {
+        gap: 10px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .brand svg {
+        width: 23px;
+      }
+      nav .hot {
+        padding: 8px 10px;
+      }
+      .choice button {
+        font-size: 12px;
+      }
+      .actions button {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path
+          d="M3 16v5m6-12v18m6-23v28m6-21v14m6-19v24m6-15v6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.2"
+          stroke-linecap="round"
+        /></svg
+      >PromptDuet
+    </div>
+    <nav>
+      <button id="info">
+        <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 2v2" /></svg
+        ><span data-i="guide"></span>
+      </button>
+      <button id="lang" data-i="lang"></button><button class="hot" id="import" data-i="load"></button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <canvas id="cover" width="1350" height="1350" role="img" aria-label="PromptDuet"></canvas>
+      <div class="player">
+        <button id="play" class="hot"></button
+        ><input type="range" id="seek" min="0" max="12" step=".01" value="0" /><time id="clock"
+          >0:00 / 0:12</time
+        >
+      </div>
+    </section>
+    <section>
+      <div class="kicker" id="source"></div>
+      <h1 data-i="title"></h1>
+      <p data-i="lede"></p>
+      <div class="metric">
+        <div><b id="total"></b><span data-i="total"></span></div>
+        <div><b id="peak"></b><span data-i="peak"></span></div>
+        <div><b id="overlap"></b><span data-i="match"></span></div>
+      </div>
+      <div class="row">
+        <select id="period"></select>
+        <div class="legend">
+          <i></i><span data-i="you"></span><i id="dot"></i><span id="guest"></span>
+        </div>
+      </div>
+      <div id="bars"></div>
+      <div class="row hours">
+        <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+      </div>
+      <div class="choice">
+        <button id="solo" data-i="solo"></button>
+        <button id="past" data-i="past"></button>
+        <button id="duet" data-i="duet"></button>
+      </div>
+      <div class="actions">
+        <button id="share" data-i="share"></button><button id="png" data-i="png"></button
+        ><button id="wav" data-i="wav"></button>
+      </div>
+    </section>
+  </main>
+  <footer><span id="note"></span><button id="demo" data-i="demo"></button></footer>
+  <dialog id="dialog">
+    <button class="close" id="close">×</button>
+    <h2 id="subject"></h2>
+    <p id="desc"></p>
+    <input id="code" maxlength="26" spellcheck="false" /><button id="ok" class="hot"></button
+    ><button id="example" class="outline" data-i="try"></button>
+    <div id="feedback" role="status"></div>
+  </dialog>
+  <input type="file" id="files" accept=".json,.jsonl" multiple hidden />
+  <audio id="music" preload="auto" loop></audio>
+  <script src="core.js"></script>
+  <script src="sound.js"></script>
+  <script src="cover.js"></script>
+  <script src="app.js"></script>
+</html>
