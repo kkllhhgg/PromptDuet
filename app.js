@@ -29,10 +29,13 @@ const dict = {
     about:
       'Only the time of each recognized user message counts. The 12 bars are two-hour blocks in this device’s time zone. Each track is scaled to its own peak. Taller bars play higher, stronger notes. The second voice enters a quarter second later. Overlap compares the normalized bar distributions. It describes timing only. Previous month compares the selected month to its calendar predecessor and requires data for both.',
     importHelp:
-      'Choose unzipped ChatGPT or Claude conversations JSON, or Claude Code / Codex session JSONL files. Up to 32 MiB combined. Select each file once. This replaces the current mix. All parsing stays in memory on this device.',
+      'Choose a ChatGPT or Claude ZIP export, conversations JSON, or Claude Code / Codex JSONL. Up to 32 MiB of decoded conversations combined. Attachments are skipped. Your files stay on this device.',
     choose: 'Choose files',
     failed: 'No supported messages. Check the export format and try again.',
-    large: 'Files exceed 32 MiB.',
+    large: 'The decoded conversations exceed 32 MiB or 512 ZIP parts. Try a smaller selection.',
+    invalidZip: 'This ZIP is incomplete or damaged. Choose a fresh export.',
+    unsupportedZip: 'This ZIP format is unsupported. Extract the conversations JSON and select it instead.',
+    missingZip: 'No conversations.json or numbered conversation parts found in this ZIP.',
     skip: 'Skipped rows',
     dup: 'Duplicate IDs',
     emptyFiles: 'Files without new messages',
@@ -83,10 +86,13 @@ const dict = {
     about:
       '只统计识别到的用户消息时间。按本机时区每两小时一组，各自按最高值缩放。柱形越高，音符越高、越响。第二声部延迟四分之一秒进入。重合度是归一化后各时段较小占比之和，只反映使用时段。选择月份且上一个自然月有数据时，可对比前后变化。',
     importHelp:
-      '选择解压后的 ChatGPT 或 Claude 对话 JSON，也可多选 Claude Code 或 Codex 会话 JSONL，合计不超过 32 MiB。避免重复导入相同记录。新数据将替换当前曲目，文件仅在本机内存解析。',
+      '选择 ChatGPT 或 Claude 导出的 ZIP、对话 JSON，或 Claude Code、Codex 会话 JSONL。解压后对话合计不超过 32 MiB，自动跳过附件。文件仅在本机解析。',
     choose: '选择文件',
     failed: '未识别到有效消息，请检查文件格式。',
-    large: '文件合计超过 32 MiB。',
+    large: '解压后的对话超过 32 MiB 或压缩包内分片多于 512 个，请减少导入量。',
+    invalidZip: '压缩包不完整或数据损坏，请选择新的导出文件。',
+    unsupportedZip: '暂不支持这种压缩格式，请先解压并选择对话 JSON。',
+    missingZip: '未在 ZIP 中找到 conversations.json 或编号分片。',
     skip: '跳过的记录',
     dup: '重复 ID',
     emptyFiles: '无新消息的文件',
@@ -342,23 +348,30 @@ el('files').onchange = async (event) => {
   const files = Array.from(event.target.files)
   event.target.value = ''
   if (!files.length) return
-  if (files.reduce((s, f) => s + f.size, 0) > 32 * 1024 * 1024) {
-    feedback.textContent = t('large')
-    return
-  }
   const request = ++turn
   ok.disabled = true
   feedback.textContent = t('busy')
   const lib = Duet.library()
   let emptyFiles = 0
-  for (const file of files) {
-    const before = Duet.sum(Duet.aggregate(lib.months))
-    try {
-      lib.ingest(await file.text())
-    } catch {}
+  try {
+    for await (const text of ChatArchive.texts(files)) {
+      if (turn !== request || !dialog.open) return
+      const before = Duet.sum(Duet.aggregate(lib.months))
+      try {
+        lib.ingest(text)
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error
+      }
+      if (before === Duet.sum(Duet.aggregate(lib.months))) emptyFiles++
+    }
+  } catch (error) {
     if (turn !== request) return
-    if (before === Duet.sum(Duet.aggregate(lib.months))) emptyFiles++
+    const messages = ['large', 'unsupportedZip', 'invalidZip', 'missingZip']
+    feedback.textContent = t(messages.includes(error.message) ? error.message : 'failed')
+    ok.disabled = false
+    return
   }
+  if (turn !== request || !dialog.open) return
   ok.disabled = false
   if (!lib.months.size) {
     feedback.textContent = t('failed')

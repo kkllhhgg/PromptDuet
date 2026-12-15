@@ -1,4 +1,5 @@
 const { chromium } = require('playwright')
+const zip = require('./test/zip-fixture.cjs')
 const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   path = require('node:path')
@@ -68,6 +69,29 @@ async function inspect() {
     )
     await p.waitForFunction(() => document.querySelector('#total').textContent === '1')
     assert.ok(!(await p.content()).includes('sensitive phrase'))
+    const part = (id) => ({
+      name: 'history/conversations-' + id + '.json',
+      text: JSON.stringify([
+        {
+          current_node: id,
+          mapping: {
+            [id]: { message: { id, author: { role: 'user' }, create_time: 1780000000 } },
+          },
+        },
+      ]),
+    })
+    const chooseZip = (rows) =>
+      p.setInputFiles('#files', {
+        name: 'example.zip',
+        mimeType: 'application/zip',
+        buffer: zip(rows),
+      })
+    await p.click('#import')
+    await chooseZip([part('1'), { ...part('2'), corrupt: true }])
+    await p.waitForFunction(() => document.querySelector('#feedback').textContent.includes('损坏'))
+    assert.equal(await p.innerText('#total'), '1')
+    await chooseZip([part('1'), part('2'), { ...part('3'), name: 'other.json' }])
+    await p.waitForFunction(() => document.querySelector('#total').textContent === '2')
     assert.deepEqual(errors, [])
     console.log(
       'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',

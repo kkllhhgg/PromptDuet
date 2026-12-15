@@ -10,7 +10,7 @@
 
 直接打开源码目录中的 `index.html`。也可用 Node 22+ 运行 `node build.cjs`，双击 `dist/PromptDuet.html`。单文件无需安装、服务器、联网或账号。初始曲目使用虚构数据。点击播放，切换到「独奏」和「上个月」即可听出差别。
 
-1. 点击「导入记录」，选择已解压的 JSON 或 JSONL，可多选，合计上限 32 MiB。不要重复选择相同的记录。
+1. 点击「导入记录」，选择导出的 ZIP、JSON 或 JSONL，可多选，解压后对话合计上限 32 MiB。不要重复选择相同的记录。
 2. 选择全部日期、整年或单月。对比上个月要求两个相邻自然月都有数据。按当前设备时区统计。请检查提问总数和底部导入提示。
 3. 选择「我的短码」复制自己的相对分布。朋友在「与朋友合奏」中粘贴即可加入。双方互换短码会听到不同声部，重合度相同。
 4. 导出 1350 × 1350 PNG 封面或 24 kHz 立体声 WAV。清除导入数据后恢复演示。
@@ -24,7 +24,9 @@
 | Codex | JSONL 的 event_msg 中 payload.type 为 user_message 的记录 | 不重复统计 response_item |
 | Claude Code | JSONL 的 user 文本事件 | 跳过带有工具结果、旁支、压缩摘要或元数据标记的记录 |
 
-本原型用合成样例测试，尚未覆盖不同版本的全部真实导出格式。未知事件会被忽略，不能保证完全识别。有消息 ID 时按来源去重，无 ID 时重复导入可能多算。应用不解压 ZIP，不自动搜索电脑。选择的文件会在浏览器内存中解析，包含文件内的文字。解析后工作区只使用分时段计数和导入状态。没有埋点或远程字体。
+ZIP 导入只读取根目录或子目录中的 `conversations.json` 及 `conversations-001.json`、`conversations_2.json` 等编号分片，跳过附件。支持标准存储和 DEFLATE 压缩，每个压缩包最多 512 个对话分片。如果使用加密、多卷或 ZIP64 格式，或浏览器不支持原始 DEFLATE 流，请先解压并选择对话 JSON。
+
+本原型用合成样例测试，尚未覆盖不同版本的全部真实导出格式。未知事件会被忽略，不能保证完全识别。有消息 ID 时按来源去重，无 ID 时重复导入可能多算。应用不自动搜索电脑。选择的对话会在浏览器内存中解析，包含文件内的文字。解析后工作区只使用分时段计数和导入状态。没有埋点或远程字体。
 
 ## 编曲、重合度与隐私
 
@@ -36,6 +38,6 @@ PD1 短码含 12 位十六进制分布和 2 位输入校验值。没有姓名、
 
 ## 开发与验证
 
-运行 `node --test test.cjs` 和 `node build.cjs`。浏览器测试可选。用 `npm install --no-save playwright` 安装测试工具，运行 `npx playwright install chromium` 或将 CHROME_PATH 指向本机 Chrome，再运行 `node browser.cjs`。测试输出位于 artifacts 目录。
+运行 `npm test` 和 `node build.cjs`。浏览器测试可选。用 `npm install --no-save playwright` 安装测试工具，运行 `npx playwright install chromium` 或将 CHROME_PATH 指向本机 Chrome，再运行 `node browser.cjs`。测试输出位于 artifacts 目录。
 
 core.js 负责解析和短码，sound.js 生成音频，cover.js 绘制封面，app.js 负责交互。欢迎贡献合成数据测试、无障碍播放改进和原创乐器音色。请附预期结果和验证步骤，请勿上传私人日志。本原型使用 AI 辅助开发，暂选 MIT 许可证。
