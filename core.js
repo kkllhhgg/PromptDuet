@@ -128,6 +128,33 @@ const Duet = (() => {
     const [y, m] = key.split('-').map(Number)
     return m === 1 ? y - 1 + '-12' : y + '-' + String(m - 1).padStart(2, '0')
   }
-  return { library, sum, aggregate, quantize, encode, decode, overlap, previous }
+  // A calendar year, never a rolling window. Keep empty months distinct
+  // from observed ones so sparse exports do not imply a change in habits.
+  function yearly(months, year) {
+    if (!/^\d{4}$/.test(year)) throw Error('year')
+    const totals = Array.from({ length: 12 }, (_, i) => {
+      const values = months.get(year + '-' + String(i + 1).padStart(2, '0'))
+      return values ? sum(values) : null
+    })
+    const counts = aggregate(months, year + '-')
+    const total = sum(counts)
+    if (!total) throw Error('empty')
+    const peak = Math.max(...totals)
+    const first = totals.findIndex((v) => v > 0)
+    const last = totals.findLastIndex((v) => v > 0)
+    return {
+      year,
+      totals,
+      total,
+      counts,
+      first,
+      last,
+      active: totals.filter((v) => v > 0).length,
+      peakMonths: totals.flatMap((v, i) => (v === peak ? [i] : [])),
+      peakHour: 2 * counts.indexOf(Math.max(...counts)),
+      bins: quantize(counts),
+    }
+  }
+  return { library, sum, aggregate, quantize, encode, decode, overlap, previous, yearly }
 })()
 if (typeof module !== 'undefined') module.exports = Duet
