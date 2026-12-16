@@ -122,6 +122,7 @@ function installPassRoom() {
       button.setAttribute('aria-pressed', button.value === partnerId)
     el('bandName').textContent = band ? band.name : ''
     el('savePass').textContent = t(band ? 'saveBand' : 'savePass')
+    label(el('savePass'), el('savePass').textContent)
     if (band) paintBand(canvas, band, lang, demo)
     else paintPass(canvas, member, lang, demo, badgeName)
     const description = band

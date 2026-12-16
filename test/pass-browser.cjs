@@ -103,6 +103,20 @@ module.exports = async function checkPass(p) {
   assert.equal(await p.innerText('#bandName'), '月下街机')
   await p.locator('#passRoom').evaluate((e) => (e.scrollTop = 0))
   await p.screenshot({ path: 'artifacts/duo-mobile.png', animations: 'disabled' })
+  for (const width of [320, 360, 390]) {
+    await p.setViewportSize({ width, height: 568 })
+    for (const tab of ['myAwards', 'myRole', 'formBand']) {
+      await p.locator('#' + tab).evaluate((el) => el.click())
+      const sizes = await p
+        .locator('#passRoom')
+        .evaluate((e) => [
+          e.scrollWidth - e.clientWidth,
+          document.getElementById('passActions').offsetHeight,
+        ])
+      assert.equal(sizes[0], 0)
+      assert.ok(sizes[1] < 80, 'compact sharing actions should fit one row')
+    }
+  }
   assert.ok(await p.locator('#passRoom').evaluate((e) => e.scrollWidth <= e.clientWidth))
   await p.click('#passClose')
   await p.setViewportSize({ width: 1440, height: 900 })

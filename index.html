@@ -1271,6 +1271,29 @@
         background: #302e39;
       }
     }
+    @media (max-width: 440px) {
+      #passActions {
+        gap: 6px;
+      }
+      #passActions button {
+        font-size: 12px;
+        padding-inline: 8px;
+      }
+      #passActions #savePass {
+        font-size: 0;
+        gap: 0;
+      }
+      #passActions #savePass::after {
+        content: 'PNG ↓';
+        font-size: 13px;
+      }
+      #passRoom {
+        scroll-padding-bottom: 84px;
+      }
+      #passLayout {
+        padding-bottom: 6px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
