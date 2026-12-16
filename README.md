@@ -6,6 +6,21 @@
 
 ![Synthetic data showing two melodies over 12 time slots](docs/studio.png)
 
+## Roadmap
+
+| Version | What you can do |
+| --- | --- |
+| **v0.1 · Available** | Hear your AI activity, trade duet codes and save an annual poster. |
+| **v0.2 · Next** | Play your year as an animated story with a soundtrack composed from your own hours. |
+| v0.3 | Collect playful personas and milestones based on when you chat. |
+| v0.4 | Keep a local history and compare your rhythms week to week and month to month. |
+| v0.5 | Explore a 3D map of recurring topics with optional local text analysis. |
+| v0.6 | Put a shareable activity card on your GitHub profile and choose which details to show. |
+| v0.7 | Grow a desktop companion that changes with your rhythms. |
+| v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
+
+Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
+
 ## Play locally
 
 Save the HTML file and open it in a recent browser. Press **Play**, switch to **Solo**, then try **Previous month**. The initial track is synthetic. You can try every export without using your own files. No account, server or installation is needed.
