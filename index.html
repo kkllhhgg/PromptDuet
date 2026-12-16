@@ -1595,6 +1595,28 @@
       color: var(--tint);
       outline: 1px solid;
     }
+    #echoPads {
+      display: flex;
+      gap: 7px;
+      margin: 9px 0;
+    }
+    #buddyStage #echoPads button {
+      flex: 1;
+      border: 1px solid var(--tint);
+      color: var(--tint);
+      font-weight: bold;
+    }
+    #buddyStage #echoPads button.lit,
+    #buddyStage #echoPads button:active {
+      background: var(--tint);
+      color: #171326;
+      opacity: 1;
+    }
+    #buddyStage #echoAudio {
+      width: auto;
+      vertical-align: middle;
+      accent-color: var(--tint);
+    }
     #buddyStage .nestTools {
       margin-top: 12px;
     }
@@ -1969,6 +1991,14 @@
         <div class="nestRow"><b id="buddyRank"></b><span id="buddyNext"></span></div>
         <progress id="buddyBar" aria-labelledby="buddyNext"></progress>
         <div class="nestRow nestTools">
+          <button id="echoStart"></button>
+          <label><input type="checkbox" id="echoAudio" /> <span data-i="echoSound"></span></label>
+        </div>
+        <div id="echoPads">
+          <button disabled>1</button><button disabled>2</button><button disabled>3</button
+          ><button disabled>4</button>
+        </div>
+        <div class="nestRow nestTools">
           <small data-i="buddyHint"></small>
           <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
           <button id="buddyPin" data-i="buddyPin"></button>
@@ -2236,6 +2266,7 @@
   <script src="bond.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
+  <script src="echo.js"></script>
   <script src="dock.js"></script>
   <script src="app.js"></script>
 </html>

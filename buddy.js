@@ -70,6 +70,86 @@ function installBuddy() {
     return previous
   }
   const hello = () => say(artist.line)
+  let timer, sequence, attempt, day, context
+  const start = el('echoStart'),
+    pads = Array.from(el('echoPads').children)
+  function finish() {
+    clearInterval(timer)
+    sequence = null
+    for (const pad of pads) {
+      pad.disabled = true
+      pad.classList.remove('lit')
+    }
+    start.textContent = tr('♫ Daily echo', '♫ 每日回声')
+  }
+  function sound(i) {
+    if (!context || quiet || !el('echoAudio').checked) return
+    const note = context.createOscillator(),
+      gain = context.createGain(),
+      now = context.currentTime
+    note.frequency.value = [392, 440, 523.25, 659.25][i]
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3)
+    note.connect(gain).connect(context.destination)
+    note.start()
+    note.stop(now + 0.31)
+  }
+  start.onclick = () => {
+    finish()
+    if (el('echoAudio').checked && !quiet && window.AudioContext) {
+      context ??= new AudioContext()
+      context.resume().catch(() => {})
+    }
+    day = Bond.day()
+    sequence = EchoGame.phrase(day, Cast.ids.indexOf(artist.id))
+    attempt = []
+    start.textContent = tr('↻ Replay', '↻ 重播')
+    let cursor = 0
+    function step() {
+      pads.forEach((p) => p.classList.remove('lit'))
+      if (cursor === sequence.length) {
+        clearInterval(timer)
+        pads.forEach((p) => (p.disabled = false))
+        say(tr('Your turn!', '轮到你啦！'))
+        return
+      }
+      const i = sequence[cursor++]
+      pads[i].classList.add('lit')
+      say(tr('Remember ', '记住 ') + cursor + '/' + sequence.length + ' · ' + (i + 1))
+      sound(i)
+    }
+    step()
+    timer = setInterval(step, 740)
+  }
+  pads.forEach(
+    (pad, i) =>
+      (pad.onclick = () => {
+        if (!sequence || pad.disabled) return
+        sound(i)
+        attempt.push(i)
+        const result = EchoGame.match(sequence, attempt)
+        if (result === 'more') {
+          say(attempt.map((n) => n + 1).join(' · ') + ' …')
+          return
+        }
+        finish()
+        if (result === 'miss') {
+          say(tr('Almost! Replay the tune.', '差一点，再听一次吧。'))
+          return
+        }
+        if (day !== Bond.day()) {
+          say(tr('A new tune is ready.', '新一天的曲子已更新。'))
+          return
+        }
+        const before = play(true)
+        say(
+          before.stars === state.stars
+            ? tr('Encore! Another star tomorrow.', '返场成功，明天再拿星星！')
+            : tr('Perfect duet! +1 ★', '合奏成功！+1 ★'),
+        )
+      }),
+  )
   el('buddyPet').onclick = () => {
     const before = play()
     say(
@@ -136,6 +216,7 @@ function installBuddy() {
     el('buddySource').textContent = t(months === sample ? 'sample' : 'local') + ' · ' + (key || t('all'))
     stage.style.setProperty('--tint', artist.light)
     room.showModal()
+    finish()
     room.scrollTop = 0
     hello()
     stats()
@@ -143,6 +224,7 @@ function installBuddy() {
   }
   el('buddyClose').onclick = () => room.close()
   room.onclose = () => {
+    if (!room.open) finish()
     if (!room.open && !mini) cancelAnimationFrame(frame)
   }
 }
