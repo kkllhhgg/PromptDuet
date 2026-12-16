@@ -1176,6 +1176,49 @@
       min-height: 40px;
       margin-left: 10px;
     }
+    #lineup {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #lineup button {
+      flex-direction: column;
+      gap: 0;
+      border-radius: 12px;
+      background: #282733;
+      border: 1px solid #4a4657;
+      font-size: 12px;
+      line-height: 1.25;
+      min-width: 0;
+      padding: 2px 0 9px;
+    }
+    #lineup .castThumb {
+      width: min(90%, 67px);
+    }
+    #lineup [aria-pressed='true'] {
+      background: #403438;
+      color: var(--tint);
+      border-color: var(--tint);
+    }
+    #bandName {
+      color: var(--tint);
+      font-size: clamp(20px, 2.6vw, 32px);
+      letter-spacing: -0.02em;
+      margin: 10px 0 0;
+      line-height: 1.2;
+    }
+    @media (max-width: 400px) {
+      #lineup {
+        gap: 5px;
+      }
+      #passTabs {
+        gap: 4px;
+      }
+      #passTabs button {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -1259,6 +1302,7 @@
         <div id="passTabs">
           <button id="myRole" data-i="myRole"></button>
           <button id="myAwards"></button>
+          <button id="formBand" data-i="formBand"></button>
         </div>
         <div id="rolePanel">
           <div aria-live="polite">
@@ -1276,6 +1320,11 @@
           <p id="badgeWhy" aria-live="polite"></p>
           <button id="pin"></button>
           <button id="revisit"></button>
+        </div>
+        <div id="bandPanel" hidden>
+          <p class="quiet" data-i="bandHelp"></p>
+          <div id="lineup"></div>
+          <h3 id="bandName" aria-live="polite"></h3>
         </div>
         <button id="pinLabel" hidden></button>
         <p id="passNote" class="quiet" data-i="passNote"></p>
@@ -1356,6 +1405,8 @@
   <script src="achievements.js"></script>
   <script src="performer.js"></script>
   <script src="pass.js"></script>
+  <script src="band.js"></script>
+  <script src="gig.js"></script>
   <script src="greenroom.js"></script>
   <script src="app.js"></script>
 </html>

@@ -5,6 +5,10 @@ const dict = {
     review: 'Year in review ↗',
     meet: 'Meet your AI persona',
     myRole: 'My role',
+    formBand: 'Form a band',
+    bandHelp:
+      'Pick the role on a friend’s pass, or try any pairing. No logs or activity codes needed. Same duo, same band name.',
+    saveBand: 'Save tour poster · PNG ↓',
     myAwards: 'Badges',
     collectionHelp:
       'All months in this import. Tap a badge for the rule. Choose one to print on your pass.',
@@ -89,6 +93,10 @@ const dict = {
     review: '年度回顾 ↗',
     meet: '揭晓我的 AI 人格',
     myRole: '我的角色',
+    formBand: '和我组队',
+    bandHelp:
+      '选朋友卡片上的角色，也可以自由搭配。无需交换记录或短码。两人无论谁先选，都会得到同一个团名。',
+    saveBand: '保存双人海报 · PNG ↓',
     myAwards: '徽章',
     collectionHelp: '统计本次导入的所有月份。点徽章查看条件，可自选一枚印在角色卡上。',
     attach: '印在角色卡上',
