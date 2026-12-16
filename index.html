@@ -658,6 +658,37 @@
     #storyProgress .read {
       background: var(--accent);
     }
+    #storyProgress .playing {
+      background: linear-gradient(90deg, var(--accent) var(--progress), #ffffff32 0);
+    }
+    #storyError {
+      color: var(--pink);
+      margin: 0 0 12px;
+    }
+    #storyError:empty {
+      display: none;
+    }
+    #story #forward {
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      min-height: 44px;
+      padding: 0 20px;
+    }
+    #storyTime {
+      font:
+        14px Consolas,
+        monospace;
+      color: #d2ccdc;
+      white-space: nowrap;
+    }
+    #storyPlay {
+      gap: 10px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #story[data-scene='intro'] #art {
+        rotate: var(--angle, 0deg);
+      }
+    }
     .storyControls {
       gap: 12px;
       flex-wrap: wrap;
@@ -776,6 +807,28 @@
         padding: 11px 16px;
       }
     }
+    @media (max-width: 620px) {
+      #storyPlay {
+        margin-right: auto !important;
+      }
+      #story #forward {
+        padding: 0 12px;
+      }
+      .storyTools {
+        order: 1;
+        width: 100%;
+        justify-content: space-between;
+      }
+      #storyTime {
+        font-size: 12px;
+      }
+      #storyShell {
+        padding-bottom: 8px;
+      }
+      #art {
+        max-width: min(35vh, 75vw);
+      }
+    }
     @media (max-width: 360px) {
       #storyTop strong {
         font-size: 14px;
@@ -871,12 +924,15 @@
       </div>
       <div>
         <div id="storyProgress" aria-hidden="true"></div>
+        <p id="storyError" role="status"></p>
         <div class="storyControls">
+          <button id="storyPlay" class="hot" autofocus></button>
           <div class="storyTools">
+            <span id="storyTime"></span>
             <button id="toPoster" data-i="posterLink"></button>
           </div>
           <button id="back">←</button>
-          <button id="forward" class="hot" autofocus></button>
+          <button id="forward"></button>
         </div>
       </div>
     </div>
@@ -901,6 +957,7 @@
   </dialog>
   <input type="file" id="files" accept=".json,.jsonl,.zip" multiple hidden />
   <audio id="music" preload="auto" loop></audio>
+  <audio id="score" preload="auto"></audio>
   <script src="core.js"></script>
   <script src="archive.js"></script>
   <script src="sound.js"></script>

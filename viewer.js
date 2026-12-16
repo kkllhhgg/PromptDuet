@@ -4,7 +4,20 @@ function installViewer() {
     stage = el('stage'),
     art = el('art')
   let chapters, report, current
-  function go(index) {
+  const score = el('score'),
+    play = el('storyPlay')
+  let url, frame
+  const stamp = (t) => '0:' + String(Math.floor(t)).padStart(2, '0')
+  function position(time) {
+    const scene = chapters[current]
+    const progress = Math.min(1, Math.max(0, (time - scene.start) / (scene.end - scene.start)))
+    el('storyTime').textContent = stamp(time) + ' / ' + stamp(chapters.at(-1).end)
+    const bar = el('storyProgress').children[current]
+    bar.classList.toggle('playing', progress > 0 && progress < 1)
+    bar.style.setProperty('--progress', progress * 100 + '%')
+    art.style.setProperty('--angle', time * 9 + 'deg')
+  }
+  function go(index, seek = true) {
     current = index
     const scene = chapters[index]
     viewer.dataset.scene = scene.id
@@ -23,11 +36,57 @@ function installViewer() {
       }),
     )
     paintMovement(art, report, scene.id)
+    if (seek && url) score.currentTime = scene.start
+    position(scene.start)
     stage.classList.remove('enter')
     void stage.offsetWidth
     stage.classList.add('enter')
   }
+  // Audio is the clock. Dropped animation frames never extend a scene.
+  function sync() {
+    cancelAnimationFrame(frame)
+    if (!viewer.open || !url || !chapters) return
+    const time = score.currentTime
+    const index = chapters.findLastIndex((scene) => time >= scene.start)
+    if (index !== current) go(index, false)
+    position(time)
+    if (!score.paused) frame = requestAnimationFrame(sync)
+  }
+  function transport() {
+    play.textContent = score.paused ? '▶  ' + t('filmPlay') : 'Ⅱ  ' + t('filmPause')
+    sync()
+  }
+  function clearAudio() {
+    cancelAnimationFrame(frame)
+    score.pause()
+    if (url) URL.revokeObjectURL(url)
+    url = null
+    score.removeAttribute('src')
+    score.load()
+    el('storyError').textContent = ''
+    transport()
+  }
+  play.onclick = async () => {
+    if (!score.paused) return score.pause()
+    el('storyError').textContent = ''
+    if (!url) {
+      url = URL.createObjectURL(new Blob([Score.annual(report)], { type: 'audio/wav' }))
+      score.src = url
+      score.currentTime = chapters[current].start
+    }
+    if (score.ended) go(0)
+    try {
+      await score.play()
+    } catch (error) {
+      if (error.name !== 'AbortError' && viewer.open) el('storyError').textContent = t('audioFail')
+    }
+  }
+  score.onplay = score.onpause = score.onended = transport
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) score.pause()
+  })
   function loadYear() {
+    clearAudio()
     report = Duet.yearly(months, year.value)
     chapters = storyChapters(report, lang)
     go(0)
@@ -68,6 +127,7 @@ function installViewer() {
   }
   viewer.onclose = () => {
     if (viewer.open) return
+    clearAudio()
     start = null
     chapters = report = null
     art.getContext('2d').clearRect(0, 0, art.width, art.height)

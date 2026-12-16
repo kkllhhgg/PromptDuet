@@ -72,12 +72,13 @@ function storyChapters(report, lang) {
       title: zh ? '和过去的自己合奏' : 'A duet with yourself',
       value: duet.overlap + '%',
       caption: zh
-          ? month(first) + '与 ' + month(last) + '的节奏重合度。'
+        ? month(first) + '与 ' + month(last) + '的节奏重合度。'
         : 'rhythm overlap between ' + month(first) + ' and ' + month(last) + '.',
       detail: zh
         ? '对比最早和最晚有记录的月份，听听提问时段有多相似。'
         : 'Listen for similar hours in your first and last recorded months.',
     })
-  return chapters
+  const boundaries = [0, 6, 12, 24, 36]
+  return chapters.map((scene, i) => ({ ...scene, start: boundaries[i], end: boundaries[i + 1] }))
 }
 if (typeof module !== 'undefined') module.exports = storyChapters
