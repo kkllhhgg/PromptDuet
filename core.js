@@ -2,7 +2,8 @@ const Duet = (() => {
   // Retain only counts. A message ID is used for deduplication within this import.
   function library() {
     const seen = new Set(),
-      months = new Map()
+      months = new Map(),
+      days = new Map()
     let skipped = 0,
       duplicates = 0
     function add(type, id, time) {
@@ -22,6 +23,8 @@ const Duet = (() => {
       const month = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0')
       if (!months.has(month)) months.set(month, Array(12).fill(0))
       months.get(month)[Math.floor(date.getHours() / 2)]++
+      const day = month + '-' + String(date.getDate()).padStart(2, '0')
+      days.set(day, (days.get(day) ?? 0) + 1)
     }
     function record(r) {
       if (!r || typeof r !== 'object') {
@@ -88,7 +91,7 @@ const Duet = (() => {
         record(row)
       }
     }
-    return { months, ingest, summary: () => ({ skipped, duplicates }) }
+    return { months, days, ingest, summary: () => ({ skipped, duplicates }) }
   }
   const sum = (a) => a.reduce((n, x) => n + x, 0)
   function aggregate(months, prefix = '') {
