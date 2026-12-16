@@ -3,6 +3,10 @@ const dict = {
     lang: '中文',
     guide: 'How it works',
     review: 'Year in review ↗',
+    monthly: 'Monthly mix',
+    missingMonth: 'No records for the previous calendar month. Showing your solo only.',
+    compareStudio: 'Compare in studio →',
+    soloStudio: 'Open solo in studio →',
     meet: 'Meet your AI persona',
     myRole: 'My role',
     copyInvite: 'Copy invite',
@@ -104,6 +108,10 @@ const dict = {
     lang: 'EN',
     guide: '使用说明',
     review: '年度回顾 ↗',
+    monthly: '节奏月报',
+    missingMonth: '上一个自然月没有记录，本月只展示独奏。',
+    compareStudio: '去工作室对比 →',
+    soloStudio: '去工作室独奏 →',
     meet: '揭晓我的 AI 人格',
     myRole: '我的角色',
     copyInvite: '复制邀请',
@@ -239,6 +247,8 @@ function localize() {
     ['close', 'close'],
     ['yearClose', 'close'],
     ['libraryClose', 'close'],
+    ['monthClose', 'close'],
+    ['monthPicker', 'monthly'],
     ['passClose', 'close'],
     ['passRange', 'range'],
     ['inviteText', 'copyInvite'],
@@ -516,6 +526,7 @@ function showReport() {
 }
 installViewer()
 installLibrary()
+installMonthView()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()

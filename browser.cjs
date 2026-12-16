@@ -22,6 +22,7 @@ async function inspect() {
     await p.goto(pathToFileURL('dist/PromptDuet.html').href)
     await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
     await require('./test/pass-browser.cjs')(p)
+    await require('./test/month-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
