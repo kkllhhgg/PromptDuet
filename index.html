@@ -580,7 +580,7 @@
     }
     #stage {
       display: grid;
-      grid-template-columns: 1fr 1.03fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
       align-items: center;
       gap: 2vw;
       padding: 24px 0;
@@ -610,7 +610,7 @@
     }
     #value {
       display: block;
-      letter-spacing: -0.075em;
+      letter-spacing: -0.04em;
       font:
         800 clamp(84px, 12vw, 210px) / 1.18 'Segoe UI',
         Arial,
@@ -622,7 +622,8 @@
     #story[data-scene='clock'] #value,
     #story[data-scene='months'] #value,
     #story #value.long {
-      font-size: clamp(38px, 6.8vw, 104px);
+      font-size: clamp(38px, 6.35vw, 100px);
+      letter-spacing: -0.025em;
       margin: 14px 0;
     }
     #story #value.extra {

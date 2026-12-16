@@ -31,6 +31,11 @@ async function inspect() {
     }
     await p.click('#forward')
     assert.equal(await p.innerText('#value'), '5,882')
+    await p.keyboard.press('ArrowRight')
+    assert.equal(await p.innerText('#value'), '20:00–22:00')
+    await p.keyboard.press('ArrowLeft')
+    await p.keyboard.press('ArrowLeft')
+    assert.equal(await p.innerText('#value'), '5,882')
     await p.click('#toPoster')
     assert.match(await p.getAttribute('#poster', 'aria-label'), /2026, 5,882 prompts, 12 active months/)
     const posterDownload = p.waitForEvent('download')
@@ -60,6 +65,17 @@ async function inspect() {
     await p.screenshot({ path: 'artifacts/mobile.png', fullPage: true })
     await p.click('#review')
     await p.screenshot({ path: 'artifacts/story-mobile.png', animations: 'disabled' })
+    const swipe = async (x, y) => {
+      const touch = { pointerType: 'touch', pointerId: 5, isPrimary: true }
+      await p.dispatchEvent('#stage', 'pointerdown', { ...touch, clientX: 200, clientY: 150 })
+      await p.dispatchEvent('#stage', 'pointerup', { ...touch, clientX: x, clientY: y })
+    }
+    await swipe(130, 350)
+    assert.equal(await p.innerText('#value'), '5,882')
+    await swipe(90, 155)
+    assert.equal(await p.innerText('#value'), '20:00–22:00')
+    await swipe(320, 144)
+    assert.equal(await p.innerText('#value'), '5,882')
     await p.click('#toPoster')
     await p.screenshot({ path: 'artifacts/annual-mobile.png' })
     await p.click('#yearClose')
@@ -123,6 +139,32 @@ async function inspect() {
     await p.click('#toPoster')
     assert.match(await p.getAttribute('#poster', 'aria-label'), /共 2 次提问/)
     await p.click('#yearClose')
+    await p.click('#storyClose')
+    await p.emulateMedia({ reducedMotion: 'reduce' })
+    await p.click('#import')
+    const eventAt = (year) =>
+      JSON.stringify({
+        type: 'event_msg',
+        timestamp: year + '-06-15T12:00:00Z',
+        payload: { type: 'user_message', message: 'test' },
+      })
+    await upload([eventAt(2024), eventAt(2025), eventAt(2025)].join('\n'))
+    await p.waitForFunction(() => document.querySelector('#total').textContent === '3')
+    await p.click('#review')
+    assert.equal(await p.inputValue('#storyYear'), '2025')
+    assert.equal(await p.innerText('#value'), '2')
+    await p.click('#forward')
+    await p.selectOption('#storyYear', '2024')
+    assert.equal(await p.innerText('#value'), '1')
+    assert.equal(
+      await p.locator('#stage').evaluate((el) => el.getAnimations({ subtree: true }).length),
+      0,
+    )
+    await p.keyboard.press('Escape')
+    await p.waitForFunction(() => !document.querySelector('#value').textContent)
+    await p.selectOption('#period', '2024-06')
+    await p.click('#review')
+    assert.equal(await p.inputValue('#storyYear'), '2024')
     await p.click('#storyClose')
     assert.deepEqual(errors, [])
     console.log(

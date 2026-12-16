@@ -44,8 +44,31 @@ function installViewer() {
   el('storyClose').onclick = () => viewer.close()
   el('back').onclick = () => go(current - 1)
   el('forward').onclick = () => go((current + 1) % chapters.length)
+  function step(direction) {
+    const target = current + direction
+    if (target >= 0 && target < chapters.length) go(target)
+  }
+  viewer.onkeydown = (event) => {
+    if (event.target === year || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    step(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+  let start
+  stage.onpointerdown = (event) => {
+    start = event.isPrimary && event.pointerType === 'touch' ? event : null
+  }
+  stage.onpointercancel = () => (start = null)
+  stage.onpointerup = (event) => {
+    if (!start || event.pointerId !== start.pointerId) return
+    const dx = event.clientX - start.clientX
+    const dy = event.clientY - start.clientY
+    start = null
+    if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1)
+  }
   viewer.onclose = () => {
     if (viewer.open) return
+    start = null
     chapters = report = null
     art.getContext('2d').clearRect(0, 0, art.width, art.height)
     for (const id of ['track', 'chapter', 'value', 'caption', 'detail', 'storySource'])
