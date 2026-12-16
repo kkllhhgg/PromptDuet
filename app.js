@@ -3,6 +3,11 @@ const dict = {
     lang: '中文',
     guide: 'How it works',
     review: 'Year in review ↗',
+    meet: 'Meet your AI persona',
+    monthlyCast: 'Your monthly lineup',
+    passNote:
+      'For fun, based on local hours. Your pass suggests a rhythm but leaves out exact times, counts and codes.',
+    savePass: 'Save my pass · PNG ↓',
     posterLink: 'Poster ↗',
     saveScene: 'Card ↓',
     cardHelp: 'Save this chapter as a vertical PNG',
@@ -74,6 +79,10 @@ const dict = {
     lang: 'EN',
     guide: '使用说明',
     review: '年度回顾 ↗',
+    meet: '揭晓我的 AI 人格',
+    monthlyCast: '每个月的我',
+    passNote: '角色按本地提问时段生成，仅供娱乐。卡片会暗示使用习惯，不含具体时间、提问量或短码。',
+    savePass: '保存角色卡 · PNG ↓',
     posterLink: '年度海报 ↗',
     saveScene: '分享卡 ↓',
     cardHelp: '将当前章节保存为竖版 PNG 图片',
@@ -180,6 +189,8 @@ function localize() {
     ['seek', 'seek'],
     ['close', 'close'],
     ['yearClose', 'close'],
+    ['passClose', 'close'],
+    ['passRange', 'range'],
     ['year', 'yearTitle'],
     ['storyYear', 'yearTitle'],
     ['back', 'back'],
@@ -450,6 +461,7 @@ function showReport() {
   paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
 }
 installViewer()
+installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()
   el('year').value = el('storyYear').value
