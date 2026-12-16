@@ -40,6 +40,7 @@ function installMonthView() {
     dialog.showModal()
   }
   picker.onchange = refresh
+  el('monthSave').onclick = () => saveCanvas(canvas, picker.value + '.monthly.png')
   el('monthListen').onclick = () => {
     key = picker.value
     mode = months.has(Duet.previous(key)) ? 'past' : 'solo'
