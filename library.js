@@ -33,11 +33,17 @@ function installLibrary() {
     const demo = months === sample
     el('libraryCurrent').textContent = demo ? t('sample') : describe(months)
     el('librarySave').hidden = demo
+    el('dayOption').hidden = demo || !days.size
+    el('includeDays').checked = false
     room.showModal()
   }
   el('librarySave').onclick = () => {
     if (months === sample) return
-    const file = new Blob([RhythmHistory.encode(months)], { type: 'application/json' })
+    const raw =
+      days.size && el('includeDays').checked
+        ? RhythmHistory.withDays(months, days)
+        : RhythmHistory.encode(months)
+    const file = new Blob([raw], { type: 'application/json' })
     const url = URL.createObjectURL(file)
     download(url, 'library.json')
     setTimeout(() => URL.revokeObjectURL(url), 30000)
@@ -50,10 +56,10 @@ function installLibrary() {
     const request = version
     preview.textContent = t('busy')
     try {
-      const rows = await RhythmHistory.read(file)
+      const rows = await RhythmHistory.restore(file)
       if (request !== version || !room.open) return
       pending = rows
-      preview.textContent = describe(rows)
+      preview.textContent = describe(rows.months) + (rows.days.size ? ' · ' + t('hasDays') : '')
       restore.hidden = false
     } catch {
       if (request === version && room.open) preview.textContent = t('libraryError')
@@ -64,7 +70,7 @@ function installLibrary() {
     const data = pending
     reset()
     room.close()
-    openLibrary(data)
+    openLibrary(data.months, null, data.days)
   }
   el('libraryClose').onclick = () => room.close()
   room.onclose = () => {

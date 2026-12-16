@@ -1516,6 +1516,21 @@
         font-size: 13px;
       }
     }
+    #dayOption {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #includeDays {
+      margin: 0;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      flex: none;
+      accent-color: var(--lime);
+    }
   </style>
   <header>
     <div class="brand">
@@ -1641,6 +1656,9 @@
     <h2 id="libraryHeading" data-i="libraryTitle"></h2>
     <div id="libraryCurrent"></div>
     <p id="libraryHint" data-i="libraryHint"></p>
+    <label id="dayOption"
+      ><input id="includeDays" type="checkbox" /><span data-i="includeDays"></span
+    ></label>
     <button id="librarySave" class="outline" data-i="librarySave"></button>
     <button id="libraryChoose" class="outline" data-i="libraryChoose"></button>
     <input id="libraryFile" type="file" accept=".json" hidden />

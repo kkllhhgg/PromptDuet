@@ -29,12 +29,51 @@ const RhythmHistory = (() => {
     const rows = [...validate([...months])].sort(([a], [b]) => a.localeCompare(b))
     return JSON.stringify({ format, months: rows })
   }
+  function checkDays(months, rows) {
+    if (!Array.isArray(rows) || rows.length > 37000) throw Error('days')
+    const days = new Map(),
+      totals = new Map([...months].map(([m, counts]) => [m, counts.reduce((a, b) => a + b, 0)]))
+    for (const row of rows) {
+      if (!Array.isArray(row) || row.length !== 2) throw Error('day')
+      const [key, n] = row
+      if (
+        typeof key !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(key) ||
+        days.has(key) ||
+        !Number.isSafeInteger(n) ||
+        n <= 0 ||
+        new Date(key + 'T00:00:00Z').toISOString().slice(0, 10) !== key
+      )
+        throw Error('day')
+      const month = key.slice(0, 7)
+      if (!totals.has(month) || n > totals.get(month)) throw Error('mismatch')
+      totals.set(month, totals.get(month) - n)
+      days.set(key, n)
+    }
+    if ([...totals.values()].some(Boolean)) throw Error('mismatch')
+    return days
+  }
+  function withDays(months, days) {
+    const data = JSON.parse(encode(months))
+    return JSON.stringify({
+      ...data,
+      format: 'promptduet/daily-v2',
+      days: [...checkDays(months, [...days])].sort(([a], [b]) => a.localeCompare(b)),
+    })
+  }
+  async function restore(file) {
+    if (file.size > 2 * 1024 * 1024) throw Error('size')
+    const data = JSON.parse(await file.text())
+    const daily = data?.format === 'promptduet/daily-v2'
+    if (!daily && (data?.format !== format || file.size > maxBytes)) throw Error('format')
+    if (Object.keys(data).length !== (daily ? 3 : 2)) throw Error('format')
+    const months = validate(data.months)
+    return { months, days: daily ? checkDays(months, data.days) : new Map() }
+  }
   async function read(file) {
     if (file.size > maxBytes) throw Error('size')
-    const data = JSON.parse(await file.text())
-    if (data?.format !== format || Object.keys(data).length !== 2) throw Error('format')
-    return validate(data.months)
+    return (await restore(file)).months
   }
-  return { encode, read }
+  return { encode, read, withDays, restore }
 })()
 if (typeof module !== 'undefined') module.exports = RhythmHistory

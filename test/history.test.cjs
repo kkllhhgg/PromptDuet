@@ -1,6 +1,26 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const History = require('../history.js')
+test('daily backup is optional and must reconcile exactly to every recorded month', async () => {
+  const months = new Map([['2024-02', Array(12).fill(1)]])
+  const days = new Map([['2024-02-29', 12]])
+  const regular = await History.restore(new Blob([History.encode(months)]))
+  assert.equal(regular.days.size, 0)
+  const raw = History.withDays(months, days)
+  assert.deepEqual(await History.restore(new Blob([raw])), { months, days })
+  for (const rows of [
+    [],
+    [['2024-02-30', 12]],
+    [['2024-02-29', 11]],
+    [
+      ['2024-02-01', 6],
+      ['2024-02-01', 6],
+    ],
+    [['2024-03-01', 12]],
+  ]) {
+    await assert.rejects(History.restore(new Blob([JSON.stringify({ ...JSON.parse(raw), days: rows })])))
+  }
+})
 const { library, yearly } = require('../core.js')
 const { collect } = require('../achievements.js')
 const row = Array(12).fill(3)

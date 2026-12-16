@@ -57,6 +57,8 @@ const dict = {
     libraryHint:
       'Save all imported months to a private file. It contains counts by local two-hour slot, without messages or IDs. Keep it private. Restore replaces the current session after confirmation.',
     librarySave: 'Save all months · JSON ↓',
+    includeDays: 'Also save dates and daily totals for weekly reports',
+    hasDays: 'Includes daily totals',
     libraryChoose: 'Open a saved library…',
     libraryRestore: 'Replace current session',
     libraryError: 'Unable to open this summary. Choose a PromptDuet library file.',
@@ -169,8 +171,10 @@ const dict = {
     libraryOpen: '本地资料库 ↗',
     libraryTitle: '本地资料库',
     libraryHint:
-      '可保存全部已导入月份。文件仅含月份和每两小时的提问量，不含原文或消息 ID，仍会透露作息，请妥善保管。确认恢复后将替换当前记录。',
+      '默认保存月份及每两小时的提问量。文件不含原文或消息 ID，仍会透露作息，请妥善保管。确认恢复后将替换当前记录。',
     librarySave: '保存全部月份 · JSON ↓',
+    includeDays: '额外保存日期与每日提问量，用于恢复周报',
+    hasDays: '含每日提问量',
     libraryChoose: '打开已保存的资料库…',
     libraryRestore: '确认替换当前记录',
     libraryError: '无法打开这份统计，请选择由 PromptDuet 保存的资料库文件。',
