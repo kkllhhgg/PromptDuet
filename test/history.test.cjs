@@ -1,6 +1,23 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const History = require('../history.js')
+test('incremental import keeps overlapping months intact and is idempotent', () => {
+  const make = (m, n) => ({
+    months: new Map([[m, [n, ...Array(11).fill(0)]]]),
+    days: new Map([[m + '-01', n]]),
+  })
+  const original = make('2025-12', 3)
+  const incoming = History.append(make('2025-12', 100), make('2026-01', 8))
+  const result = History.append(original, incoming)
+  assert.equal(result.skipped, 1)
+  assert.deepEqual(result.added, ['2026-01'])
+  assert.equal(result.days.get('2025-12-01'), 3)
+  assert.equal(result.months.get('2025-12')[0], 3)
+  assert.equal(result.days.get('2026-01-01'), 8)
+  assert.equal(original.months.size, 1)
+  assert.equal(History.append(result, incoming).added.length, 0)
+  assert.equal(History.append({ ...original, days: new Map() }, incoming).days.size, 0)
+})
 test('daily backup is optional and must reconcile exactly to every recorded month', async () => {
   const months = new Map([['2024-02', Array(12).fill(1)]])
   const days = new Map([['2024-02-29', 12]])
