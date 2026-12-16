@@ -1,5 +1,27 @@
 # PromptDuet
 
+## [0.3.0](https://github.com/kkllhhgg/PromptDuet/releases/tag/v0.3.0) · 2026-12-16
+
+### AI Band
+
+Download **PromptDuet.html**, open it locally and choose **Meet your AI persona**. Try the demo or import your own history.
+
+- Discover one of eight illustrated musicians. Switch months to see how your role changed.
+- Explore eight badges and revisit the month each first appeared. Pin an earned badge to a 1080 × 1350 PNG.
+- Ask a friend for their role name, then use **Form a band** to make one of 36 tour posters. Use **Copy invite** or the device share sheet where supported.
+
+Roles are playful timing patterns. A character or badge may hint at your routine. A reload clears the collection. Existing studio and annual exports remain available.
+
+### AI 乐队
+
+下载 **PromptDuet.html**，在浏览器打开后点击「揭晓我的 AI 人格」。可以先用演示数据试试，再导入自己的记录。
+
+- 从 8 位原创乐手中揭晓你的角色，切换月份查看变化。
+- 收集 8 枚徽章，回看首次达成的月份。可选择一枚印在 1080 × 1350 角色卡上。
+- 在「和我组队」选择朋友的角色名，制作 36 款双人海报之一。可以复制邀请，或在支持的设备上使用系统分享。
+
+角色仅反映提问节奏，角色和徽章可能暗示作息。刷新后收藏清空。保留工作室及年度回顾的导出功能。
+
 ## [0.2.0](https://github.com/kkllhhgg/PromptDuet/releases/tag/v0.2.0) · 2026-12-16
 
 ### Your year in music
