@@ -6,6 +6,16 @@
 
 ![A demo Moon Owl and Neon Fox form Lunar Arcade](docs/band.png)
 
+## A rooftop gig on your desk
+
+![The rooftop stage](docs/buddy.png)
+
+Open `index.html` or the offline build. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
+
+Tap the performer to count today. **Daily echo** flashes four notes. Repeat them on the numbered pads for one star per local day. Sound is optional. Quiet mode pauses idle movement and mutes the notes. All eight performers share progress, including demo play. The stage changes after 1, 3, 7, 14 and 30 active days. Taking time off costs nothing.
+
+**Save progress** lets you opt into browser storage. Only totals and the last interaction and win dates are saved. Uncheck to erase that browser copy. Export `PromptDuet.buddy.json` before moving or replacing the HTML, switching browsers or clearing data. Keep it private. Restoring replaces progress after confirmation.
+
 ## Spin a record on your GitHub profile
 
 ![Demo vinyl card for Neon Fox](docs/fm.svg)
@@ -86,7 +96,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.4 · Source build** | Keep local summaries and compare weekly and monthly rhythms. |
 | **v0.5 · Source build** | Explore a topic galaxy, replay its growth and export a poster. |
 | **v0.6 · Source build** | Give your GitHub profile a spinning record and invite a bandmate. |
-| **v0.7 · Next** | Grow a desktop companion that changes with your rhythms. |
+| **v0.7 · Source build** | Adopt a desk buddy and play the daily echo. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).

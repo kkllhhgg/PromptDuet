@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 0.7.0 · Desk buddy / 桌面伙伴
+
+- Take your current performer into a small browser window, play a daily four-note echo and unlock stage decorations. Progress saves are optional and separate from chat data.
+- 让当前乐手在浏览器小窗陪伴你。每天回应四个音符，累计互动天数解锁舞台装饰。陪伴存档可选，与对话资料库分开。
+
 ## 0.6.0 · PromptDuet FM / 个人主页唱片
 
 - Export a self-contained SVG with eight illustrated record labels, three sleeves and optional motion or time bands. Add a band invitation to the profile Markdown.
