@@ -1,6 +1,12 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { collect, describe } = require('../achievements.js')
+test('the first qualifying month survives later repetitions and unordered imports', () => {
+  const rows = [1, 2, 3, 4, 5].map((n) => ['2026-0' + n, month(n % 2)]).reverse()
+  assert.equal(badge(rows, 'encore').month, '2026-03')
+  assert.equal(badge(rows, 'tour').month, null)
+  assert.equal(badge(rows, 'debut').month, '2026-01')
+})
 const month = (i) => Array.from({ length: 12 }, (_, j) => (Math.floor(j / 3) === i ? 7 : 0))
 const badge = (entries, key) => collect(new Map(entries)).badges.find((b) => b.key === key)
 test('a year boundary preserves consecutive months but never pools annual totals or quarters', () => {
