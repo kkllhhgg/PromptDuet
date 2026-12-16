@@ -24,6 +24,20 @@ async function inspect() {
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
+    for (const [width, height] of [
+      [320, 568],
+      [1280, 720],
+    ]) {
+      await p.setViewportSize({ width, height })
+      for (let i = 0; i < 4; i++) {
+        const bounds = await p
+          .locator('#story')
+          .evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight])
+        assert.deepEqual(bounds, [0, 0], width + 'px chapter ' + i)
+        await p.locator('#forward').evaluate((el) => el.click())
+      }
+    }
+    await p.setViewportSize({ width: 1440, height: 900 })
     const exportCard = async (name, id) => {
       const event = p.waitForEvent('download')
       await p.click('#storyCard')
