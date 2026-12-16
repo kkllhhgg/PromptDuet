@@ -512,6 +512,277 @@
         font-size: 12px;
       }
     }
+    body:has(#story[open]) {
+      overflow: hidden;
+    }
+    #story {
+      --accent: var(--lime);
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at 78% 46%, #35245a 0%, transparent 51%),
+        radial-gradient(ellipse at 7% 100%, #252042 0%, transparent 48%), #0f0e1c;
+    }
+    #story[data-scene='months'] {
+      --accent: var(--pink);
+      background: radial-gradient(ellipse at 80% 50%, #592040, transparent 58%), #130e20;
+    }
+    #story[data-scene='clock'] {
+      background: radial-gradient(ellipse at 70% 45%, #242866, transparent 55%), #100e22;
+    }
+    #storyShell {
+      margin: auto;
+      min-height: 100%;
+      max-width: 1570px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(16px, 4vh, 52px) clamp(20px, 6vw, 100px);
+    }
+    #storyTop,
+    .storyControls,
+    .storyTools {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    #storyTop {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+    #storyTop strong {
+      margin-right: auto;
+    }
+    #storyTop strong::before {
+      content: '✳';
+      color: var(--accent);
+      margin-right: 10px;
+      font-size: 26px;
+    }
+    #storySource {
+      font-size: 13px;
+      letter-spacing: 0;
+      font-weight: 500;
+      color: #c8c4db;
+    }
+    #storyClose,
+    #back {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #ffffff42;
+      font-size: 23px;
+    }
+    #stage {
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      align-items: center;
+      gap: 2vw;
+      padding: 24px 0;
+      touch-action: pan-y pinch-zoom;
+    }
+    #art {
+      max-width: min(70vh, 720px);
+      justify-self: center;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    #chapter {
+      font-size: clamp(21px, 2.3vw, 39px);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 0;
+      font-weight: 600;
+    }
+    #track {
+      color: var(--accent);
+      font:
+        600 14px/1.3 Consolas,
+        monospace;
+      letter-spacing: 0.11em;
+      margin-bottom: 26px;
+    }
+    #value {
+      display: block;
+      letter-spacing: -0.075em;
+      font:
+        800 clamp(84px, 12vw, 210px) / 1.18 'Segoe UI',
+        Arial,
+        sans-serif;
+      color: var(--accent);
+      margin-left: -0.045em;
+      overflow-wrap: anywhere;
+    }
+    #story[data-scene='clock'] #value,
+    #story[data-scene='months'] #value,
+    #story #value.long {
+      font-size: clamp(38px, 6.8vw, 104px);
+      margin: 14px 0;
+    }
+    #story #value.extra {
+      font-size: min(5.6vw, 88px);
+    }
+    #caption {
+      font-size: clamp(21px, 2.1vw, 36px);
+      color: var(--ink);
+      line-height: 1.23;
+      max-width: 24ch;
+      letter-spacing: -0.025em;
+      font-weight: 550;
+    }
+    #detail {
+      color: #c4bfd7;
+      font-size: clamp(15px, 1.22vw, 20px);
+      line-height: 1.55;
+      max-width: 42ch;
+      margin: 20px 0 0;
+    }
+    #storyProgress {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    #storyProgress i {
+      height: 4px;
+      border-radius: 3px;
+      flex: 1;
+      background: #ffffff32;
+    }
+    #storyProgress .read {
+      background: var(--accent);
+    }
+    .storyControls {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .storyTools {
+      margin-right: auto;
+    }
+    #story .hot {
+      width: auto;
+      margin: 0;
+      min-width: 112px;
+    }
+    #toPoster {
+      min-height: 44px;
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0.2;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes turnRecord {
+      from {
+        transform: rotate(-21deg) scale(0.9);
+      }
+      to {
+        transform: rotate(0) scale(1);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #stage.enter #storyCopy,
+      #stage.enter #art {
+        animation: arrive 0.52s ease-out;
+      }
+      #story[data-scene='intro'] #stage.enter #art {
+        animation: turnRecord 1.35s ease-out;
+      }
+    }
+    @media (max-width: 760px) {
+      #storyShell {
+        padding: 16px 20px 22px;
+      }
+      #storyTop {
+        font-size: 16px;
+        gap: 9px;
+      }
+      #storyTop strong::before {
+        display: none;
+      }
+      #storySource {
+        font-size: 11px;
+      }
+      #storyYear {
+        padding: 6px;
+      }
+      #storyClose {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+      }
+      #stage {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 14px 0 20px;
+      }
+      #art {
+        grid-row: 1;
+        max-width: min(39vh, 80vw);
+      }
+      #track {
+        font-size: 11px;
+        margin-bottom: 10px;
+      }
+      #chapter {
+        font-size: 20px;
+      }
+      #value {
+        font-size: min(22vw, 11vh);
+      }
+      #story[data-scene='clock'] #value,
+      #story[data-scene='months'] #value,
+      #story #value.long {
+        font-size: 13vw;
+        margin: 8px 0;
+      }
+      #story #value.extra {
+        font-size: 10.8vw;
+      }
+      #caption,
+      #detail {
+        margin: 0 auto;
+        max-width: 32ch;
+      }
+      #caption {
+        font-size: 19px;
+      }
+      #detail {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      #storyProgress {
+        margin-bottom: 12px;
+      }
+      .storyControls {
+        gap: 8px;
+        font-size: 14px;
+      }
+      #story .hot {
+        min-width: 84px;
+        padding: 11px 16px;
+      }
+    }
+    @media (max-width: 360px) {
+      #storyTop strong {
+        font-size: 14px;
+      }
+      #storyShell {
+        padding-inline: 12px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -579,6 +850,36 @@
     </section>
   </main>
   <footer><span id="note"></span><button id="demo" data-i="demo"></button></footer>
+  <dialog id="story" aria-labelledby="storyBrand">
+    <div id="storyShell">
+      <div id="storyTop">
+        <strong id="storyBrand">PromptDuet</strong>
+        <span id="storySource"></span>
+        <select id="storyYear"></select>
+        <button id="storyClose">×</button>
+      </div>
+      <div id="stage">
+        <div id="storyCopy" aria-live="polite" aria-atomic="true">
+          <div id="track"></div>
+          <h2 id="chapter"></h2>
+          <b id="value"></b>
+          <p id="caption"></p>
+          <p id="detail"></p>
+        </div>
+        <canvas id="art" width="1100" height="1100" aria-hidden="true"></canvas>
+      </div>
+      <div>
+        <div id="storyProgress" aria-hidden="true"></div>
+        <div class="storyControls">
+          <div class="storyTools">
+            <button id="toPoster" data-i="posterLink"></button>
+          </div>
+          <button id="back">←</button>
+          <button id="forward" class="hot" autofocus></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="yearDialog" aria-labelledby="yearTitle">
     <button class="close" id="yearClose">×</button>
     <div class="row">
@@ -604,5 +905,8 @@
   <script src="sound.js"></script>
   <script src="cover.js"></script>
   <script src="recap.js"></script>
+  <script src="story.js"></script>
+  <script src="movement.js"></script>
+  <script src="viewer.js"></script>
   <script src="app.js"></script>
 </html>
