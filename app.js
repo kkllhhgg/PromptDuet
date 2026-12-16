@@ -2,6 +2,10 @@ const dict = {
   en: {
     lang: '中文',
     guide: 'How it works',
+    review: 'Year in review ↗',
+    yearTitle: 'Year in review',
+    yearHelp: 'This poster shows your own activity only. Check the counts and hours before sharing.',
+    yearSave: 'Download poster · PNG',
     load: 'Import history',
     title: 'Your AI rhythm.',
     lede: 'Turn your AI chat habits into 12 seconds of music. Play solo, compare months, or add a friend’s melody.',
@@ -34,7 +38,8 @@ const dict = {
     failed: 'No supported messages. Check the export format and try again.',
     large: 'The decoded conversations exceed 32 MiB or 512 ZIP parts. Try a smaller selection.',
     invalidZip: 'This ZIP is incomplete or damaged. Choose a fresh export.',
-    unsupportedZip: 'This ZIP format is unsupported. Extract the conversations JSON and select it instead.',
+    unsupportedZip:
+      'This ZIP format is unsupported. Extract the conversations JSON and select it instead.',
     missingZip: 'No conversations.json or numbered conversation parts found in this ZIP.',
     skip: 'Skipped rows',
     dup: 'Duplicate IDs',
@@ -59,6 +64,10 @@ const dict = {
   zh: {
     lang: 'EN',
     guide: '使用说明',
+    review: '年度回顾 ↗',
+    yearTitle: '年度回顾',
+    yearHelp: '海报只统计你自己的记录。分享前请检查提问量和活跃时段。',
+    yearSave: '下载年度海报 · PNG',
     load: '导入记录',
     title: '听见你的 AI 节奏',
     lede: '把提问时段谱成 12 秒音乐。听听上个月的自己，或与朋友合奏。',
@@ -117,6 +126,16 @@ const el = (id) => document.getElementById(id)
 let lang = navigator.language.startsWith('zh') ? 'zh' : 'en'
 const t = (k) => dict[lang][k]
 const sample = new Map([
+  ['2026-01', [12, 2, 0, 1, 18, 26, 43, 49, 32, 55, 64, 38]],
+  ['2026-02', [21, 5, 1, 4, 18, 32, 26, 40, 14, 23, 35, 22]],
+  ['2026-03', [53, 6, 1, 3, 23, 46, 28, 82, 29, 67, 128, 67]],
+  ['2026-04', [38, 6, 1, 5, 16, 51, 22, 60, 46, 70, 92, 55]],
+  ['2026-05', [35, 19, 3, 2, 20, 83, 56, 55, 65, 32, 89, 80]],
+  ['2026-06', [43, 10, 0, 2, 18, 72, 32, 96, 55, 69, 84, 58]],
+  ['2026-07', [31, 6, 0, 1, 17, 38, 34, 42, 26, 71, 53, 58]],
+  ['2026-08', [22, 4, 2, 3, 18, 39, 41, 48, 23, 19, 36, 44]],
+  ['2026-09', [56, 14, 2, 3, 22, 87, 58, 95, 78, 103, 159, 104]],
+  ['2026-10', [51, 8, 0, 5, 20, 45, 51, 78, 39, 91, 103, 76]],
   ['2026-11', [6, 2, 1, 10, 51, 75, 60, 91, 76, 62, 40, 14]],
   ['2026-12', [58, 9, 1, 2, 21, 85, 48, 89, 57, 103, 146, 97]],
 ])
@@ -142,6 +161,8 @@ function localize() {
     ['period', 'range'],
     ['seek', 'seek'],
     ['close', 'close'],
+    ['yearClose', 'close'],
+    ['year', 'yearTitle'],
     ['info', 'guide'],
   ])
     label(el(id), t(name))
@@ -149,7 +170,9 @@ function localize() {
   const range = el('period')
   range.replaceChildren(new Option(t('all'), ''))
   const dates = Array.from(months.keys()).sort().reverse()
+  el('year').replaceChildren()
   for (const year of new Set(dates.map((d) => d.slice(0, 4)))) {
+    el('year').add(new Option(year, year))
     range.add(new Option(year, year))
     dates.filter((d) => d.startsWith(year)).forEach((d) => range.add(new Option(d, d)))
   }
@@ -391,11 +414,30 @@ function download(href, name) {
   link.href = href
   link.click()
 }
-el('png').onclick = () =>
-  el('cover').toBlob((blob) => {
+function saveCanvas(canvas, name) {
+  canvas.toBlob((blob) => {
     const url = URL.createObjectURL(blob)
-    download(url, 'png')
+    download(url, name)
     setTimeout(() => URL.revokeObjectURL(url), 30000)
   })
+}
+el('png').onclick = () => saveCanvas(el('cover'), 'png')
+function showReport() {
+  paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
+}
+el('review').onclick = () => {
+  if (key) el('year').value = key.slice(0, 4)
+  else el('year').selectedIndex = 0
+  showReport()
+  el('yearDialog').showModal()
+}
+el('year').onchange = showReport
+el('yearClose').onclick = () => el('yearDialog').close()
+el('yearDialog').onclose = () => {
+  const canvas = el('poster')
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
+  canvas.removeAttribute('aria-label')
+}
+el('yearSave').onclick = () => saveCanvas(el('poster'), el('year').value + '.png')
 el('wav').onclick = () => download(audio(), 'wav')
 localize()

@@ -14,6 +14,7 @@ Open `index.html` from a local checkout, or run `node build.cjs` with Node 22+ a
 2. Choose all dates, a year, or a month. Previous month requires both consecutive calendar months to be present. Review the counts and partial-import indicators. The local time zone of the device is used for all dates.
 3. **Get my code** copies your relative distribution. A friend can paste it into **Add a friend**. Swap the codes to hear the other arrangement. The overlap is symmetric, the parts are different.
 4. Export a 1350 × 1350 PNG or a 24 kHz stereo WAV loop. Reset clears the imported summary from the UI.
+5. Open **Year in review** to save a 1080 × 1440 poster. Select the calendar year before exporting. Only your imported messages contribute, including in duet mode. A dash means no recorded activity in the available data. Check your counts and peak hours before sharing.
 
 ### Data model
 
