@@ -1,0 +1,54 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const History = require('../history.js')
+const { library, yearly } = require('../core.js')
+const { collect } = require('../achievements.js')
+const row = Array(12).fill(3)
+const file = (months) => new Blob([JSON.stringify({ format: 'promptduet/months-v1', months })])
+test('a portable import reproduces all badges and annual counts with no raw text or IDs', async () => {
+  const lib = library()
+  lib.ingest(
+    JSON.stringify(
+      [12, 3, 2, 1].map((m) => ({
+        type: 'event_msg',
+        timestamp: new Date(2026, m - 1, 2, 14).toISOString(),
+        payload: { type: 'user_message', id: 'secret-' + m, message: 'private message' },
+      })),
+    ),
+  )
+  const saved = History.encode(lib.months)
+  assert.doesNotMatch(saved, /private|secret|2026-12-02/)
+  assert.deepEqual(Object.keys(JSON.parse(saved)), ['format', 'months'])
+  const restored = await History.read(new Blob([saved]))
+  assert.deepEqual(collect(restored), collect(lib.months))
+  assert.deepEqual(yearly(restored, '2026'), yearly(lib.months, '2026'))
+  assert.equal(History.encode(restored), saved)
+})
+test('invalid rows cannot produce a partially restored library', async () => {
+  const valid = ['2025-01', row]
+  for (const bad of [
+    valid,
+    ['2025-00', row],
+    ['2025-13', row],
+    ['2101-01', row],
+    ['2026-01', Array(12).fill(0)],
+    ['2026-01', [1]],
+    ['2026-01', [...row, 4]],
+    ...[-1, 1.2, '2', Number.MAX_SAFE_INTEGER].map((v) => ['2026-01', [v, ...row.slice(1)]]),
+  ]) {
+    await assert.rejects(History.read(file([valid, bad])))
+  }
+  await assert.rejects(History.read(file([])))
+  await assert.rejects(History.read(new Blob(['{"format":"other","months":[]}'])))
+  await assert.rejects(History.read(new Blob(['{'])))
+  await assert.rejects(
+    History.read({ size: 300000, text: () => assert.fail('read oversized file') }),
+    /size/,
+  )
+})
+test('a complete calendar of supported years fits the file limit', async () => {
+  const all = new Map()
+  for (let y = 2000; y <= 2100; y++)
+    for (let m = 1; m <= 12; m++) all.set(y + '-' + String(m).padStart(2, '0'), row)
+  assert.deepEqual(await History.read(new Blob([History.encode(all)])), all)
+})
