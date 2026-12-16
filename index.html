@@ -1831,6 +1831,10 @@
         </div>
       </div>
       <div id="atlasInfo">
+        <button class="hot" id="atlasImport" data-i="atlasImport"></button>
+        <input type="file" id="atlasFiles" multiple accept=".json,.jsonl,.zip" hidden />
+        <p data-i="atlasHelp"></p>
+        <p role="status" id="atlasStatus"></p>
         <select id="topicPick"></select>
         <div aria-live="polite">
           <div id="orbitCount"></div>
@@ -1841,10 +1845,6 @@
         <label id="skyPrivacy"
           ><input type="checkbox" id="skyNames" /> <span data-i="skyNames"></span
         ></label>
-        <p data-i="atlasHelp"></p>
-        <button class="hot" id="atlasImport" data-i="atlasImport"></button>
-        <input type="file" id="atlasFiles" multiple accept=".json,.jsonl,.zip" hidden />
-        <p role="status" id="atlasStatus"></p>
       </div>
     </div>
   </dialog>

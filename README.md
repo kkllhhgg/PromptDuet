@@ -42,6 +42,16 @@ After loading your own data, use **Import history → Add missing months** with 
 
 Use files from the same time zone. Adding to a monthly-only library keeps it monthly only. Save again to keep changes. The import counters describe the latest selection.
 
+## Explore your topic galaxy
+
+![Synthetic topic galaxy showing connections to AI](docs/galaxy.png)
+
+Build the source with `node build.cjs` and open `dist/PromptDuet.html`. Choose **Topic galaxy** to explore a synthetic year. Drag or use the arrow keys to rotate. Pick a star to see how often its topic appeared alongside others. Press Play to accumulate months with recorded prompts.
+
+**Analyze chat files…** reads a separate selection locally. The galaxy uses fixed English and Chinese keywords for 24 topics. Each prompt counts at most once per topic and once per pair. Ambiguous words can give false matches. The studio summary cannot reconstruct a galaxy. Closing the viewer clears its data.
+
+Save a 1080 × 1350 PNG at the selected month. Topic names are off by default. The pattern can still suggest your interests. Check the image before sharing.
+
 ## Play your year
 
 ![PromptDuet annual story with a record drawn from synthetic activity](docs/story.png)
@@ -66,8 +76,8 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.2 · Available** | Play your year as an animated story with a personal soundtrack and vertical cards. |
 | **v0.3 · Available** | Meet your persona, collect badges and design a two-artist tour poster. |
 | **v0.4 · Source build** | Keep local summaries and compare weekly and monthly rhythms. |
-| **v0.5 · Next** | Explore a 3D map of recurring topics with optional local text analysis. |
-| v0.6 | Put a shareable activity card on your GitHub profile and choose which details to show. |
+| **v0.5 · Source build** | Explore a topic galaxy, replay its growth and export a poster. |
+| **v0.6 · Next** | Put a shareable activity card on your GitHub profile and choose which details to show. |
 | v0.7 | Grow a desktop companion that changes with your rhythms. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
 

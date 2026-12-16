@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 0.5.0 · Topic galaxy / 知识宇宙
+
+- Explore 24 topics from a separate local import. Rotate the map, replay monthly activity and export a portrait PNG with optional topic labels.
+- 单独导入对话，在本机匹配 24 个主题。旋转星图，逐月回放，导出可选主题标签的竖版海报。
+
 ## 0.4.0 · Local history and calendar reports / 本地资料库与节奏报告
 
 - Save and restore a private monthly summary. Include daily counts only if you want to restore weekly reports. Keep the file private because it shows activity patterns.
