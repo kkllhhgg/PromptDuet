@@ -6,6 +6,22 @@ module.exports = async function monthChecks(p) {
   assert.match(await p.getAttribute('#monthCanvas', 'aria-label'), /716/)
   await p.screenshot({ path: 'artifacts/month.png' })
   await p.selectOption('#monthPicker', '2026-01')
+  const pending = p.waitForEvent('download')
+  await p.click('#monthSave')
+  const image = await pending
+  assert.equal(image.suggestedFilename(), 'PromptDuet.2026-01.monthly.png')
+  await image.saveAs('artifacts/month-card.png')
+  const bytes = require('node:fs').readFileSync('artifacts/month-card.png')
+  assert.equal(bytes.readUInt32BE(16), 1080)
+  assert.equal(bytes.readUInt32BE(20), 1350)
+  assert.ok(
+    await p
+      .locator('#monthCanvas')
+      .evaluate(
+        (canvas, expected) => canvas.toDataURL().split(',')[1] === expected,
+        bytes.toString('base64'),
+      ),
+  )
   assert.match(await p.innerText('#monthExplanation'), /No records/)
   await p.keyboard.press('Escape')
   await p.waitForFunction(() => !document.querySelector('#monthCanvas').hasAttribute('aria-label'))
