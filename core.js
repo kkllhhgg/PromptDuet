@@ -1,12 +1,12 @@
 const Duet = (() => {
   // Retain only counts. A message ID is used for deduplication within this import.
-  function library() {
+  function library(onPrompt) {
     const seen = new Set(),
       months = new Map(),
       days = new Map()
     let skipped = 0,
       duplicates = 0
-    function add(type, id, time) {
+    function add(type, id, time, message) {
       const date = typeof time === 'number' ? new Date(time * 1000) : new Date(time || '')
       if (!Number.isFinite(+date) || date.getFullYear() < 2000 || date.getFullYear() > 2100) {
         skipped++
@@ -25,6 +25,28 @@ const Duet = (() => {
       months.get(month)[Math.floor(date.getHours() / 2)]++
       const day = month + '-' + String(date.getDate()).padStart(2, '0')
       days.set(day, (days.get(day) ?? 0) + 1)
+      if (onPrompt) {
+        const content =
+          type === 'chatgpt'
+            ? message.content?.parts
+            : type === 'claude'
+              ? message.text || message.content
+              : type === 'codex'
+                ? message.message
+                : message.content
+        const text = Array.isArray(content)
+          ? content
+              .map((part) =>
+                typeof part === 'string'
+                  ? part
+                  : part?.type === 'text' && typeof part.text === 'string'
+                    ? part.text
+                    : '',
+              )
+              .join(' ')
+          : content
+        if (typeof text === 'string' && text.trim()) onPrompt(month, text.trim())
+      }
     }
     function record(r) {
       if (!r || typeof r !== 'object') {
@@ -44,13 +66,14 @@ const Duet = (() => {
           visited.add(key)
           const m = nodes[key]?.message
           if (m?.author?.role === 'user' && !m.metadata?.is_visually_hidden_from_conversation)
-            add('chatgpt', m.id || key, m.create_time)
+            add('chatgpt', m.id || key, m.create_time, m)
           key = nodes[key]?.parent
         }
       } else if (Array.isArray(r.chat_messages)) {
-        for (const m of r.chat_messages) if (m?.sender === 'human') add('claude', m.uuid, m.created_at)
+        for (const m of r.chat_messages)
+          if (m?.sender === 'human') add('claude', m.uuid, m.created_at, m)
       } else if (r.type === 'event_msg' && r.payload?.type === 'user_message') {
-        add('codex', r.payload.id, r.timestamp)
+        add('codex', r.payload.id, r.timestamp, r.payload)
       } else if (
         r.type === 'user' &&
         r.message?.role === 'user' &&
@@ -65,7 +88,7 @@ const Duet = (() => {
             c.some((v) => v?.type === 'text') &&
             !c.some((v) => v?.type === 'tool_result'))
         )
-          add('claudecode', r.uuid, r.timestamp)
+          add('claudecode', r.uuid, r.timestamp, r.message)
       }
     }
     function ingest(raw) {
