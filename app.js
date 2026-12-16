@@ -4,6 +4,8 @@ const dict = {
     guide: 'How it works',
     review: 'Year in review ↗',
     posterLink: 'Poster ↗',
+    filmPlay: 'Play story',
+    filmPause: 'Pause story',
     next: 'Next →',
     back: 'Previous chapter',
     replay: 'Replay ↺',
@@ -70,6 +72,8 @@ const dict = {
     guide: '使用说明',
     review: '年度回顾 ↗',
     posterLink: '年度海报 ↗',
+    filmPlay: '播放故事',
+    filmPause: '暂停故事',
     next: '下一幕 →',
     back: '上一幕',
     replay: '重看 ↺',
@@ -439,6 +443,7 @@ function showReport() {
 }
 installViewer()
 el('toPoster').onclick = () => {
+  el('score').pause()
   el('year').value = el('storyYear').value
   showReport()
   el('yearDialog').showModal()

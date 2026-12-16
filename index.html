@@ -586,12 +586,26 @@
       padding: 24px 0;
       touch-action: pan-y pinch-zoom;
     }
-    #art {
+    #artFrame {
+      width: 100%;
       max-width: min(70vh, 720px);
       justify-self: center;
+      position: relative;
+    }
+    #art,
+    #needle {
       border: 0;
       box-shadow: none;
       border-radius: 0;
+    }
+    #needle {
+      position: absolute;
+      inset: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #needle {
+        display: none;
+      }
     }
     #chapter {
       font-size: clamp(21px, 2.3vw, 39px);
@@ -657,6 +671,37 @@
     }
     #storyProgress .read {
       background: var(--accent);
+    }
+    #storyProgress .playing {
+      background: linear-gradient(90deg, var(--accent) var(--progress), #ffffff32 0);
+    }
+    #storyError {
+      color: var(--pink);
+      margin: 0 0 12px;
+    }
+    #storyError:empty {
+      display: none;
+    }
+    #story #forward {
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      min-height: 44px;
+      padding: 0 20px;
+    }
+    #storyTime {
+      font:
+        14px Consolas,
+        monospace;
+      color: #d2ccdc;
+      white-space: nowrap;
+    }
+    #storyPlay {
+      gap: 10px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #story[data-scene='intro'] #art {
+        rotate: var(--angle, 0deg);
+      }
     }
     .storyControls {
       gap: 12px;
@@ -729,7 +774,7 @@
         text-align: center;
         padding: 14px 0 20px;
       }
-      #art {
+      #artFrame {
         grid-row: 1;
         max-width: min(39vh, 80vw);
       }
@@ -774,6 +819,28 @@
       #story .hot {
         min-width: 84px;
         padding: 11px 16px;
+      }
+    }
+    @media (max-width: 620px) {
+      #storyPlay {
+        margin-right: auto !important;
+      }
+      #story #forward {
+        padding: 0 12px;
+      }
+      .storyTools {
+        order: 1;
+        width: 100%;
+        justify-content: space-between;
+      }
+      #storyTime {
+        font-size: 12px;
+      }
+      #storyShell {
+        padding-bottom: 8px;
+      }
+      #artFrame {
+        max-width: min(35vh, 75vw);
       }
     }
     @media (max-width: 360px) {
@@ -867,16 +934,22 @@
           <p id="caption"></p>
           <p id="detail"></p>
         </div>
-        <canvas id="art" width="1100" height="1100" aria-hidden="true"></canvas>
+        <div id="artFrame" aria-hidden="true">
+          <canvas id="art" width="1100" height="1100"></canvas>
+          <canvas id="needle" width="1000" height="1000"></canvas>
+        </div>
       </div>
       <div>
         <div id="storyProgress" aria-hidden="true"></div>
+        <p id="storyError" role="status"></p>
         <div class="storyControls">
+          <button id="storyPlay" class="hot" autofocus></button>
           <div class="storyTools">
+            <span id="storyTime"></span>
             <button id="toPoster" data-i="posterLink"></button>
           </div>
           <button id="back">←</button>
-          <button id="forward" class="hot" autofocus></button>
+          <button id="forward"></button>
         </div>
       </div>
     </div>
@@ -901,6 +974,7 @@
   </dialog>
   <input type="file" id="files" accept=".json,.jsonl,.zip" multiple hidden />
   <audio id="music" preload="auto" loop></audio>
+  <audio id="score" preload="auto"></audio>
   <script src="core.js"></script>
   <script src="archive.js"></script>
   <script src="sound.js"></script>

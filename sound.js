@@ -117,6 +117,28 @@ const Score = (() => {
         d.setInt16(44 + 4 * i + 2 * c, Math.round(channels[c][i] * 32767), true)
     return buffer
   }
-  return { rate, duration, mix, wav }
+  // Two scenes share a 12s solo. The next movement uses a second per month.
+  // With two or more months the final movement pairs their endpoint melodies.
+  function annual(report) {
+    const parts = [mix(report.bins), mix(report.monthBins)]
+    if (report.duet) parts.push(mix(report.duet.start, report.duet.end))
+    const frames = rate * duration
+    const channels = [0, 1].map((side) => {
+      const track = new Float32Array(frames * parts.length)
+      parts.forEach((pair, index) => {
+        const start = frames * index
+        track.set(pair[side], start)
+        // Five milliseconds at the joins to avoid a discontinuity.
+        for (let i = 0; i < rate * 0.005; i++) {
+          const gain = i / (rate * 0.005)
+          track[start + i] *= gain
+          track[start + frames - 1 - i] *= gain
+        }
+      })
+      return track
+    })
+    return wav(channels)
+  }
+  return { rate, duration, mix, wav, annual }
 })()
 if (typeof module !== 'undefined') module.exports = Score
