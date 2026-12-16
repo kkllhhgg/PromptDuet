@@ -1,5 +1,12 @@
 # PromptDuet
 
+## 0.6.0 · PromptDuet FM / 个人主页唱片
+
+- Export a self-contained SVG with eight illustrated record labels, three sleeves and optional motion or time bands. Add a band invitation to the profile Markdown.
+- Refresh the image locally from a saved library with `node profile.cjs`. No account or scheduled service required.
+- 导出独立 SVG，提供八种乐手图案、三款封套、动画与可选作息横条。可为主页 Markdown 添加组队邀请。
+- 用 `node profile.cjs` 从本地资料库更新图片，无需账号或定时服务。
+
 ## 0.5.0 · Topic galaxy / 知识宇宙
 
 - Explore 24 topics from a separate local import. Rotate the map, replay monthly activity and export a portrait PNG with optional topic labels.

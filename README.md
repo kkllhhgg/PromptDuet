@@ -6,6 +6,14 @@
 
 ![A demo Moon Owl and Neon Fox form Lunar Arcade](docs/band.png)
 
+## Spin a record on your GitHub profile
+
+![Demo vinyl card for Neon Fox](docs/fm.svg)
+
+Open `index.html` from the source checkout. Select your own data and period, then **GitHub profile card**. Choose a sleeve and save **PromptDuet.fm.svg**. Place it beside your profile README.md and paste **Copy Markdown** there. Click **Invite a surprise role** first to add a band challenge. Visitors can click the card to find their own role.
+
+The disc spins where SVG animation is supported. The waveform is decorative. Time bands are off by default. [Refresh the image locally and review privacy settings](docs/profile.md).
+
 ## Find your bandmate
 
 1. Open the download and choose **Meet your AI persona**. Try the demo first. Switch between November and December to see two different performers.
@@ -77,8 +85,8 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.3 · Available** | Meet your persona, collect badges and design a two-artist tour poster. |
 | **v0.4 · Source build** | Keep local summaries and compare weekly and monthly rhythms. |
 | **v0.5 · Source build** | Explore a topic galaxy, replay its growth and export a poster. |
-| **v0.6 · Next** | Put a shareable activity card on your GitHub profile and choose which details to show. |
-| v0.7 | Grow a desktop companion that changes with your rhythms. |
+| **v0.6 · Source build** | Give your GitHub profile a spinning record and invite a bandmate. |
+| **v0.7 · Next** | Grow a desktop companion that changes with your rhythms. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
