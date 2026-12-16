@@ -1,3 +1,26 @@
+// Keep the playback marker separate so the artwork can stay cached.
+function markBeat(canvas, id, second) {
+  const g = canvas.getContext('2d')
+  g.clearRect(0, 0, 1000, 1000)
+  if (second === null || id === 'intro') return
+  g.save()
+  g.fillStyle = '#fffaf0'
+  g.shadowColor = '#ffffff'
+  g.shadowBlur = 16
+  if (id === 'clock') {
+    g.translate(500, 500)
+    g.rotate((Math.PI * (second + 0.5)) / 6)
+    g.beginPath()
+    g.arc(0, -426, 12, 0, 2 * Math.PI)
+    g.fill()
+  } else if (id === 'months') {
+    g.fillRect(48 + second * 78, 895, 46, 7)
+  } else {
+    g.fillRect(36 + second * 84, 140, 5, 720)
+  }
+  g.restore()
+}
+
 // Square artwork for each movement. Every quantity comes from the selected year.
 function paintMovement(canvas, report, scene) {
   const g = canvas.getContext('2d')

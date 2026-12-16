@@ -6,19 +6,25 @@ function installViewer() {
   let chapters, report, current
   const score = el('score'),
     play = el('storyPlay')
-  let url, frame
+  let url, frame, beat
   const stamp = (t) => '0:' + String(Math.floor(t)).padStart(2, '0')
   function position(time) {
     const scene = chapters[current]
     const progress = Math.min(1, Math.max(0, (time - scene.start) / (scene.end - scene.start)))
-    el('storyTime').textContent = stamp(time) + ' / ' + stamp(chapters.at(-1).end)
+    const tick = Math.floor(time)
+    if (beat !== tick) {
+      beat = tick
+      el('storyTime').textContent = stamp(time) + ' / ' + stamp(chapters.at(-1).end)
+      markBeat(el('needle'), scene.id, !url || time >= scene.end ? null : tick % 12)
+    }
     const bar = el('storyProgress').children[current]
     bar.classList.toggle('playing', progress > 0 && progress < 1)
     bar.style.setProperty('--progress', progress * 100 + '%')
-    art.style.setProperty('--angle', time * 9 + 'deg')
+    if (scene.id === 'intro') art.style.setProperty('--angle', time * 9 + 'deg')
   }
   function go(index, seek = true) {
     current = index
+    beat = null
     const scene = chapters[index]
     viewer.dataset.scene = scene.id
     el('track').textContent =
@@ -72,6 +78,7 @@ function installViewer() {
     if (!url) {
       url = URL.createObjectURL(new Blob([Score.annual(report)], { type: 'audio/wav' }))
       score.src = url
+      beat = null
       score.currentTime = chapters[current].start
     }
     if (score.ended) go(0)
@@ -130,6 +137,7 @@ function installViewer() {
     clearAudio()
     start = null
     chapters = report = null
+    markBeat(el('needle'), '', null)
     art.getContext('2d').clearRect(0, 0, art.width, art.height)
     for (const id of ['track', 'chapter', 'value', 'caption', 'detail', 'storySource'])
       el(id).textContent = ''

@@ -45,6 +45,9 @@ async function inspect() {
     assert.ok(await p.locator('#score').evaluate((a) => a.paused))
     await p.click('#forward')
     assert.equal(await p.locator('#score').evaluate((a) => a.currentTime), 12)
+    assert.ok(
+      await p.locator('#needle').evaluate((c) => c.getContext('2d').getImageData(65, 898, 1, 1).data[3]),
+    )
     await p.click('#storyPlay')
     await p.click('#toPoster')
     assert.ok(await p.locator('#score').evaluate((a) => a.paused))
