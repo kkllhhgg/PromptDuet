@@ -1,5 +1,8 @@
 const dict = {
   en: {
+    buddyOpen: '✦ Desk buddy',
+    buddyHint: 'Tap your buddy once a day',
+    buddyQuiet: 'Quiet mode',
     fmTitle: 'GitHub profile card',
     fmColor: 'Sleeve',
     fmNight: 'Midnight',
@@ -153,6 +156,9 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    buddyOpen: '✦ 桌面伙伴',
+    buddyHint: '每天点一点伙伴，累计陪伴天数',
+    buddyQuiet: '安静模式',
     fmTitle: 'GitHub 主页卡片',
     fmColor: '唱片封套',
     fmNight: '午夜',
@@ -344,6 +350,8 @@ function localize() {
     ['monthClose', 'close'],
     ['atlasClose', 'close'],
     ['fmClose', 'close'],
+    ['buddyClose', 'close'],
+    ['buddyPet', 'buddyHint'],
     ['fmEmbed', 'fmCopy'],
     ['topicPick', 'pickTopic'],
     ['zoomIn', 'zoomIn'],
@@ -687,6 +695,7 @@ installMonthView()
 installTrends()
 installAtlas()
 installProfile()
+installBuddy()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()
