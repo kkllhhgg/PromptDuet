@@ -1537,6 +1537,27 @@
       padding: clamp(14px, 3vw, 28px);
       background: #201e2a;
     }
+    #fmEmbed {
+      width: 100%;
+      background: #12111b;
+      color: #cfc5ee;
+      padding: 12px;
+      border: 1px solid #48405b;
+      border-radius: 12px;
+      font-size: 13px;
+      resize: vertical;
+    }
+    #fmRoom .fmActions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #fmRoom .fmActions button {
+      flex: 1 1 160px;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid #68607e;
+    }
     #fmRoom h2 {
       margin: 0;
       font-size: 22px;
@@ -1878,7 +1899,17 @@
       <label><input type="checkbox" id="fmActivity" /><span data-i="fmActivity"></span></label>
     </div>
     <p role="status" id="fmNote"></p>
-    <button class="hot" id="fmSave" data-i="fmSave"></button>
+    <div class="fmActions">
+      <button class="hot" id="fmSave" data-i="fmSave"></button>
+      <button id="fmCopy" data-i="fmCopy"></button>
+    </div>
+    <p data-i="fmGuide"></p>
+    <p id="fmFeedback" role="status"></p>
+    <textarea rows="3" readonly id="fmEmbed"></textarea>
+    <div class="fmActions">
+      <button id="fmRoll" data-i="fmRoll"></button>
+      <button id="fmClear" data-i="fmClear" hidden></button>
+    </div>
   </dialog>
   <dialog id="atlas" aria-labelledby="atlasTitle">
     <div id="atlasTop">

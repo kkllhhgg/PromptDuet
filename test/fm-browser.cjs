@@ -6,6 +6,29 @@ module.exports = async (p) => {
     assert.equal(await p.isChecked('#fmActivity'), false)
   }
   await open()
+  const markdown = () => p.inputValue('#fmEmbed')
+  const base = await markdown()
+  assert.match(base, /PromptDuet\.fm\.svg.*#find-your-bandmate/)
+  await p.click('#fmRoll')
+  const first = await markdown()
+  assert.match(first, /DEMO · I’m .* Looking for .* to form/)
+  await p.click('#fmRoll')
+  assert.notEqual(first, await markdown())
+  await p.click('#fmClear')
+  assert.equal(await markdown(), base)
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }),
+  )
+  await p.click('#fmCopy')
+  assert.equal(
+    await p.locator('#fmEmbed').evaluate((n) => n.value.slice(n.selectionStart, n.selectionEnd)),
+    base,
+  )
+  await p.evaluate(() => {
+    delete navigator.clipboard
+  })
+  await p.click('#fmRoll')
+  await p.click('#fmClear')
   await p.locator('#fmRoom').screenshot({ path: 'artifacts/fm.png' })
   await p.selectOption('#fmTheme', 'paper')
   await p.check('#fmActivity')
@@ -23,6 +46,9 @@ module.exports = async (p) => {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await open()
   assert.equal(await p.isChecked('#fmMotion'), false)
+  assert.match(await markdown(), /README.zh-CN.md#找到你的乐队搭档/)
+  await p.click('#fmRoll')
+  assert.match(await markdown(), /一起组建/)
   assert.ok(await p.locator('#fmRoom').evaluate((n) => n.scrollWidth <= n.clientWidth))
   await p.locator('#fmRoom').screenshot({ path: 'artifacts/fm-mobile.png' })
   await p.click('#fmClose')
