@@ -18,6 +18,12 @@ Roles are playful descriptions of when you prompt. They can hint at your routine
 
 The collection is rebuilt from the open import and disappears on reload. [See character rules and achievements](docs/roles.md). No account, API key or persistent profile.
 
+### Compare monthly mixes
+
+In the local development build, choose **Monthly mix**. The report opens on the studio month or the latest recorded month of the selected period. The two bars per slot show counts on the same scale. Change is the difference in recorded totals. Overlap compares relative activity, so two months with very different totals can sound alike. If the previous calendar month is missing, the report shows just one month.
+
+**Compare in studio** loads the selected pair for playback. Closing the report preserves the studio selection. **Save monthly mix** exports the displayed 1080 × 1350 PNG. Review its dates, counts and time patterns before sharing. Partial imports can skew comparisons.
+
 ### Keep your collection locally
 
 In this source build, open **Local library** in the footer after importing your own records. **Save all months** downloads `PromptDuet.library.json`, even if you are listening to just one month. The file contains month labels and 12 counts per month in the original local time slots. It omits messages, IDs, selected filters and friend codes. Keep it private. It is unencrypted and reveals activity patterns.
