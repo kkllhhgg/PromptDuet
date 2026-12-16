@@ -21,6 +21,10 @@ function installPassRoom() {
     const [name, hint] = Achievements.describe(badge, lang)
     el('badgeWhy').textContent = name + ' · ' + hint
     el('pin').disabled = !badge.earned
+    el('revisit').hidden = !badge.earned
+    el('revisit').textContent = badge.earned
+      ? (lang === 'zh' ? '回看达成月 ' : 'Revisit ') + badge.month + ' ↗'
+      : ''
     el('pin').textContent = t(!badge.earned ? 'locked' : pinned === badge ? 'detach' : 'attach')
     for (const tile of el('badgeTiles').children)
       tile.setAttribute('aria-pressed', tile.value === badge.key)
@@ -64,6 +68,13 @@ function installPassRoom() {
   }
   el('pin').onclick = () => setPin(pinned === inspected ? null : inspected)
   el('pinLabel').onclick = () => setPin(null)
+  el('revisit').onclick = () => {
+    if (!inspected?.month) return
+    range.value = inspected.month
+    range.onchange()
+    switchPanel('myRole')
+    el('myRole').focus()
+  }
   const teaser = el('teaser')
   drawPerformer(teaser.getContext('2d'), Lineup.member('fox', 'en'), 78, 78, 156)
   function renderPass() {
@@ -135,6 +146,7 @@ function installPassRoom() {
     if (room.open) return
     collection = member = null
     pinned = inspected = null
+    el('revisit').textContent = ''
     el('badgeTiles').replaceChildren()
     for (const id of ['pinLabel', 'badgeWhy', 'myAwards', 'pin']) el(id).textContent = ''
     el('pinLabel').removeAttribute('aria-label')

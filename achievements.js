@@ -14,6 +14,13 @@ const Achievements = ((cast) => {
       seasons = 0,
       year = 0
     const timeline = []
+    const badges = definitions.map(([key, goal]) => ({
+      key,
+      goal,
+      count: 0,
+      earned: false,
+      month: null,
+    }))
     for (const key of [...months.keys()].sort()) {
       const [y, m] = key.split('-').map(Number)
       const serial = y * 12 + m
@@ -36,23 +43,25 @@ const Achievements = ((cast) => {
       before = joined ? prev : null
       prev = role
       last = serial
+      const progress = {
+        debut: 1,
+        trio: longest,
+        seasons,
+        remix: roster.size,
+        resident: steady,
+        album: year,
+        tour: calendar.size,
+        encore,
+      }
+      for (const badge of badges) {
+        if (badge.earned) continue
+        badge.count = Math.min(progress[badge.key], badge.goal)
+        if (badge.count === badge.goal) {
+          badge.earned = true
+          badge.month = key
+        }
+      }
     }
-    const values = [
-      Math.min(months.size, 1),
-      longest,
-      seasons,
-      roster.size,
-      steady,
-      year,
-      calendar.size,
-      encore,
-    ]
-    const badges = definitions.map(([key, goal], i) => ({
-      key,
-      goal,
-      count: Math.min(values[i], goal),
-      earned: values[i] >= goal,
-    }))
     return { timeline, badges }
   }
   const definitions = [
