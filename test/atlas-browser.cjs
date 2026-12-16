@@ -60,6 +60,8 @@ module.exports = async (p) => {
   assert.equal(await p.isChecked('#skyNames'), false)
   assert.ok((await p.locator('#topicPick option').count()) > 15)
   await p.locator('#sky').screenshot()
+  const box = await p.locator('#atlasImport').boundingBox()
+  assert.ok(box.y + box.height <= 844)
   await p.screenshot({ path: 'artifacts/atlas-mobile.png' })
   await p.click('#atlasClose')
   await p.setViewportSize({ width: 1440, height: 900 })
