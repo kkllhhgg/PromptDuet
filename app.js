@@ -5,6 +5,7 @@ const dict = {
     review: 'Year in review ↗',
     posterLink: 'Poster ↗',
     filmPlay: 'Play story',
+    suite: 'Save annual audio',
     filmPause: 'Pause story',
     next: 'Next →',
     back: 'Previous chapter',
@@ -73,6 +74,7 @@ const dict = {
     review: '年度回顾 ↗',
     posterLink: '年度海报 ↗',
     filmPlay: '播放故事',
+    suite: '下载年度配乐',
     filmPause: '暂停故事',
     next: '下一幕 →',
     back: '上一幕',
@@ -178,6 +180,7 @@ function localize() {
     ['storyYear', 'yearTitle'],
     ['back', 'back'],
     ['storyClose', 'close'],
+    ['storyWav', 'suite'],
     ['info', 'guide'],
   ])
     label(el(id), t(name))

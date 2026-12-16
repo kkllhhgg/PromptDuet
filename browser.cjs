@@ -24,6 +24,13 @@ async function inspect() {
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
+    const scoreDownload = p.waitForEvent('download')
+    await p.click('#storyWav')
+    const suite = await scoreDownload
+    assert.equal(suite.suggestedFilename(), 'PromptDuet.2026.story.wav')
+    await suite.saveAs('artifacts/annual.wav')
+    assert.equal(fs.statSync('artifacts/annual.wav').size, 44 + 36 * 24000 * 4)
+    assert.ok(await p.locator('#score').evaluate((a) => a.paused && !a.hasAttribute('src')))
     for (const id of ['clock', 'months', 'duet']) {
       await p.click('#forward')
       assert.equal(await p.getAttribute('#story', 'data-scene'), id)

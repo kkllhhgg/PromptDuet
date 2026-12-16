@@ -6,7 +6,16 @@ function installViewer() {
   let chapters, report, current
   const score = el('score'),
     play = el('storyPlay')
-  let url, frame, beat
+  let url, frame, beat, soundtrack
+  function audioFile() {
+    return (soundtrack ??= new Blob([Score.annual(report)], { type: 'audio/wav' }))
+  }
+  el('storyWav').onclick = () => {
+    // A short-lived download URL survives closing the viewer during a save.
+    const href = URL.createObjectURL(audioFile())
+    download(href, report.year + '.story.wav')
+    setTimeout(() => URL.revokeObjectURL(href), 30000)
+  }
   const stamp = (t) => '0:' + String(Math.floor(t)).padStart(2, '0')
   function position(time) {
     const scene = chapters[current]
@@ -67,6 +76,7 @@ function installViewer() {
     score.pause()
     if (url) URL.revokeObjectURL(url)
     url = null
+    soundtrack = null
     score.removeAttribute('src')
     score.load()
     el('storyError').textContent = ''
@@ -76,7 +86,7 @@ function installViewer() {
     if (!score.paused) return score.pause()
     el('storyError').textContent = ''
     if (!url) {
-      url = URL.createObjectURL(new Blob([Score.annual(report)], { type: 'audio/wav' }))
+      url = URL.createObjectURL(audioFile())
       score.src = url
       beat = null
       score.currentTime = chapters[current].start
