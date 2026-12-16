@@ -2,13 +2,15 @@
 
 把你与 AI 对话的时段谱成 12 秒音乐。可以独奏，也能听听上个月的自己，或把短码发给朋友合奏。
 
-[English](README.md) · [试听示例](docs/duet.wav)
+[**下载 PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [English](README.md) · [试听示例](docs/duet.wav) · [参与贡献](CONTRIBUTING.md)
 
 ![两条合成示例旋律在十二个时段中的分布](docs/studio-zh.png)
 
 ## 本地使用
 
-直接打开源码目录中的 `index.html`。也可用 Node 22+ 运行 `node build.cjs`，双击 `dist/PromptDuet.html`。单文件无需安装、服务器、联网或账号。初始曲目使用虚构数据。点击播放，切换到「独奏」和「上个月」即可听出差别。
+下载 HTML 文件后用新版浏览器打开。点击播放，切换到「独奏」和「上个月」即可听出差别。初始曲目使用虚构数据，无需导入个人记录即可试用所有导出功能。单文件无需安装、服务器、联网或账号。
+
+也可以直接打开源码目录中的 `index.html`，或用 Node 22+ 运行 `node build.cjs` 生成 `dist/PromptDuet.html` 和 `dist/SHA256SUMS.txt`。如需校验下载内容，请将 HTML 文件的 SHA-256 与[发布页](https://github.com/kkllhhgg/PromptDuet/releases/latest)的校验值比对。
 
 1. 点击「导入记录」，选择导出的 ZIP、JSON 或 JSONL，可多选，解压后对话合计上限 32 MiB。不要重复选择相同的记录。
 2. 选择全部日期、整年或单月。对比上个月要求两个相邻自然月都有数据。按当前设备时区统计。请检查提问总数和底部导入提示。

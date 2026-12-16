@@ -2,13 +2,15 @@
 
 **Turn the hours you talk to AI into a 12-second duet.** Play your own track, hear how it changed since last month, or exchange compact activity codes with a friend.
 
-[中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav)
+[**Download PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
 ![Synthetic data showing two melodies over 12 time slots](docs/studio.png)
 
 ## Play locally
 
-Open `index.html` from a local checkout, or run `node build.cjs` with Node 22+ and open `dist/PromptDuet.html`. The portable HTML needs no server or installation. The initial track is synthetic. Press Play, switch to Solo, then try Previous month. No account, network connection or audio packs are needed.
+Save the HTML file and open it in a recent browser. Press **Play**, switch to **Solo**, then try **Previous month**. The initial track is synthetic. You can try every export without using your own files. No account, server or installation is needed.
+
+From a source checkout, open `index.html` directly or run `node build.cjs` with Node 22+ to create `dist/PromptDuet.html` and `dist/SHA256SUMS.txt`. To verify a release, compare the SHA-256 digest of the downloaded HTML with the checksum on the [release page](https://github.com/kkllhhgg/PromptDuet/releases/latest).
 
 1. Choose **Import history** and select a ZIP export, JSON or JSONL files. The combined limit is 32 MiB of decoded conversation data. Only select each record once.
 2. Choose all dates, a year, or a month. Previous month requires both consecutive calendar months to be present. Review the counts and partial-import indicators. The local time zone of the device is used for all dates.
