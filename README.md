@@ -1,18 +1,32 @@
 # PromptDuet
 
-**Turn the hours you talk to AI into a 12-second duet.** Play your own track, hear how it changed since last month, or exchange compact activity codes with a friend.
+**What would your year with AI sound like?** Play an animated recap of your prompts and hear a duet between your first and last recorded months. Everything runs in one offline HTML file.
 
 [**Download PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
-![Synthetic data showing two melodies over 12 time slots](docs/studio.png)
+![PromptDuet annual story with a record drawn from synthetic activity](docs/story.png)
+
+## Play your year
+
+Open the download in a recent browser and choose **Year in review → Play story**. Try the built-in demo first. No account, setup or chat export required.
+
+| Time | What you hear |
+| --- | --- |
+| 0:00–0:12 | One day made from a year of prompts. Each two-hour window gets one second. The clock appears halfway through. |
+| 0:12–0:24 | A second per calendar month. Months without records add no melody note. The backing track continues. |
+| 0:24–0:36 | Your earliest and latest recorded months play together. With only one month, the story ends at 0:24. |
+
+Choose a year, swipe horizontally or use the arrow keys. You can also read at your own pace without sound. Switching years stops the music. The player respects reduced motion.
+
+Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole score or **Poster** for an annual summary. These use only your own selected year, even in friend mode. Review exported files before sharing. They can reveal counts and timing patterns. A gap in the export does not prove you were inactive.
 
 ## Roadmap
 
 | Version | What you can do |
 | --- | --- |
 | **v0.1 · Available** | Hear your AI activity, trade duet codes and save an annual poster. |
-| **v0.2 · Next** | Play your year as an animated story with a soundtrack composed from your own hours. |
-| v0.3 | Collect playful personas and milestones based on when you chat. |
+| **v0.2 · Available** | Play your year as an animated story with a personal soundtrack and vertical cards. |
+| **v0.3 · Next** | Collect playful personas and milestones based on when you chat. |
 | v0.4 | Keep a local history and compare your rhythms week to week and month to month. |
 | v0.5 | Explore a 3D map of recurring topics with optional local text analysis. |
 | v0.6 | Put a shareable activity card on your GitHub profile and choose which details to show. |
@@ -21,7 +35,9 @@
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
-## Play locally
+## Make a 12-second studio mix
+
+![Synthetic data showing two melodies over 12 time slots](docs/studio.png)
 
 Save the HTML file and open it in a recent browser. Press **Play**, switch to **Solo**, then try **Previous month**. The initial track is synthetic. You can try every export without using your own files. No account, server or installation is needed.
 
@@ -31,7 +47,7 @@ From a source checkout, open `index.html` directly or run `node build.cjs` with 
 2. Choose all dates, a year, or a month. Previous month requires both consecutive calendar months to be present. Review the counts and partial-import indicators. The local time zone of the device is used for all dates.
 3. **Get my code** copies your relative distribution. A friend can paste it into **Add a friend**. Swap the codes to hear the other arrangement. The overlap is symmetric, the parts are different.
 4. Export a 1350 × 1350 PNG or a 24 kHz stereo WAV loop. Reset clears the imported summary from the UI.
-5. Open **Year in review** to save a 1080 × 1440 poster. Select the calendar year before exporting. Only your imported messages contribute, including in duet mode. A dash means no recorded activity in the available data. Check your counts and peak hours before sharing.
+5. Open **Year in review → Poster** to save a 1080 × 1440 summary. A dash marks a month without records.
 
 ### Data model
 
