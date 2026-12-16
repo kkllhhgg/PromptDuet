@@ -24,6 +24,7 @@ async function inspect() {
     await require('./test/pass-browser.cjs')(p)
     await require('./test/month-browser.cjs')(p)
     await require('./test/atlas-browser.cjs')(p)
+    await require('./test/fm-browser.cjs')(p)
     await require('./test/trends-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')

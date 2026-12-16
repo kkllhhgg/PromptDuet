@@ -1531,6 +1531,52 @@
       flex: none;
       accent-color: var(--lime);
     }
+    #fmRoom {
+      width: 820px;
+      max-width: 96vw;
+      padding: clamp(14px, 3vw, 28px);
+      background: #201e2a;
+    }
+    #fmRoom h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    #fmRoom p {
+      font-size: 14px;
+      color: #d0cbdc;
+      margin: 8px 0 14px;
+    }
+    #fmArt {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+    #fmControls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    #fmControls label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #fmControls input {
+      accent-color: var(--lime);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+    #fmTheme {
+      background: #302b41;
+      color: white;
+      border-radius: 12px;
+      padding: 8px;
+    }
+    #fmOpen,
     #atlasOpen {
       color: #c9b8ff;
       border: 1px solid #594877;
@@ -1728,6 +1774,7 @@
         width: 34px;
         height: 34px;
       }
+      #fmOpen,
       #atlasOpen {
         font-size: 12px;
         padding: 6px 9px;
@@ -1770,6 +1817,7 @@
       <div class="row reviewRow">
         <div class="kicker" id="source"></div>
         <div class="reviews">
+          <button id="fmOpen" data-i="fmTitle"></button>
           <button id="atlasOpen" data-i="atlasTitle"></button>
           <button id="monthOpen" data-i="monthly"></button>
           <button id="review" data-i="review"></button>
@@ -1813,6 +1861,25 @@
     <button id="libraryOpen" data-i="libraryOpen"></button>
     <button id="demo" data-i="demo"></button>
   </footer>
+  <dialog id="fmRoom" aria-labelledby="fmTitle">
+    <button class="close" id="fmClose">×</button>
+    <h2 id="fmTitle" data-i="fmTitle"></h2>
+    <p id="fmRange"></p>
+    <img id="fmArt" alt="" />
+    <div id="fmControls">
+      <label
+        ><span data-i="fmColor"></span
+        ><select id="fmTheme">
+          <option value="night" data-i="fmNight"></option>
+          <option value="paper" data-i="fmPaper"></option>
+          <option value="pool" data-i="fmPool"></option></select
+      ></label>
+      <label><input type="checkbox" id="fmMotion" /><span data-i="fmMotion"></span></label>
+      <label><input type="checkbox" id="fmActivity" /><span data-i="fmActivity"></span></label>
+    </div>
+    <p role="status" id="fmNote"></p>
+    <button class="hot" id="fmSave" data-i="fmSave"></button>
+  </dialog>
   <dialog id="atlas" aria-labelledby="atlasTitle">
     <div id="atlasTop">
       <h2 id="atlasTitle" data-i="atlasTitle"></h2>
@@ -2039,5 +2106,7 @@
   <script src="gig.js"></script>
   <script src="invitation.js"></script>
   <script src="greenroom.js"></script>
+  <script src="signal.js"></script>
+  <script src="fm.js"></script>
   <script src="app.js"></script>
 </html>
