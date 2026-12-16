@@ -3,5 +3,6 @@ node_modules/
 dist/
 *.jsonl
 conversations*.json
+PromptDuet.library*.json
 *.zip
 *.bundle
