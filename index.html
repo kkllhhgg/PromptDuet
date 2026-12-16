@@ -1626,8 +1626,22 @@
       font-size: 13px;
       margin: 6px 0;
     }
+    #buddyStage label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #buddyStage [data-i='buddyHint'] {
+      width: 100%;
+      text-align: left;
+    }
+    #buddyStage #buddyQuiet,
+    #buddyStage #buddyPin {
+      flex: 1;
+    }
     #buddyMemory #rememberBuddy,
     #buddyStage #echoAudio {
+      margin: 0;
       width: auto;
       vertical-align: middle;
       accent-color: var(--tint);

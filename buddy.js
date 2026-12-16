@@ -208,6 +208,7 @@ function installBuddy() {
       }),
   )
   el('buddyPet').onclick = () => {
+    if (sequence) finish()
     const before = play()
     say(
       before.days !== state.days
@@ -221,7 +222,7 @@ function installBuddy() {
   el('buddyQuiet').onclick = () => {
     quiet = !quiet
     el('buddyQuiet').setAttribute('aria-pressed', String(quiet))
-    say(quiet ? tr('I’ll wait here.', '我在这里安静等你。') : artist.line)
+    if (!sequence) say(quiet ? tr('I’ll wait here.', '我在这里安静等你。') : artist.line)
     draw()
   }
   function unpin() {
