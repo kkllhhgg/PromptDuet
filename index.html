@@ -588,7 +588,7 @@
     }
     #artFrame {
       width: 100%;
-      max-width: min(70vh, 720px);
+      max-width: min(68vh, 720px);
       justify-self: center;
       position: relative;
     }
@@ -715,7 +715,7 @@
       margin: 0;
       min-width: 112px;
     }
-    #toPoster {
+    .storyTools button {
       min-height: 44px;
     }
     @keyframes arrive {
@@ -822,6 +822,10 @@
       }
     }
     @media (max-width: 620px) {
+      .storyTools {
+        gap: 6px;
+        font-size: 13px;
+      }
       #storyPlay {
         margin-right: auto !important;
       }
@@ -841,6 +845,28 @@
       }
       #artFrame {
         max-width: min(35vh, 75vw);
+      }
+    }
+    @media (max-width: 760px) and (max-height: 680px) {
+      #artFrame {
+        max-width: min(26vh, 66vw);
+      }
+      #stage {
+        padding: 6px 0 12px;
+        gap: 6px;
+      }
+      #storyShell {
+        padding-top: 8px;
+      }
+      #track {
+        margin-bottom: 6px;
+      }
+      #detail {
+        margin-top: 6px;
+        line-height: 1.35;
+      }
+      #caption {
+        font-size: 17px;
       }
     }
     @media (max-width: 360px) {
@@ -946,6 +972,8 @@
           <button id="storyPlay" class="hot" autofocus></button>
           <div class="storyTools">
             <span id="storyTime"></span>
+            <button id="storyWav">WAV ↓</button>
+            <button id="storyCard" data-i="saveScene"></button>
             <button id="toPoster" data-i="posterLink"></button>
           </div>
           <button id="back">←</button>
@@ -982,6 +1010,7 @@
   <script src="recap.js"></script>
   <script src="story.js"></script>
   <script src="movement.js"></script>
+  <script src="card.js"></script>
   <script src="viewer.js"></script>
   <script src="app.js"></script>
 </html>

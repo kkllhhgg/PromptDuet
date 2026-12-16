@@ -25,6 +25,8 @@ test('both translations describe ties and the actual endpoint months', () => {
   const en = chapters(report, 'en'),
     zh = chapters(report, 'zh')
   assert.match(en[1].detail, /2 tied/)
+  assert.match(zh[1].title, /并列/)
+  assert.match(en[1].title, /One of/)
   assert.match(zh[2].detail, /2 个月并列/)
   assert.match(en[3].caption, /May and November/)
   assert.match(zh[3].caption, /5 月与 11 月/)

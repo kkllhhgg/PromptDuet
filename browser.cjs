@@ -24,6 +24,38 @@ async function inspect() {
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
+    for (const [width, height] of [
+      [320, 568],
+      [1280, 720],
+    ]) {
+      await p.setViewportSize({ width, height })
+      for (let i = 0; i < 4; i++) {
+        const bounds = await p
+          .locator('#story')
+          .evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight])
+        assert.deepEqual(bounds, [0, 0], width + 'px chapter ' + i)
+        await p.locator('#forward').evaluate((el) => el.click())
+      }
+    }
+    await p.setViewportSize({ width: 1440, height: 900 })
+    const exportCard = async (name, id) => {
+      const event = p.waitForEvent('download')
+      await p.click('#storyCard')
+      const dl = await event
+      assert.equal(dl.suggestedFilename(), 'PromptDuet.2026.' + id + '.png')
+      const dest = 'artifacts/' + name + '.png'
+      await dl.saveAs(dest)
+      const bytes = fs.readFileSync(dest)
+      assert.equal(bytes.readUInt32BE(16), 1080)
+      assert.equal(bytes.readUInt32BE(20), 1920)
+    }
+    const scoreDownload = p.waitForEvent('download')
+    await p.click('#storyWav')
+    const suite = await scoreDownload
+    assert.equal(suite.suggestedFilename(), 'PromptDuet.2026.story.wav')
+    await suite.saveAs('artifacts/annual.wav')
+    assert.equal(fs.statSync('artifacts/annual.wav').size, 44 + 36 * 24000 * 4)
+    assert.ok(await p.locator('#score').evaluate((a) => a.paused && !a.hasAttribute('src')))
     for (const id of ['clock', 'months', 'duet']) {
       await p.click('#forward')
       assert.equal(await p.getAttribute('#story', 'data-scene'), id)
@@ -32,6 +64,7 @@ async function inspect() {
     await p.click('#forward')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.keyboard.press('ArrowRight')
+    await exportCard('clock-card', 'clock')
     assert.equal(await p.innerText('#value'), '20:00–22:00')
     await p.keyboard.press('ArrowLeft')
     await p.keyboard.press('ArrowLeft')
@@ -80,6 +113,7 @@ async function inspect() {
     await p.screenshot({ path: 'artifacts/mobile.png', fullPage: true })
     await p.click('#review')
     await p.screenshot({ path: 'artifacts/story-mobile.png', animations: 'disabled' })
+    await exportCard('intro-card', 'intro')
     const swipe = async (x, y) => {
       const touch = { pointerType: 'touch', pointerId: 5, isPrimary: true }
       await p.dispatchEvent('#stage', 'pointerdown', { ...touch, clientX: 200, clientY: 150 })
