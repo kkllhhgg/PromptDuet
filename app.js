@@ -1,6 +1,7 @@
 const dict = {
   en: {
     buddyOpen: '✦ Desk buddy',
+    echoSound: 'Sound',
     buddyHint: 'Tap your buddy once a day',
     buddyQuiet: 'Quiet mode',
     buddyPin: '↗ Mini window',
@@ -158,6 +159,7 @@ const dict = {
   },
   zh: {
     buddyOpen: '✦ 桌面伙伴',
+    echoSound: '音效',
     buddyHint: '每天点一点伙伴，累计陪伴天数',
     buddyQuiet: '安静模式',
     buddyPin: '↗ 桌面小窗',

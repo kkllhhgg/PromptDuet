@@ -6,6 +6,14 @@ module.exports = async (p) => {
   assert.ok((await p.textContent('#buddyName')).length)
   await click('buddyPet')
   assert.match(await rank(), /1 day ·/)
+  await click('echoStart')
+  const tune = await p.evaluate(() =>
+    EchoGame.phrase(Bond.day(), Cast.ids.indexOf(Cast.identify(Duet.aggregate(months, key)).id)),
+  )
+  for (const i of tune) await p.locator('#echoPads button').nth(i).click()
+  assert.match(await rank(), /★ 1/)
+  assert.match(await p.textContent('#buddyLine'), /Perfect/)
+  await click('echoStart')
   await click('buddyPet')
   await click('buddyQuiet')
   assert.equal(await p.getAttribute('#buddyQuiet', 'aria-pressed'), 'true')
