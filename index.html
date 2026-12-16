@@ -1612,6 +1612,21 @@
       color: #171326;
       opacity: 1;
     }
+    #buddyMemory {
+      margin-top: 12px;
+      text-align: left;
+      color: #cfc8e2;
+      font-size: 13px;
+    }
+    #buddyMemory summary {
+      cursor: pointer;
+      color: var(--tint);
+    }
+    #buddyMemory p {
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    #buddyMemory #rememberBuddy,
     #buddyStage #echoAudio {
       width: auto;
       vertical-align: middle;
@@ -2003,6 +2018,19 @@
           <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
           <button id="buddyPin" data-i="buddyPin"></button>
         </div>
+        <details id="buddyMemory">
+          <summary data-i="buddyMemory"></summary>
+          <p data-i="buddyPrivacy"></p>
+          <label
+            ><input id="rememberBuddy" type="checkbox" /> <span data-i="rememberBuddy"></span
+          ></label>
+          <div class="nestRow nestTools">
+            <button id="buddySave" data-i="buddySave"></button>
+            <button id="buddyLoad" data-i="buddyLoad"></button>
+            <input type="file" hidden id="buddyFile" accept=".json" />
+          </div>
+        </details>
+        <small id="buddyResult" role="status"></small>
       </div>
     </div>
   </dialog>
@@ -2264,6 +2292,7 @@
   <script src="signal.js"></script>
   <script src="fm.js"></script>
   <script src="bond.js"></script>
+  <script src="memory.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
   <script src="echo.js"></script>

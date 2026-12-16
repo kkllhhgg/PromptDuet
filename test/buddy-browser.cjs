@@ -37,6 +37,25 @@ module.exports = async (p) => {
   assert.match(await rank(), /1 天/)
   await click('buddyQuiet')
   await p.locator('#buddyRoom').screenshot({ path: 'artifacts/buddy-zh.png' })
+  const saved = () => p.evaluate(() => BuddySave.load(localStorage))
+  assert.equal(await saved(), null)
+  await p.click('#buddyMemory summary')
+  await p.check('#rememberBuddy')
+  assert.equal((await saved()).stars, 1)
+  const [file] = await Promise.all([p.waitForEvent('download'), click('buddySave')])
+  const data = JSON.parse(require('node:fs').readFileSync(await file.path(), 'utf8'))
+  assert.deepEqual(data, await saved())
+  await p.uncheck('#rememberBuddy')
+  assert.equal(await saved(), null)
+  p.once('dialog', (d) => d.accept())
+  await p.setInputFiles('#buddyFile', {
+    name: 'buddy.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ ...data, days: 7 })),
+  })
+  await p.waitForFunction(() => document.querySelector('#buddyRank').textContent.includes('7 天'))
+  await p.click('#buddyMemory summary')
+  await p.locator('#buddyRoom').screenshot({ path: 'artifacts/buddy-unlocked.png' })
   await click('buddyClose')
   await p.setViewportSize({ width: 1440, height: 900 })
   await click('lang')
