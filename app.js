@@ -1,5 +1,17 @@
 const dict = {
   en: {
+    fmTitle: 'GitHub profile card',
+    fmColor: 'Sleeve',
+    fmNight: 'Midnight',
+    fmPaper: 'Vanilla',
+    fmPool: 'Lagoon',
+    fmMotion: 'Animate',
+    fmActivity: 'Show time bands',
+    fmSave: 'Save SVG',
+    fmSafe:
+      'Your role may suggest a routine. The waveform is decorative. No dates or counts are shared.',
+    fmWarn:
+      'The four bars reveal approximate activity by time of day, starting at midnight. Review before sharing.',
     lang: '中文',
     guide: 'How it works',
     review: 'Year in review ↗',
@@ -134,6 +146,16 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    fmTitle: 'GitHub 主页卡片',
+    fmColor: '唱片封套',
+    fmNight: '午夜',
+    fmPaper: '香草',
+    fmPool: '碧海',
+    fmMotion: '播放动画',
+    fmActivity: '显示作息',
+    fmSave: '保存 SVG',
+    fmSafe: '角色可能暗示作息。波形仅作装饰，卡片不含日期和提问量。',
+    fmWarn: '四段横条从零点起，每六小时一段，会透露大致作息。分享前请检查。',
     lang: 'EN',
     guide: '使用说明',
     review: '年度回顾 ↗',
@@ -307,6 +329,7 @@ function localize() {
     ['libraryClose', 'close'],
     ['monthClose', 'close'],
     ['atlasClose', 'close'],
+    ['fmClose', 'close'],
     ['topicPick', 'pickTopic'],
     ['zoomIn', 'zoomIn'],
     ['zoomOut', 'zoomOut'],
@@ -648,6 +671,7 @@ installLibrary()
 installMonthView()
 installTrends()
 installAtlas()
+installProfile()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()
