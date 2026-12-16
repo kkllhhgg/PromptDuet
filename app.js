@@ -37,6 +37,15 @@ const dict = {
     yearHelp: 'This poster shows your own activity only. Check the counts and hours before sharing.',
     yearSave: 'Download poster · PNG',
     load: 'Import history',
+    libraryOpen: 'Local library ↗',
+    libraryTitle: 'Local library',
+    libraryHint:
+      'Save all imported months to a private file. It contains counts by local two-hour slot, without messages or IDs. Keep it private. Restore replaces the current session after confirmation.',
+    librarySave: 'Save all months · JSON ↓',
+    libraryChoose: 'Open a saved library…',
+    libraryRestore: 'Replace current session',
+    libraryError: 'Unable to open this summary. Choose a PromptDuet library file.',
+    libraryNote: 'Offline · Original time slots · No uploads',
     title: 'Your AI rhythm.',
     lede: 'Turn your AI chat habits into 12 seconds of music. Play solo, compare months, or add a friend’s melody.',
     total: 'Your prompts',
@@ -127,6 +136,15 @@ const dict = {
     yearHelp: '海报只统计你自己的记录。分享前请检查提问量和活跃时段。',
     yearSave: '下载年度海报 · PNG',
     load: '导入记录',
+    libraryOpen: '本地资料库 ↗',
+    libraryTitle: '本地资料库',
+    libraryHint:
+      '可保存全部已导入月份。文件仅含月份和每两小时的提问量，不含原文或消息 ID，仍会透露作息，请妥善保管。确认恢复后将替换当前记录。',
+    librarySave: '保存全部月份 · JSON ↓',
+    libraryChoose: '打开已保存的资料库…',
+    libraryRestore: '确认替换当前记录',
+    libraryError: '无法打开这份统计，请选择由 PromptDuet 保存的资料库文件。',
+    libraryNote: '离线运行 · 沿用原始时段 · 无上传',
     title: '听见你的 AI 节奏',
     lede: '把提问时段谱成 12 秒音乐。听听上个月的自己，或与朋友合奏。',
     total: '你的提问数',
@@ -220,6 +238,7 @@ function localize() {
     ['seek', 'seek'],
     ['close', 'close'],
     ['yearClose', 'close'],
+    ['libraryClose', 'close'],
     ['passClose', 'close'],
     ['passRange', 'range'],
     ['inviteText', 'copyInvite'],
@@ -257,7 +276,7 @@ function render() {
   el('past').title = prev ? '' : t('needMonth')
   el('source').textContent = 'AI WRAPPED  /  ' + t(months === sample ? 'sample' : 'local')
   el('note').textContent =
-    t('note') +
+    t(months !== sample && !stats ? 'libraryNote' : 'note') +
     (stats
       ? ` · ${t('skip')} ${stats.skipped} · ${t('dup')} ${stats.duplicates} · ${t('emptyFiles')} ${stats.emptyFiles}`
       : '')
@@ -467,12 +486,15 @@ el('files').onchange = async (event) => {
     feedback.textContent = t('failed')
     return
   }
-  months = lib.months
-  stats = { ...lib.summary(), emptyFiles }
+  dialog.close()
+  openLibrary(lib.months, { ...lib.summary(), emptyFiles })
+}
+function openLibrary(data, summary = null) {
+  months = data
+  stats = summary
   key = ''
   mode = 'solo'
   friend = partner
-  dialog.close()
   localize()
 }
 function download(href, name) {
@@ -493,6 +515,7 @@ function showReport() {
   paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
 }
 installViewer()
+installLibrary()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()

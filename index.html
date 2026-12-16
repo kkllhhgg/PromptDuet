@@ -1294,6 +1294,33 @@
         padding-bottom: 6px;
       }
     }
+    #libraryOpen {
+      color: var(--lime);
+      min-height: 36px;
+    }
+    #libraryDialog {
+      width: min(450px, 92vw);
+    }
+    #libraryCurrent {
+      font:
+        600 14px/1.6 Consolas,
+        monospace;
+      color: var(--pink);
+      margin: 4px 0 14px;
+    }
+    #libraryHint {
+      font-size: 14px;
+    }
+    #libraryPreview:not(:empty) {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 12px;
+      background: #2c2b38;
+      color: var(--ink);
+    }
+    #libraryPreview:empty {
+      display: none;
+    }
   </style>
   <header>
     <div class="brand">
@@ -1364,7 +1391,22 @@
       </div>
     </section>
   </main>
-  <footer><span id="note"></span><button id="demo" data-i="demo"></button></footer>
+  <footer>
+    <span id="note"></span>
+    <button id="libraryOpen" data-i="libraryOpen"></button>
+    <button id="demo" data-i="demo"></button>
+  </footer>
+  <dialog id="libraryDialog" aria-labelledby="libraryHeading">
+    <button id="libraryClose" class="close">×</button>
+    <h2 id="libraryHeading" data-i="libraryTitle"></h2>
+    <div id="libraryCurrent"></div>
+    <p id="libraryHint" data-i="libraryHint"></p>
+    <button id="librarySave" class="outline" data-i="librarySave"></button>
+    <button id="libraryChoose" class="outline" data-i="libraryChoose"></button>
+    <input id="libraryFile" type="file" accept=".json" hidden />
+    <p id="libraryPreview" role="status"></p>
+    <button id="libraryRestore" class="hot" data-i="libraryRestore" hidden></button>
+  </dialog>
   <dialog id="passRoom" aria-labelledby="artistName">
     <button id="passClose" class="close">×</button>
     <div id="passLayout">
@@ -1473,6 +1515,8 @@
   <audio id="music" preload="auto" loop></audio>
   <audio id="score" preload="auto"></audio>
   <script src="core.js"></script>
+  <script src="history.js"></script>
+  <script src="library.js"></script>
   <script src="archive.js"></script>
   <script src="sound.js"></script>
   <script src="cover.js"></script>

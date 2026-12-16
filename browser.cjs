@@ -225,6 +225,51 @@ async function inspect() {
     await p.click('#review')
     assert.equal(await p.inputValue('#storyYear'), '2024')
     await p.click('#storyClose')
+    await p.click('#libraryOpen')
+    const summary = p.waitForEvent('download')
+    await p.click('#librarySave')
+    const file = await summary
+    assert.equal(file.suggestedFilename(), 'PromptDuet.library.json')
+    await file.saveAs('artifacts/library.json')
+    const saved = fs.readFileSync('artifacts/library.json', 'utf8')
+    assert.equal(JSON.parse(saved).months.length, 2)
+    assert.doesNotMatch(saved, /message|test|sensitive phrase/)
+    await p.click('#libraryClose')
+    await p.click('#demo')
+    await p.click('#libraryOpen')
+    assert.ok(await p.isHidden('#librarySave'))
+    await p.setInputFiles('#libraryFile', 'artifacts/library.json')
+    await p.waitForSelector('#libraryRestore:visible')
+    assert.match(await p.innerText('#libraryPreview'), /3 次提问/)
+    assert.equal(await p.innerText('#total'), '716')
+    await p.screenshot({ path: 'artifacts/library-mobile.png' })
+    await p.setInputFiles('#libraryFile', {
+      name: 'bad.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{}'),
+    })
+    await p.waitForFunction(() =>
+      document.querySelector('#libraryPreview').textContent.includes('无法打开'),
+    )
+    assert.ok(await p.isHidden('#libraryRestore'))
+    await p.keyboard.press('Escape')
+    assert.equal(await p.innerText('#total'), '716')
+    await p.click('#lang')
+    await p.setViewportSize({ width: 1280, height: 800 })
+    await p.click('#libraryOpen')
+    await p.setInputFiles('#libraryFile', 'artifacts/library.json')
+    await p.waitForSelector('#libraryRestore:visible')
+    await p.screenshot({ path: 'artifacts/library.png' })
+    await p.click('#libraryRestore')
+    assert.equal(await p.innerText('#total'), '3')
+    assert.equal(await p.inputValue('#period'), '')
+    assert.match(await p.innerText('#note'), /Original time slots/)
+    await p.click('#meet')
+    assert.equal(await p.locator('#castMonths button').count(), 2)
+    assert.ok(
+      await p.locator('#badgeTiles [value="tour"]').evaluate((el) => el.dataset.earned === 'true'),
+    )
+    await p.click('#passClose')
     assert.deepEqual(errors, [])
     console.log(
       'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',
