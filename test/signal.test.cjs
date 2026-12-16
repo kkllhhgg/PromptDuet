@@ -10,3 +10,12 @@ test('public signal omits private details and ignores arbitrary labels', () => {
   assert.deepEqual(card.describe(counts, { activity: true }).levels, [3, 1, 0, 0])
   assert.throws(() => card.describe(Array(12).fill(0)))
 })
+test('SVG is self-contained with an accessible static state', () => {
+  const svg = card.render(counts, { lang: 'zh', demo: true })
+  assert.match(svg, /月光鸮/)
+  assert.match(svg, /prefers-reduced-motion/)
+  assert.doesNotMatch(svg, /href=|<script|<foreignObject|00–06/)
+  const still = card.render(counts, { motion: false, activity: true })
+  assert.match(still, /00–06/)
+  assert.doesNotMatch(still, /@keyframes|<style>|DEMO/)
+})
