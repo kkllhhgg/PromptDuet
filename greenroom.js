@@ -5,15 +5,42 @@ function installPassRoom() {
     strip = el('castMonths')
   let collection, member
   let inspected, pinned
+  let partnerId, band
   function switchPanel(id) {
     for (const [button, panel] of [
       ['myRole', 'rolePanel'],
       ['myAwards', 'badgePanel'],
+      ['formBand', 'bandPanel'],
     ]) {
       el(button).setAttribute('aria-pressed', id === button)
       el(panel).hidden = id !== button
     }
+    if (member) renderPass()
   }
+  function thumbnail(who) {
+    const icon = document.createElement('canvas')
+    icon.setAttribute('aria-hidden', 'true')
+    icon.className = 'castThumb'
+    icon.width = icon.height = 136
+    drawPerformer(icon.getContext('2d'), who, 68, 68, 136)
+    return icon
+  }
+  function chooseArtists() {
+    el('lineup').replaceChildren(
+      ...Cast.ids.map((id) => {
+        const who = Lineup.member(id, lang)
+        const button = document.createElement('button')
+        button.value = id
+        button.append(thumbnail(who), who.name)
+        button.onclick = () => {
+          partnerId = partnerId === id ? null : id
+          renderPass()
+        }
+        return button
+      }),
+    )
+  }
+  el('formBand').onclick = () => switchPanel('formBand')
   el('myRole').onclick = () => switchPanel('myRole')
   el('myAwards').onclick = () => switchPanel('myAwards')
   function inspect(badge) {
@@ -86,14 +113,20 @@ function installPassRoom() {
     el('artistName').textContent = member.name
     el('whyArtist').textContent = Lineup.reason(profile, lang)
     const badgeName = pinned ? Achievements.describe(pinned, lang)[0] : ''
-    el('pinLabel').hidden = !pinned
+    band = partnerId && !el('bandPanel').hidden ? Band.create(member.id, partnerId, lang) : null
+    el('pinLabel').hidden = !pinned || !!band
     el('pinLabel').textContent = pinned ? '★ ' + badgeName + '  ×' : ''
     label(el('pinLabel'), t('detach') + ' ' + badgeName)
-    paintPass(canvas, member, lang, demo, badgeName)
-    canvas.setAttribute(
-      'aria-label',
-      member.name + ' · ' + member.line + ' · ' + t(demo ? 'sample' : 'local') + ' ' + badgeName,
-    )
+    for (const button of el('lineup').children)
+      button.setAttribute('aria-pressed', button.value === partnerId)
+    el('bandName').textContent = band ? band.name : ''
+    el('savePass').textContent = t(band ? 'saveBand' : 'savePass')
+    if (band) paintBand(canvas, band, lang, demo)
+    else paintPass(canvas, member, lang, demo, badgeName)
+    const description = band
+      ? band.name + ' · ' + band.artists.map((a) => a.name).join(' × ')
+      : member.name + ' · ' + member.line + ' ' + badgeName
+    canvas.setAttribute('aria-label', description + ' · ' + t(demo ? 'sample' : 'local'))
     for (const button of strip.children)
       button.setAttribute('aria-pressed', button.value === range.value)
   }
@@ -113,12 +146,7 @@ function installPassRoom() {
         range.value = row.key
         renderPass()
       }
-      const icon = document.createElement('canvas')
-      icon.setAttribute('aria-hidden', 'true')
-      icon.className = 'castThumb'
-      icon.width = icon.height = 136
-      drawPerformer(icon.getContext('2d'), who, 68, 68, 136)
-      button.append(icon, row.key)
+      button.append(thumbnail(who), row.key)
       strip.append(button)
     }
     strip.scrollLeft = 0
@@ -126,7 +154,8 @@ function installPassRoom() {
   el('meet').onclick = () => {
     music.pause()
     collection = Achievements.collect(months)
-    pinned = null
+    pinned = partnerId = member = null
+    chooseArtists()
     switchPanel('myRole')
     showBadges()
     range.replaceChildren(...Array.from(el('period').options, (o) => o.cloneNode(true)))
@@ -140,11 +169,15 @@ function installPassRoom() {
     showTimeline()
     renderPass()
   }
-  el('savePass').onclick = () => saveCanvas(canvas, 'band.' + member.id + '.png')
+  el('savePass').onclick = () =>
+    saveCanvas(canvas, (band ? 'tour.' + band.number : 'band.' + member.id) + '.png')
   el('passClose').onclick = () => room.close()
   room.onclose = () => {
     if (room.open) return
     collection = member = null
+    partnerId = band = null
+    el('bandName').textContent = ''
+    el('lineup').replaceChildren()
     pinned = inspected = null
     el('revisit').textContent = ''
     el('badgeTiles').replaceChildren()
