@@ -65,8 +65,8 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.1 · Available** | Hear your AI activity, trade duet codes and save an annual poster. |
 | **v0.2 · Available** | Play your year as an animated story with a personal soundtrack and vertical cards. |
 | **v0.3 · Available** | Meet your persona, collect badges and design a two-artist tour poster. |
-| **v0.4 · Next** | Keep a local history and compare your rhythms week to week and month to month. |
-| v0.5 | Explore a 3D map of recurring topics with optional local text analysis. |
+| **v0.4 · Source build** | Keep local summaries and compare weekly and monthly rhythms. |
+| **v0.5 · Next** | Explore a 3D map of recurring topics with optional local text analysis. |
 | v0.6 | Put a shareable activity card on your GitHub profile and choose which details to show. |
 | v0.7 | Grow a desktop companion that changes with your rhythms. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |

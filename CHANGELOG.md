@@ -1,5 +1,15 @@
 # PromptDuet
 
+## 0.4.0 · Local history and calendar reports / 本地资料库与节奏报告
+
+- Save and restore a private monthly summary. Include daily counts only if you want to restore weekly reports. Keep the file private because it shows activity patterns.
+- Compare Monday-to-Sunday weeks, explore the previous twelve months and export a monthly mix card. Missing periods remain gaps.
+- Preview a new import and add only missing months. Existing months are skipped in full. Save a fresh summary after updating.
+
+- 保存与恢复私人月度统计。需要恢复周报时可额外保存每日总量。资料库文件会透露作息，请妥善保管。
+- 按周一至周日对比活动，查看近十二个月趋势，导出月报卡片。缺失记录保留为空。
+- 预览新增月份，跳过已有月份。补入后请重新保存资料库。
+
 ## [0.3.0](https://github.com/kkllhhgg/PromptDuet/releases/tag/v0.3.0) · 2026-12-16
 
 ### AI Band
