@@ -144,8 +144,12 @@ const Duet = (() => {
     const peakHours = counts.flatMap((n, i) => (n === topCount ? [2 * i] : []))
     const first = totals.findIndex((v) => v > 0)
     const last = totals.findLastIndex((v) => v > 0)
+    // Compare the two observed endpoints even when the export has gaps.
+    const track = (i) => quantize(months.get(year + '-' + String(i + 1).padStart(2, '0')))
+    const pair = first === last ? null : [track(first), track(last)]
     return {
       year,
+      duet: pair && { start: pair[0], end: pair[1], overlap: overlap(...pair) },
       totals,
       total,
       counts,
