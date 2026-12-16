@@ -98,6 +98,7 @@ function installAtlas() {
     el('skyDate').textContent = (lang === 'zh' ? '截至 ' : 'Through ') + month
     slider.setAttribute('aria-valuetext', month)
     graph = model.snapshot(month)
+    el('skySave').disabled = !graph.hits
     el('atlasSource').textContent =
       t(demo ? 'sample' : 'local') +
       ' · ' +
@@ -111,8 +112,31 @@ function installAtlas() {
       graph.nodes.some((n) => n.id === view.selected) ? view.selected : (graph.nodes[0]?.id ?? null),
     )
   }
+  el('skySave').onclick = () => {
+    stop()
+    const poster = document.createElement('canvas'),
+      art = document.createElement('canvas')
+    poster.width = art.width = art.height = 1080
+    poster.height = 1350
+    Sky.draw(art, graph, { ...view, zoom: 1, selected: null }, lang, el('skyNames').checked)
+    const g = poster.getContext('2d')
+    g.fillStyle = '#100d21'
+    g.fillRect(0, 0, 1080, 1350)
+    g.drawImage(art, 0, 154)
+    g.fillStyle = '#eff4ff'
+    g.font = 'bold 68px system-ui'
+    g.fillText(t('atlasTitle'), 58, 100)
+    g.font = 'bold 34px system-ui'
+    g.fillStyle = '#dbff78'
+    g.fillText('✳  PromptDuet', 58, 1301)
+    g.textAlign = 'right'
+    g.fillStyle = '#c8baf4'
+    g.fillText(demo ? t('sample') : lang === 'zh' ? '我的星图' : 'Personal edition', 1022, 1301)
+    saveCanvas(poster, 'galaxy.png')
+  }
   function open(data, isDemo) {
     model = data
+    el('skyNames').checked = false
     stop()
     months = model.dates()
     slider.max = months.length - 1
@@ -216,6 +240,7 @@ function installAtlas() {
   room.onclose = () => {
     if (room.open) return
     version++
+    el('skyNames').checked = false
     stop()
     months = []
     slider.max = slider.value = 0

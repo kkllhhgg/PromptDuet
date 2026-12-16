@@ -28,6 +28,19 @@ module.exports = async (p) => {
   await input(['private_marker_270 AI python', 'python music'])
   await p.waitForFunction(() => document.querySelector('#atlasSource').textContent.includes('2/2'))
   assert.equal(await read('orbitCount'), '2')
+  const exportMap = async (name) => {
+    const [file] = await Promise.all([p.waitForEvent('download'), p.click('#skySave')])
+    const path = 'artifacts/' + name + '.png'
+    await file.saveAs(path)
+    const bytes = require('node:fs').readFileSync(path)
+    assert.equal(bytes.readUInt32BE(16), 1080)
+    assert.equal(bytes.readUInt32BE(20), 1350)
+    return bytes
+  }
+  assert.equal(await p.isChecked('#skyNames'), false)
+  const hidden = await exportMap('sky-hidden')
+  await p.check('#skyNames')
+  assert.ok(!hidden.equals(await exportMap('sky-labeled')))
   await p.press('#skyMonth', 'Home')
   assert.match(await read('skyDate'), /2026-01/)
   assert.doesNotMatch(await read('topicPick'), /music/i)
@@ -44,6 +57,7 @@ module.exports = async (p) => {
   await p.click('#lang')
   await p.setViewportSize({ width: 390, height: 844 })
   await p.click('#atlasOpen')
+  assert.equal(await p.isChecked('#skyNames'), false)
   assert.ok((await p.locator('#topicPick option').count()) > 15)
   await p.locator('#sky').screenshot()
   await p.screenshot({ path: 'artifacts/atlas-mobile.png' })
