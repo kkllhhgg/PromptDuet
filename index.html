@@ -1064,6 +1064,112 @@
         font-size: 14px;
       }
     }
+    #passTabs {
+      display: flex;
+      margin: 16px 0 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #passTabs button,
+    #pin {
+      padding: 7px 14px;
+      border-radius: 40px;
+      font-size: 14px;
+      min-height: 40px;
+      border: 1px solid #575261;
+    }
+    #passTabs [aria-pressed='true'],
+    #pin {
+      background: #fff2;
+      color: var(--tint);
+      border-color: var(--tint);
+    }
+    #pin:disabled {
+      opacity: 0.65;
+    }
+    #badgeTiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    #badgeTiles button {
+      flex-direction: column;
+      border: 1px solid #514b5a;
+      border-radius: 14px;
+      background: #292732;
+      font-size: 12px;
+      padding: 7px 1px;
+      gap: 3px;
+      line-height: 1.35;
+    }
+    #badgeTiles button[aria-pressed='true'] {
+      border-color: var(--tint);
+      background: #3a3340;
+    }
+    #badgeTiles button[data-earned='false'] {
+      color: #b6b0c5;
+      background: #1e1c26;
+    }
+    #badgeTiles b {
+      font:
+        800 18px/38px Consolas,
+        monospace;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      color: #1b1823;
+      background: var(--medal);
+      box-shadow: 0 0 0 2px #0004 inset;
+    }
+    #badgeTiles [data-earned='false'] b {
+      background: #413e4b;
+      color: #c6bfd3;
+    }
+    #badgeTiles small {
+      font:
+        12px Consolas,
+        monospace;
+      color: var(--tint);
+    }
+    #badgeTiles [data-earned='false'] small {
+      color: #bab5c9;
+    }
+    #passRoom #badgeWhy {
+      font-size: 14px;
+      margin: 10px 0 6px;
+    }
+    #passRoom #pin {
+      font-size: 13px;
+    }
+    #badgePanel .quiet {
+      margin-bottom: 8px;
+    }
+    #pinLabel {
+      color: var(--tint);
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      max-width: 100%;
+    }
+    @media (max-width: 480px) {
+      #passTabs button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      #passRoom .close {
+        position: sticky;
+        top: 8px;
+        float: right;
+        margin: 8px 8px -44px 0;
+        z-index: 1;
+      }
+      #passLayout {
+        clear: both;
+      }
+      #badgeTiles button {
+        font-size: 11px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -1144,14 +1250,27 @@
           <span id="passLabel"></span
           ><select id="passRange"></select>
         </div>
-        <div aria-live="polite">
-          <h2 id="artistName"></h2>
-          <p id="whyArtist"></p>
+        <div id="passTabs">
+          <button id="myRole" data-i="myRole"></button>
+          <button id="myAwards"></button>
         </div>
-        <div id="historyPanel">
-          <h3 data-i="monthlyCast"></h3>
-          <div id="castMonths"></div>
+        <div id="rolePanel">
+          <div aria-live="polite">
+            <h2 id="artistName"></h2>
+            <p id="whyArtist"></p>
+          </div>
+          <div id="historyPanel">
+            <h3 data-i="monthlyCast"></h3>
+            <div id="castMonths"></div>
+          </div>
         </div>
+        <div id="badgePanel" hidden>
+          <p class="quiet" data-i="collectionHelp"></p>
+          <div id="badgeTiles"></div>
+          <p id="badgeWhy" aria-live="polite"></p>
+          <button id="pin"></button>
+        </div>
+        <button id="pinLabel" hidden></button>
         <p id="passNote" class="quiet" data-i="passNote"></p>
         <button id="savePass" class="hot" data-i="savePass"></button>
       </div>

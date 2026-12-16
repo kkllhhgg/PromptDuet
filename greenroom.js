@@ -4,6 +4,66 @@ function installPassRoom() {
     canvas = el('passCanvas'),
     strip = el('castMonths')
   let collection, member
+  let inspected, pinned
+  function switchPanel(id) {
+    for (const [button, panel] of [
+      ['myRole', 'rolePanel'],
+      ['myAwards', 'badgePanel'],
+    ]) {
+      el(button).setAttribute('aria-pressed', id === button)
+      el(panel).hidden = id !== button
+    }
+  }
+  el('myRole').onclick = () => switchPanel('myRole')
+  el('myAwards').onclick = () => switchPanel('myAwards')
+  function inspect(badge) {
+    inspected = badge
+    const [name, hint] = Achievements.describe(badge, lang)
+    el('badgeWhy').textContent = name + ' · ' + hint
+    el('pin').disabled = !badge.earned
+    el('pin').textContent = t(!badge.earned ? 'locked' : pinned === badge ? 'detach' : 'attach')
+    for (const tile of el('badgeTiles').children)
+      tile.setAttribute('aria-pressed', tile.value === badge.key)
+  }
+  function showBadges() {
+    const earned = collection.badges.filter((b) => b.earned)
+    el('myAwards').textContent = t('myAwards') + ' ' + earned.length + '/' + collection.badges.length
+    const symbols = ['♪', 'Ⅲ', '✿', '✦', '◎', '12', '↗', '★']
+    const palette = [
+      '#ffbd95',
+      '#e5aaee',
+      '#dbf992',
+      '#8fe8dc',
+      '#a7beff',
+      '#ffd767',
+      '#ffa7d7',
+      '#f6e9bf',
+    ]
+    el('badgeTiles').replaceChildren(
+      ...collection.badges.map((badge, i) => {
+        const tile = document.createElement('button')
+        tile.value = badge.key
+        tile.dataset.earned = badge.earned
+        const [name] = Achievements.describe(badge, lang)
+        const medallion = document.createElement('b')
+        medallion.textContent = badge.earned ? symbols[i] : '?'
+        medallion.style.setProperty('--medal', palette[i])
+        const status = document.createElement('small')
+        status.textContent = badge.earned ? '✓ ' + t('earned') : badge.count + ' / ' + badge.goal
+        tile.append(medallion, name, status)
+        tile.onclick = () => inspect(badge)
+        return tile
+      }),
+    )
+    inspect(earned.at(-1) ?? collection.badges[0])
+  }
+  function setPin(badge) {
+    pinned = badge?.earned ? badge : null
+    inspect(inspected)
+    renderPass()
+  }
+  el('pin').onclick = () => setPin(pinned === inspected ? null : inspected)
+  el('pinLabel').onclick = () => setPin(null)
   const teaser = el('teaser')
   drawPerformer(teaser.getContext('2d'), Lineup.member('fox', 'en'), 78, 78, 156)
   function renderPass() {
@@ -14,10 +74,14 @@ function installPassRoom() {
     el('passLabel').textContent = 'AI BAND / ' + t(demo ? 'sample' : 'local')
     el('artistName').textContent = member.name
     el('whyArtist').textContent = Lineup.reason(profile, lang)
-    paintPass(canvas, member, lang, demo)
+    const badgeName = pinned ? Achievements.describe(pinned, lang)[0] : ''
+    el('pinLabel').hidden = !pinned
+    el('pinLabel').textContent = pinned ? '★ ' + badgeName + '  ×' : ''
+    label(el('pinLabel'), t('detach') + ' ' + badgeName)
+    paintPass(canvas, member, lang, demo, badgeName)
     canvas.setAttribute(
       'aria-label',
-      member.name + ' · ' + member.line + ' · ' + t(demo ? 'sample' : 'local'),
+      member.name + ' · ' + member.line + ' · ' + t(demo ? 'sample' : 'local') + ' ' + badgeName,
     )
     for (const button of strip.children)
       button.setAttribute('aria-pressed', button.value === range.value)
@@ -51,6 +115,9 @@ function installPassRoom() {
   el('meet').onclick = () => {
     music.pause()
     collection = Achievements.collect(months)
+    pinned = null
+    switchPanel('myRole')
+    showBadges()
     range.replaceChildren(...Array.from(el('period').options, (o) => o.cloneNode(true)))
     range.value = key
     showTimeline()
@@ -67,6 +134,11 @@ function installPassRoom() {
   room.onclose = () => {
     if (room.open) return
     collection = member = null
+    pinned = inspected = null
+    el('badgeTiles').replaceChildren()
+    for (const id of ['pinLabel', 'badgeWhy', 'myAwards', 'pin']) el(id).textContent = ''
+    el('pinLabel').removeAttribute('aria-label')
+    el('pinLabel').removeAttribute('title')
     canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
     canvas.removeAttribute('aria-label')
     strip.replaceChildren()

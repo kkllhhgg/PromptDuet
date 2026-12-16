@@ -1,5 +1,5 @@
 // The poster renderer receives a character, never raw counts or an activity code.
-function paintPass(canvas, member, lang, demo) {
+function paintPass(canvas, member, lang, demo, badgeName = '') {
   const g = canvas.getContext('2d')
   const zh = lang === 'zh'
   const ink = '#171328',
@@ -106,7 +106,16 @@ function paintPass(canvas, member, lang, demo) {
   g.stroke()
   disk(0, 1135, 33, ink)
   disk(1080, 1135, 33, ink)
-  type(zh ? '和我组队吗？' : 'Who’s in your band?', 56, 1232, 59, ink, 800, 735, 'left')
+  type(
+    badgeName ? '★ ' + badgeName : zh ? '和我组队吗？' : 'Who’s in your band?',
+    56,
+    1232,
+    59,
+    ink,
+    800,
+    735,
+    'left',
+  )
   type('github.com/kkllhhgg/PromptDuet', 57, 1301, 34, ink, 600, 740, 'left', true)
   for (let i = 0; i < 12; i++) {
     const h = 36 + 78 * Math.abs(Math.sin(i * 0.78 + Number(number)))
