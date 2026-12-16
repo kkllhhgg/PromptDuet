@@ -1,6 +1,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { identify, ids } = require('../cast.js')
+const { member, reason } = require('../lineup.js')
 const blocks = (...values) => values.flatMap((n) => [n, n, n])
 test('a short recording gets a starter instead of a habit claim', () => {
   const notes = Array(12).fill(0)
@@ -29,6 +30,16 @@ test('all eight cast members are reachable, with no arbitrary tie breaker', () =
     examples.map((x) => identify(x).id),
     ids,
   )
+  for (const counts of examples) {
+    const profile = identify(counts)
+    for (const lang of ['en', 'zh']) {
+      const artist = member(profile.id, lang)
+      assert.ok(artist.name && artist.line)
+      assert.match(artist.light, /^#[a-f0-9]{6}$/)
+      assert.doesNotMatch(reason(profile, lang), /NaN|undefined/)
+      assert.match(reason(profile, lang), lang === 'zh' ? /[\u4e00-\u9fa5]/ : /[a-z]/)
+    }
+  }
   for (const counts of examples.slice(0, -1)) {
     assert.equal(identify(counts).id, identify(counts.map((n) => n * 7)).id)
   }
