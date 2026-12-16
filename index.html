@@ -1219,6 +1219,58 @@
         padding: 6px 8px;
       }
     }
+    #passActions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #passActions button {
+      font-size: 14px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+    #passActions .hot {
+      flex: 1 1 auto;
+      width: auto;
+    }
+    #copyInvite,
+    #sendPass {
+      border: 1px solid #645e71;
+      flex: 1 0 auto;
+    }
+    #passRoom #shareStatus:not(:empty) {
+      margin-top: 10px;
+      color: var(--tint);
+    }
+    #shareStatus:empty {
+      display: none;
+    }
+    #inviteText {
+      width: 100%;
+      padding: 10px;
+      font: inherit;
+      font-size: 14px;
+      border-radius: 12px;
+      background: #13111d;
+      color: var(--ink);
+      border: 1px solid #716786;
+    }
+    @media (max-width: 760px) {
+      #passActions {
+        position: sticky;
+        bottom: 0;
+        background: linear-gradient(transparent, #191820 16%);
+        padding: 12px 0;
+      }
+      #passActions button {
+        font-size: 13px;
+      }
+      #copyInvite,
+      #sendPass {
+        background: #302e39;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -1328,7 +1380,13 @@
         </div>
         <button id="pinLabel" hidden></button>
         <p id="passNote" class="quiet" data-i="passNote"></p>
-        <button id="savePass" class="hot" data-i="savePass"></button>
+        <div id="passActions">
+          <button id="savePass" class="hot" data-i="savePass"></button>
+          <button id="copyInvite" data-i="copyInvite"></button>
+          <button id="sendPass" data-i="sendPass" hidden></button>
+        </div>
+        <p id="shareStatus" role="status" class="quiet"></p>
+        <textarea id="inviteText" hidden readonly rows="4"></textarea>
       </div>
     </div>
   </dialog>
@@ -1407,6 +1465,7 @@
   <script src="pass.js"></script>
   <script src="band.js"></script>
   <script src="gig.js"></script>
+  <script src="invitation.js"></script>
   <script src="greenroom.js"></script>
   <script src="app.js"></script>
 </html>

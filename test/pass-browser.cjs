@@ -1,14 +1,40 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 module.exports = async function checkPass(p) {
+  // Never invoke the host clipboard or a real share sheet in tests.
+  await p.evaluate(() => {
+    Object.defineProperties(navigator, {
+      clipboard: {
+        configurable: true,
+        value: {
+          writeText: async () => {
+            throw Error('denied')
+          },
+        },
+      },
+      canShare: { configurable: true, value: ({ files }) => files[0].type === 'image/png' },
+      share: {
+        configurable: true,
+        value: async ({ files, text }) => {
+          window.shared = { name: files[0].name, size: files[0].size, text }
+          throw new DOMException('cancelled', 'AbortError')
+        },
+      },
+    })
+  })
   await p.click('#meet')
   assert.equal(await p.innerText('#artistName'), 'Neon Fox')
   assert.match(await p.innerText('#whyArtist'), /18:00/)
   assert.equal(await p.locator('#castMonths button').count(), 12)
   await p.screenshot({ path: 'artifacts/pass.png', animations: 'disabled' })
+  await p.click('#copyInvite')
+  await p.waitForSelector('#inviteText:visible')
+  assert.match(await p.inputValue('#inviteText'), /Neon Fox/)
+  assert.doesNotMatch(await p.inputValue('#inviteText'), /2026|18:00|PD1-/)
   const imprint = () => p.locator('#passCanvas').evaluate((c) => c.toDataURL().slice(-45000))
   const plain = await imprint()
   await p.click('#myAwards')
+  assert.equal(await p.inputValue('#inviteText'), '')
   assert.equal(await p.locator('#badgeTiles button').count(), 8)
   await p.click('#badgeTiles [value="tour"]')
   assert.ok(await p.isDisabled('#pin'))
@@ -25,6 +51,13 @@ module.exports = async function checkPass(p) {
   assert.equal(await p.innerText('#bandName'), 'Lunar Arcade')
   assert.doesNotMatch(await p.getAttribute('#passCanvas', 'aria-label'), /Encore|2026|18:00/)
   await p.screenshot({ path: 'artifacts/duo.png', animations: 'disabled' })
+  await p.click('#sendPass')
+  await p.waitForFunction(() => !!window.shared)
+  const shared = await p.evaluate(() => window.shared)
+  assert.match(shared.text, /Lunar Arcade/)
+  assert.equal(shared.name, 'PromptDuet.tour.4.png')
+  assert.ok(shared.size > 10000)
+  assert.equal(await p.innerText('#shareStatus'), '')
   const tour = p.waitForEvent('download')
   await p.click('#savePass')
   const poster = await tour
@@ -55,6 +88,10 @@ module.exports = async function checkPass(p) {
   await p.keyboard.press('Escape')
   await p.waitForFunction(() => !document.querySelector('#artistName').textContent)
   assert.equal(await p.inputValue('#period'), '2026-12')
+  await p.evaluate(() => {
+    for (const name of ['clipboard', 'canShare', 'share']) delete navigator[name]
+    delete window.shared
+  })
   await p.click('#lang')
   await p.setViewportSize({ width: 390, height: 844 })
   await p.click('#meet')

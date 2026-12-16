@@ -105,6 +105,7 @@ function installPassRoom() {
   const teaser = el('teaser')
   drawPerformer(teaser.getContext('2d'), Lineup.member('fox', 'en'), 78, 78, 156)
   function renderPass() {
+    clearInvite()
     const profile = Cast.identify(Duet.aggregate(months, range.value))
     member = Lineup.member(profile.id, lang)
     const demo = months === sample
@@ -153,6 +154,7 @@ function installPassRoom() {
   }
   el('meet').onclick = () => {
     music.pause()
+    el('sendPass').hidden = !canSend()
     collection = Achievements.collect(months)
     pinned = partnerId = member = null
     chooseArtists()
@@ -169,11 +171,62 @@ function installPassRoom() {
     showTimeline()
     renderPass()
   }
-  el('savePass').onclick = () =>
-    saveCanvas(canvas, (band ? 'tour.' + band.number : 'band.' + member.id) + '.png')
+  const fileName = () => (band ? 'tour.' + band.number : 'band.' + member.id) + '.png'
+  el('savePass').onclick = () => saveCanvas(canvas, fileName())
+  let revision = 0
+  function clearInvite() {
+    revision++
+    el('shareStatus').textContent = ''
+    el('inviteText').hidden = true
+    el('inviteText').value = ''
+  }
+  function canSend() {
+    try {
+      return (
+        !!navigator.share &&
+        navigator.canShare({ files: [new File([''], 'pass.png', { type: 'image/png' })] })
+      )
+    } catch {
+      return false
+    }
+  }
+  const caption = () => invitation(member, band, lang, months === sample)
+  el('copyInvite').onclick = async () => {
+    clearInvite()
+    const ticket = revision,
+      text = caption()
+    try {
+      await navigator.clipboard.writeText(text)
+      if (room.open && ticket === revision) el('shareStatus').textContent = t('copied')
+    } catch {
+      if (!room.open || ticket !== revision) return
+      el('shareStatus').textContent = t('copyHelp')
+      const area = el('inviteText')
+      area.hidden = false
+      area.value = text
+      area.focus()
+      area.select()
+    }
+  }
+  el('sendPass').onclick = async () => {
+    clearInvite()
+    const ticket = revision
+    try {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+      if (!room.open || ticket !== revision) return
+      if (!blob) throw Error('png')
+      const files = [new File([blob], 'PromptDuet.' + fileName(), { type: 'image/png' })]
+      if (!navigator.canShare({ files })) throw Error('share')
+      await navigator.share({ files, text: caption() })
+    } catch (error) {
+      if (ticket === revision && room.open && error.name !== 'AbortError')
+        el('shareStatus').textContent = t('sendHelp')
+    }
+  }
   el('passClose').onclick = () => room.close()
   room.onclose = () => {
     if (room.open) return
+    clearInvite()
     collection = member = null
     partnerId = band = null
     el('bandName').textContent = ''
