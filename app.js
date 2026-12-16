@@ -3,6 +3,10 @@ const dict = {
     lang: '中文',
     guide: 'How it works',
     review: 'Year in review ↗',
+    posterLink: 'Poster ↗',
+    next: 'Next →',
+    back: 'Previous chapter',
+    replay: 'Replay ↺',
     yearTitle: 'Year in review',
     yearHelp: 'This poster shows your own activity only. Check the counts and hours before sharing.',
     yearSave: 'Download poster · PNG',
@@ -65,6 +69,10 @@ const dict = {
     lang: 'EN',
     guide: '使用说明',
     review: '年度回顾 ↗',
+    posterLink: '年度海报 ↗',
+    next: '下一幕 →',
+    back: '上一幕',
+    replay: '重看 ↺',
     yearTitle: '年度回顾',
     yearHelp: '海报只统计你自己的记录。分享前请检查提问量和活跃时段。',
     yearSave: '下载年度海报 · PNG',
@@ -163,6 +171,9 @@ function localize() {
     ['close', 'close'],
     ['yearClose', 'close'],
     ['year', 'yearTitle'],
+    ['storyYear', 'yearTitle'],
+    ['back', 'back'],
+    ['storyClose', 'close'],
     ['info', 'guide'],
   ])
     label(el(id), t(name))
@@ -177,6 +188,7 @@ function localize() {
     dates.filter((d) => d.startsWith(year)).forEach((d) => range.add(new Option(d, d)))
   }
   range.value = key
+  el('storyYear').replaceChildren(...Array.from(el('year').options, (o) => o.cloneNode(true)))
   render()
 }
 function render() {
@@ -425,9 +437,9 @@ el('png').onclick = () => saveCanvas(el('cover'), 'png')
 function showReport() {
   paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
 }
-el('review').onclick = () => {
-  if (key) el('year').value = key.slice(0, 4)
-  else el('year').selectedIndex = 0
+installViewer()
+el('toPoster').onclick = () => {
+  el('year').value = el('storyYear').value
   showReport()
   el('yearDialog').showModal()
 }
