@@ -8,6 +8,13 @@ const dict = {
     fmMotion: 'Animate',
     fmActivity: 'Show time bands',
     fmSave: 'Save SVG',
+    fmCopy: 'Copy Markdown',
+    fmRoll: '＋ Invite a surprise role',
+    fmClear: 'Remove invitation',
+    fmGuide:
+      'Put PromptDuet.fm.svg beside your profile README.md and paste this snippet. An optional invitation reveals your role and a possible band.',
+    fmDone: 'Markdown copied',
+    fmManual: 'Select and copy the snippet below.',
     fmSafe:
       'Your role may suggest a routine. The waveform is decorative. No dates or counts are shared.',
     fmWarn:
@@ -154,6 +161,13 @@ const dict = {
     fmMotion: '播放动画',
     fmActivity: '显示作息',
     fmSave: '保存 SVG',
+    fmCopy: '复制 Markdown',
+    fmRoll: '＋ 抽一位乐手来合奏',
+    fmClear: '移除邀请',
+    fmGuide:
+      '把 PromptDuet.fm.svg 和个人主页 README.md 放在同一目录，将下方代码粘贴到 README 中。可选邀请会展示你的角色与乐队组合。',
+    fmDone: '已复制 Markdown',
+    fmManual: '请手动复制已选中的代码。',
     fmSafe: '角色可能暗示作息。波形仅作装饰，卡片不含日期和提问量。',
     fmWarn: '四段横条从零点起，每六小时一段，会透露大致作息。分享前请检查。',
     lang: 'EN',
@@ -330,6 +344,7 @@ function localize() {
     ['monthClose', 'close'],
     ['atlasClose', 'close'],
     ['fmClose', 'close'],
+    ['fmEmbed', 'fmCopy'],
     ['topicPick', 'pickTopic'],
     ['zoomIn', 'zoomIn'],
     ['zoomOut', 'zoomOut'],
