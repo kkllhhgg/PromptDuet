@@ -4,6 +4,14 @@ function paintYear(canvas, report, lang, demo) {
   const { year, total, active, peakHour, totals, peakMonths, bins } = report
   const clock = (n) => String(n).padStart(2, '0') + ':00'
   const range = clock(peakHour) + '–' + clock(peakHour + 2)
+  const tie = report.peakHours.length > 1
+  const peakLabel = tie
+    ? zh
+      ? '并列高峰之一'
+      : 'One of the peak slots'
+    : zh
+      ? '活跃高峰'
+      : 'Peak hours'
   const number = total.toLocaleString('en-US')
   const g = canvas.getContext('2d')
   const white = '#f5f0e6',
@@ -39,7 +47,7 @@ function paintYear(canvas, report, lang, demo) {
   text(number, 60, 571, 113, white, 700, 'left', 526)
   text(zh ? '次提问' : 'prompts', 66, 627, 38)
   text(range, 65, 770, 56, pink)
-  text(zh ? '活跃高峰' : 'Peak hours', 66, 826, 35)
+  text(peakLabel, 66, 826, 35)
   g.fillStyle = '#292346'
   g.beginPath()
   g.roundRect(49, 899, 982, 413, 40)
@@ -77,7 +85,15 @@ function paintYear(canvas, report, lang, demo) {
   canvas.setAttribute(
     'aria-label',
     zh
-      ? year + ' 年，共 ' + number + ' 次提问，活跃 ' + active + ' 个月，活跃高峰 ' + range
-      : year + ', ' + number + ' prompts, ' + active + ' active months, peak hours ' + range,
+      ? year + ' 年，共 ' + number + ' 次提问，活跃 ' + active + ' 个月，' + peakLabel + ' ' + range
+      : year +
+          ', ' +
+          number +
+          (total === 1 ? ' prompt, ' : ' prompts, ') +
+          active +
+          (active === 1 ? ' active month, ' : ' active months, ') +
+          peakLabel +
+          ' ' +
+          range,
   )
 }

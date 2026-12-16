@@ -140,6 +140,8 @@ const Duet = (() => {
     const total = sum(counts)
     if (!total) throw Error('empty')
     const peak = Math.max(...totals)
+    const topCount = Math.max(...counts)
+    const peakHours = counts.flatMap((n, i) => (n === topCount ? [2 * i] : []))
     const first = totals.findIndex((v) => v > 0)
     const last = totals.findLastIndex((v) => v > 0)
     return {
@@ -151,7 +153,8 @@ const Duet = (() => {
       last,
       active: totals.filter((v) => v > 0).length,
       peakMonths: totals.flatMap((v, i) => (v === peak ? [i] : [])),
-      peakHour: 2 * counts.indexOf(Math.max(...counts)),
+      peakHours,
+      peakHour: peakHours[0],
       bins: quantize(counts),
     }
   }
