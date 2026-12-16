@@ -151,6 +151,7 @@ const Duet = (() => {
       year,
       duet: pair && { start: pair[0], end: pair[1], overlap: overlap(...pair) },
       totals,
+      monthBins: quantize(totals.map((n) => n ?? 0)),
       total,
       counts,
       first,
