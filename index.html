@@ -822,6 +822,10 @@
       }
     }
     @media (max-width: 620px) {
+      .storyTools {
+        gap: 6px;
+        font-size: 13px;
+      }
       #storyPlay {
         margin-right: auto !important;
       }
@@ -947,6 +951,7 @@
           <div class="storyTools">
             <span id="storyTime"></span>
             <button id="storyWav">WAV ↓</button>
+            <button id="storyCard" data-i="saveScene"></button>
             <button id="toPoster" data-i="posterLink"></button>
           </div>
           <button id="back">←</button>
@@ -983,6 +988,7 @@
   <script src="recap.js"></script>
   <script src="story.js"></script>
   <script src="movement.js"></script>
+  <script src="card.js"></script>
   <script src="viewer.js"></script>
   <script src="app.js"></script>
 </html>

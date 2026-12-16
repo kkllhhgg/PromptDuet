@@ -24,6 +24,17 @@ async function inspect() {
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
+    const exportCard = async (name, id) => {
+      const event = p.waitForEvent('download')
+      await p.click('#storyCard')
+      const dl = await event
+      assert.equal(dl.suggestedFilename(), 'PromptDuet.2026.' + id + '.png')
+      const dest = 'artifacts/' + name + '.png'
+      await dl.saveAs(dest)
+      const bytes = fs.readFileSync(dest)
+      assert.equal(bytes.readUInt32BE(16), 1080)
+      assert.equal(bytes.readUInt32BE(20), 1920)
+    }
     const scoreDownload = p.waitForEvent('download')
     await p.click('#storyWav')
     const suite = await scoreDownload
@@ -39,6 +50,7 @@ async function inspect() {
     await p.click('#forward')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.keyboard.press('ArrowRight')
+    await exportCard('clock-card', 'clock')
     assert.equal(await p.innerText('#value'), '20:00–22:00')
     await p.keyboard.press('ArrowLeft')
     await p.keyboard.press('ArrowLeft')
@@ -87,6 +99,7 @@ async function inspect() {
     await p.screenshot({ path: 'artifacts/mobile.png', fullPage: true })
     await p.click('#review')
     await p.screenshot({ path: 'artifacts/story-mobile.png', animations: 'disabled' })
+    await exportCard('intro-card', 'intro')
     const swipe = async (x, y) => {
       const touch = { pointerType: 'touch', pointerId: 5, isPrimary: true }
       await p.dispatchEvent('#stage', 'pointerdown', { ...touch, clientX: 200, clientY: 150 })

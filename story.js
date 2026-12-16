@@ -34,7 +34,13 @@ function storyChapters(report, lang) {
     },
     {
       id: 'clock',
-      title: zh ? '一天中最忙的两小时' : 'Your busiest two hours',
+      title: tied
+        ? zh
+          ? '并列高峰之一'
+          : 'One of your peak slots'
+        : zh
+          ? '一天中最忙的两小时'
+          : 'Your busiest two hours',
       value: time,
       caption: zh
         ? '这个时段里，有 ' + prompts(counts[h / 2]) + '。'

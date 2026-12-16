@@ -4,6 +4,11 @@ function installViewer() {
     stage = el('stage'),
     art = el('art')
   let chapters, report, current
+  el('storyCard').onclick = () => {
+    const scene = chapters[current]
+    const card = storyCard(scene, report, lang, months === sample, art)
+    saveCanvas(card, report.year + '.' + scene.id + '.png')
+  }
   const score = el('score'),
     play = el('storyPlay')
   let url, frame, beat, soundtrack
