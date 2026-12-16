@@ -64,8 +64,40 @@ function installAtlas() {
     )
     schedule()
   }
+  const slider = el('skyMonth'),
+    play = el('skyPlay')
+  let months = [],
+    timer
+  function stop() {
+    clearInterval(timer)
+    timer = null
+    play.textContent = lang === 'zh' ? '▶ 回放' : '▶ Play'
+  }
+  slider.oninput = () => {
+    stop()
+    display()
+  }
+  play.onclick = () => {
+    if (timer) return stop()
+    if (+slider.value === months.length - 1) {
+      slider.value = 0
+      display()
+    }
+    play.textContent = lang === 'zh' ? 'Ⅱ 暂停' : 'Ⅱ Pause'
+    timer = setInterval(() => {
+      slider.stepUp()
+      display()
+      if (+slider.value === months.length - 1) stop()
+    }, 1200)
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop()
+  })
   function display() {
-    graph = model.snapshot()
+    const month = months[+slider.value]
+    el('skyDate').textContent = (lang === 'zh' ? '截至 ' : 'Through ') + month
+    slider.setAttribute('aria-valuetext', month)
+    graph = model.snapshot(month)
     el('atlasSource').textContent =
       t(demo ? 'sample' : 'local') +
       ' · ' +
@@ -75,10 +107,18 @@ function installAtlas() {
       (lang === 'zh' ? ' 条匹配' : ' matched')
     pick.replaceChildren(...graph.nodes.map((n) => new Option(name(n.id) + ' · ' + n.count, n.id)))
     pick.disabled = !graph.nodes.length
-    select(graph.nodes[0]?.id ?? null)
+    select(
+      graph.nodes.some((n) => n.id === view.selected) ? view.selected : (graph.nodes[0]?.id ?? null),
+    )
   }
   function open(data, isDemo) {
     model = data
+    stop()
+    months = model.dates()
+    slider.max = months.length - 1
+    slider.value = slider.max
+    play.disabled = slider.disabled = months.length < 2
+    view.selected = null
     demo = isDemo
     status.textContent = ''
     reset()
@@ -149,6 +189,7 @@ function installAtlas() {
     e.target.value = ''
     if (!files.length) return
     const token = ++version
+    stop()
     const data = Topics.create(),
       lib = Duet.library(data.record)
     status.textContent = t('busy')
@@ -175,6 +216,11 @@ function installAtlas() {
   room.onclose = () => {
     if (room.open) return
     version++
+    stop()
+    months = []
+    slider.max = slider.value = 0
+    slider.removeAttribute('aria-valuetext')
+    el('skyDate').textContent = ''
     cancelAnimationFrame(frame)
     model = graph = drag = null
     points = []
