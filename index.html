@@ -1531,6 +1531,168 @@
       flex: none;
       accent-color: var(--lime);
     }
+    #atlasOpen {
+      color: #c9b8ff;
+      border: 1px solid #594877;
+      padding: 7px 12px;
+      border-radius: 22px;
+      font-size: 14px;
+    }
+    .reviewRow {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .reviews {
+      justify-content: flex-start;
+    }
+    body:has(#atlas[open]) {
+      overflow: hidden;
+    }
+    #atlas {
+      padding: 0;
+      width: min(1300px, 97vw);
+      max-width: none;
+      max-height: 96dvh;
+      background: #110f22;
+      border-color: #484261;
+    }
+    #atlasTop {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 22px;
+      border-bottom: 1px solid #39334d;
+    }
+    #atlasTitle {
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+    #atlasSource {
+      margin-right: auto;
+      font:
+        13px Consolas,
+        monospace;
+      color: #dfccff;
+    }
+    #atlasClose {
+      font-size: 25px;
+      width: 36px;
+      height: 36px;
+    }
+    #atlasGrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 326px;
+    }
+    #skyArea {
+      min-width: 0;
+      position: relative;
+      align-self: center;
+    }
+    #sky {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      cursor: grab;
+      touch-action: none;
+      width: 100%;
+      height: clamp(480px, 70vh, 740px);
+    }
+    #sky:active {
+      cursor: grabbing;
+    }
+    #sky:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: -3px;
+    }
+    #skyNav {
+      position: absolute;
+      display: flex;
+      bottom: 12px;
+      right: 14px;
+      gap: 5px;
+    }
+    #skyNav button {
+      width: 40px;
+      height: 40px;
+      background: #19152ad9;
+      border: 1px solid #625480;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+    #atlasInfo {
+      padding: 24px;
+      align-self: center;
+      min-width: 0;
+    }
+    #atlasInfo p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      color: #c6bfd8;
+    }
+    #atlasInfo select {
+      width: 100%;
+      padding: 10px;
+      background: #25203c;
+    }
+    #orbitCount {
+      font:
+        800 54px/1.2 'Segoe UI',
+        sans-serif;
+      letter-spacing: -0.05em;
+      color: var(--lime);
+      margin-top: 12px;
+    }
+    #atlasLinks {
+      margin-bottom: 15px;
+    }
+    #atlasLinks button {
+      display: flex;
+      width: 100%;
+      border-bottom: 1px solid #39334d;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+    #atlasInfo #atlasStatus {
+      color: var(--pink);
+      margin-top: 8px;
+    }
+    #atlasInfo #atlasStatus:empty {
+      display: none;
+    }
+    @media (max-width: 840px) {
+      #atlasGrid {
+        display: block;
+      }
+      #atlasTop {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      #atlasTitle {
+        font-size: 19px;
+      }
+      #atlasSource {
+        font-size: 11px;
+      }
+      #sky {
+        height: min(94vw, 50vh);
+      }
+      #atlasInfo {
+        padding: 14px 18px;
+      }
+      #orbitCount {
+        font-size: 36px;
+      }
+      #skyNav button {
+        width: 34px;
+        height: 34px;
+      }
+      #atlasOpen {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -1568,6 +1730,7 @@
       <div class="row reviewRow">
         <div class="kicker" id="source"></div>
         <div class="reviews">
+          <button id="atlasOpen" data-i="atlasTitle"></button>
           <button id="monthOpen" data-i="monthly"></button>
           <button id="review" data-i="review"></button>
         </div>
@@ -1610,6 +1773,32 @@
     <button id="libraryOpen" data-i="libraryOpen"></button>
     <button id="demo" data-i="demo"></button>
   </footer>
+  <dialog id="atlas" aria-labelledby="atlasTitle">
+    <div id="atlasTop">
+      <h2 id="atlasTitle" data-i="atlasTitle"></h2>
+      <span id="atlasSource"></span><button id="atlasClose">×</button>
+    </div>
+    <div id="atlasGrid">
+      <div id="skyArea">
+        <canvas id="sky" tabindex="0" role="img"></canvas>
+        <div id="skyNav">
+          <button id="zoomOut">−</button><button id="zoomIn">+</button><button id="skyReset">↺</button>
+        </div>
+      </div>
+      <div id="atlasInfo">
+        <select id="topicPick"></select>
+        <div aria-live="polite">
+          <div id="orbitCount"></div>
+          <p id="topicSummary"></p>
+        </div>
+        <div id="atlasLinks"></div>
+        <p data-i="atlasHelp"></p>
+        <button class="hot" id="atlasImport" data-i="atlasImport"></button>
+        <input type="file" id="atlasFiles" multiple accept=".json,.jsonl,.zip" hidden />
+        <p role="status" id="atlasStatus"></p>
+      </div>
+    </div>
+  </dialog>
   <dialog id="trendsDialog" aria-labelledby="trendHeading">
     <button id="trendClose" class="close">×</button>
     <h2 id="trendHeading" data-i="trends"></h2>
@@ -1774,6 +1963,9 @@
   <audio id="music" preload="auto" loop></audio>
   <audio id="score" preload="auto"></audio>
   <script src="core.js"></script>
+  <script src="topics.js"></script>
+  <script src="sky.js"></script>
+  <script src="atlas.js"></script>
   <script src="calendar.js"></script>
   <script src="trends.js"></script>
   <script src="history.js"></script>
