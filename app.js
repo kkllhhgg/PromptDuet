@@ -52,6 +52,11 @@ const dict = {
     yearHelp: 'This poster shows your own activity only. Check the counts and hours before sharing.',
     yearSave: 'Download poster · PNG',
     load: 'Import history',
+    appendFiles: 'Add missing months…',
+    confirmAppend: 'Add these months',
+    replaceImport: 'Replace from files…',
+    appendMonthly: 'This collection will remain monthly only.',
+    noNewMonths: 'No new months. Existing months were left intact.',
     libraryOpen: 'Local library ↗',
     libraryTitle: 'Local library',
     libraryHint:
@@ -168,6 +173,11 @@ const dict = {
     yearHelp: '海报只统计你自己的记录。分享前请检查提问量和活跃时段。',
     yearSave: '下载年度海报 · PNG',
     load: '导入记录',
+    appendFiles: '仅补入缺失月份…',
+    confirmAppend: '确认补入',
+    replaceImport: '从文件替换记录…',
+    appendMonthly: '此资料库仍只保留月度统计。',
+    noNewMonths: '没有新月份，已有记录保持不变。',
     libraryOpen: '本地资料库 ↗',
     libraryTitle: '本地资料库',
     libraryHint:
@@ -432,6 +442,7 @@ const code = el('code'),
   ok = el('ok'),
   feedback = el('feedback')
 function modal(subject, description, action, input = false) {
+  el('appendFiles').hidden = true
   el('subject').textContent = t(subject)
   el('desc').textContent = t(description)
   el('example').hidden = true
@@ -484,12 +495,25 @@ el('example').onclick = () => {
   render()
 }
 el('import').onclick = () => {
-  modal('load', 'importHelp', 'choose')
-  ok.onclick = () => el('files').click()
+  const demo = months === sample
+  modal('load', 'importHelp', demo ? 'choose' : 'replaceImport')
+  el('appendFiles').hidden = demo
+  el('appendFiles').disabled = false
+  ok.onclick = () => {
+    appendMode = false
+    el('files').click()
+  }
+}
+let appendMode = false
+el('appendFiles').onclick = () => {
+  appendMode = true
+  el('files').click()
 }
 let turn = 0
 dialog.onclose = () => {
   turn++
+  appendMode = false
+  if (!dialog.open) ok.onclick = null
   code.value = ''
 }
 el('files').onchange = async (event) => {
@@ -497,6 +521,8 @@ el('files').onchange = async (event) => {
   event.target.value = ''
   if (!files.length) return
   const request = ++turn
+  const adding = appendMode && months !== sample
+  el('appendFiles').disabled = true
   ok.disabled = true
   feedback.textContent = t('busy')
   const lib = Duet.library()
@@ -516,17 +542,53 @@ el('files').onchange = async (event) => {
     if (turn !== request) return
     const messages = ['large', 'unsupportedZip', 'invalidZip', 'missingZip']
     feedback.textContent = t(messages.includes(error.message) ? error.message : 'failed')
+    el('appendFiles').disabled = false
     ok.disabled = false
     return
   }
   if (turn !== request || !dialog.open) return
+  el('appendFiles').disabled = false
   ok.disabled = false
   if (!lib.months.size) {
     feedback.textContent = t('failed')
     return
   }
+  const summary = { ...lib.summary(), emptyFiles }
+  if (adding) {
+    let candidate
+    try {
+      candidate = RhythmHistory.append({ months, days }, lib)
+    } catch {
+      feedback.textContent = t('libraryError')
+      return
+    }
+    const { added, skipped } = candidate
+    if (!added.length) {
+      feedback.textContent = t('noNewMonths')
+      return
+    }
+    const view = added.length <= 4 ? added.join(', ') : added[0] + ' … ' + added.at(-1)
+    feedback.textContent =
+      (lang === 'zh'
+        ? '将补入 ' + added.length + ' 个月（' + view + '），跳过 ' + skipped + ' 个重叠月份。'
+        : 'Months to add: ' +
+          added.length +
+          ' (' +
+          view +
+          '). Skipped overlapping months: ' +
+          skipped +
+          '.') + (candidate.days.size ? '' : ' ' + t('appendMonthly'))
+    el('appendFiles').hidden = true
+    ok.textContent = t('confirmAppend')
+    ok.onclick = () => {
+      if (turn !== request || !dialog.open) return
+      dialog.close()
+      openLibrary(candidate.months, summary, candidate.days)
+    }
+    return
+  }
   dialog.close()
-  openLibrary(lib.months, { ...lib.summary(), emptyFiles }, lib.days)
+  openLibrary(lib.months, summary, lib.days)
 }
 function openLibrary(data, summary = null, daily = new Map()) {
   months = data

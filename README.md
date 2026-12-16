@@ -36,6 +36,12 @@ For weekly reports after a reload, explicitly include daily totals when saving. 
 
 Next time, choose **Local library → Open a saved library**. Check the date range and total, then confirm replacement. This replaces the current session without adding duplicate counts. Roles and badges are calculated again. Clearing the session leaves the downloaded file on your device. The app never saves a library automatically.
 
+### Add a new month
+
+After loading your own data, use **Import history → Add missing months** with a chat export. Review the new months and the number skipped before confirming. Existing months are kept in full, even if the incoming files cover more days in the same month. To refresh a partial month, replace the session with a complete export. The library does not retain message IDs for cross-import deduplication.
+
+Use files from the same time zone. Adding to a monthly-only library keeps it monthly only. Save again to keep changes. The import counters describe the latest selection.
+
 ## Play your year
 
 ![PromptDuet annual story with a record drawn from synthetic activity](docs/story.png)

@@ -288,6 +288,34 @@ async function inspect() {
     assert.ok(await p.isEnabled('#weekTab'))
     assert.equal(await p.innerText('#trendTotal'), '2')
     await p.click('#trendClose')
+    const addSelection = async () => {
+      await p.click('#import')
+      const choose = p.waitForEvent('filechooser')
+      await p.click('#appendFiles')
+      await (
+        await choose
+      ).setFiles({
+        name: 'extension.jsonl',
+        mimeType: 'text/plain',
+        buffer: Buffer.from([eventAt(2025), eventAt(2026)].join('\n')),
+      })
+    }
+    await addSelection()
+    await p.waitForFunction(() => document.querySelector('#feedback').textContent.includes('2026-06'))
+    assert.equal(await p.innerText('#total'), '3')
+    await p.screenshot({ path: 'artifacts/incremental.png' })
+    await p.keyboard.press('Escape')
+    assert.equal(await p.innerText('#total'), '3')
+    await addSelection()
+    await p.waitForFunction(() => document.querySelector('#ok').textContent === 'Add these months')
+    await p.click('#ok')
+    assert.equal(await p.innerText('#total'), '4')
+    await addSelection()
+    await p.waitForFunction(() =>
+      document.querySelector('#feedback').textContent.includes('No new months'),
+    )
+    assert.equal(await p.innerText('#total'), '4')
+    await p.keyboard.press('Escape')
     assert.deepEqual(errors, [])
     console.log(
       'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',
