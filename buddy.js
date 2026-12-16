@@ -1,0 +1,99 @@
+function installBuddy() {
+  const room = el('buddyRoom'),
+    stage = el('buddyStage'),
+    canvas = el('buddyCanvas')
+  const say = (s) => (el('buddyLine').textContent = s)
+  const tr = (en, cn) => (lang === 'zh' ? cn : en)
+  let state = Bond.fresh(),
+    artist,
+    frame,
+    last = 0,
+    hit = -1000,
+    quiet = false
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  function tick(now) {
+    if (!room.open) return
+    const still = quiet || reduced.matches
+    if (still || now - last >= 50) {
+      const phase = Math.min(1, (now - hit) / 640)
+      paintNest(
+        canvas,
+        artist,
+        Bond.level(state),
+        still ? 0 : now / 1000,
+        still ? 0 : Math.sin(phase * Math.PI) ** 2,
+      )
+      last = now
+    }
+    if (!still) frame = requestAnimationFrame(tick)
+  }
+  function draw() {
+    cancelAnimationFrame(frame)
+    last = -100
+    tick(performance.now())
+  }
+  reduced.addEventListener('change', draw)
+  function stats() {
+    const rank = Bond.level(state),
+      next = Bond.milestones[rank + 1]
+    const titles = tr(
+      ['First sound', 'Busker', 'Opening act', 'Club star', 'Headliner', 'Legend'],
+      ['初次见面', '街头歌手', '暖场嘉宾', '驻场明星', '领衔主唱', '传奇乐手'],
+    )
+    el('buddyRank').textContent =
+      titles[rank] +
+      ' · ' +
+      state.days +
+      tr(state.days === 1 ? ' day' : ' days', ' 天') +
+      ' · ★ ' +
+      state.stars
+    const left = next - state.days
+    el('buddyNext').textContent = next
+      ? tr(left + (left === 1 ? ' day' : ' days') + ' to level up', '再陪伴 ' + left + ' 天升级')
+      : tr('Top stage reached', '已登上最高舞台')
+    el('buddyBar').max = next || 30
+    el('buddyBar').value = Math.min(state.days, next || 30)
+  }
+  function play(won = false) {
+    const previous = state
+    state = Bond.visit(state, Bond.day(), won)
+    hit = performance.now()
+    stats()
+    draw()
+    return previous
+  }
+  const hello = () => say(artist.line)
+  el('buddyPet').onclick = () => {
+    const before = play()
+    say(
+      before.days !== state.days
+        ? tr('A new day together! ✦', '今天的陪伴星亮了！✦')
+        : tr(
+            ['One more song?', 'I saved you a seat.', 'Tiny paws. Big sound.'],
+            ['要不要再来一首？', '前排给你留了座。', '爪子很小，音量很大。'],
+          )[Math.floor(Math.random() * 3)],
+    )
+  }
+  el('buddyQuiet').onclick = () => {
+    quiet = !quiet
+    el('buddyQuiet').setAttribute('aria-pressed', String(quiet))
+    say(quiet ? tr('I’ll wait here.', '我在这里安静等你。') : artist.line)
+    draw()
+  }
+  el('buddyOpen').onclick = () => {
+    music.pause()
+    artist = Lineup.member(Cast.identify(Duet.aggregate(months, key)).id, lang)
+    el('buddyName').textContent = artist.name
+    el('buddySource').textContent = t(months === sample ? 'sample' : 'local') + ' · ' + (key || t('all'))
+    stage.style.setProperty('--tint', artist.light)
+    room.showModal()
+    room.scrollTop = 0
+    hello()
+    stats()
+    draw()
+  }
+  el('buddyClose').onclick = () => room.close()
+  room.onclose = () => {
+    if (!room.open) cancelAnimationFrame(frame)
+  }
+}

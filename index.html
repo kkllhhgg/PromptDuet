@@ -1531,6 +1531,80 @@
       flex: none;
       accent-color: var(--lime);
     }
+    #buddyRoom {
+      padding: 0;
+      width: 382px;
+      max-width: 96vw;
+    }
+    #buddyStage {
+      background: #171326;
+      color: #fffbef;
+      font: 15px/1.45 system-ui;
+      text-align: center;
+      position: relative;
+    }
+    #buddyStage .nestRow {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    #buddyStage .nestPad {
+      padding: 13px 16px;
+    }
+    #buddyName {
+      font-size: 21px;
+      color: var(--tint);
+      margin: 0;
+    }
+    #buddyStage small,
+    #buddyNext {
+      color: #c2bdd8;
+      font-size: 13px;
+    }
+    #buddyPet,
+    #buddyCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0;
+    }
+    #buddyPet {
+      border: none;
+      border-radius: 0;
+    }
+    #buddyLine {
+      margin: 0 0 12px;
+      font-weight: 600;
+      min-height: 24px;
+    }
+    #buddyBar {
+      width: 100%;
+      height: 9px;
+      accent-color: var(--tint);
+    }
+    #buddyStage button:not(#buddyPet) {
+      background: #322942;
+      color: white;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 14px;
+    }
+    #buddyStage button[aria-pressed='true'] {
+      color: var(--tint);
+      outline: 1px solid;
+    }
+    #buddyStage .nestTools {
+      margin-top: 12px;
+    }
+    #buddyOpen {
+      color: #fdd6ac;
+      border: 1px solid #895e48;
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 14px;
+    }
     #fmRoom {
       width: 820px;
       max-width: 96vw;
@@ -1838,6 +1912,7 @@
       <div class="row reviewRow">
         <div class="kicker" id="source"></div>
         <div class="reviews">
+          <button id="buddyOpen" data-i="buddyOpen"></button>
           <button id="fmOpen" data-i="fmTitle"></button>
           <button id="atlasOpen" data-i="atlasTitle"></button>
           <button id="monthOpen" data-i="monthly"></button>
@@ -1882,6 +1957,24 @@
     <button id="libraryOpen" data-i="libraryOpen"></button>
     <button id="demo" data-i="demo"></button>
   </footer>
+  <dialog id="buddyRoom" aria-labelledby="buddyName">
+    <div id="buddyStage">
+      <div class="nestRow nestPad">
+        <h2 id="buddyName"></h2>
+        <small id="buddySource"></small><button id="buddyClose">×</button>
+      </div>
+      <button id="buddyPet"><canvas id="buddyCanvas" width="760" height="480"></canvas></button>
+      <div class="nestPad">
+        <p id="buddyLine" role="status"></p>
+        <div class="nestRow"><b id="buddyRank"></b><span id="buddyNext"></span></div>
+        <progress id="buddyBar" aria-labelledby="buddyNext"></progress>
+        <div class="nestRow nestTools">
+          <small data-i="buddyHint"></small>
+          <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="fmRoom" aria-labelledby="fmTitle">
     <button class="close" id="fmClose">×</button>
     <h2 id="fmTitle" data-i="fmTitle"></h2>
@@ -2139,5 +2232,8 @@
   <script src="greenroom.js"></script>
   <script src="signal.js"></script>
   <script src="fm.js"></script>
+  <script src="bond.js"></script>
+  <script src="nest.js"></script>
+  <script src="buddy.js"></script>
   <script src="app.js"></script>
 </html>
