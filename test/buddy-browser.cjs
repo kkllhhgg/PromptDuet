@@ -10,6 +10,18 @@ module.exports = async (p) => {
   await click('buddyQuiet')
   assert.equal(await p.getAttribute('#buddyQuiet', 'aria-pressed'), 'true')
   await p.locator('#buddyRoom').screenshot({ path: 'artifacts/buddy.png' })
+  await p.evaluate(() =>
+    Object.defineProperty(window, 'documentPictureInPicture', { value: undefined, configurable: true }),
+  )
+  const [child] = await Promise.all([p.waitForEvent('popup'), click('buddyPin')])
+  await child.click('#face')
+  assert.ok(await child.textContent('footer span'))
+  await child.screenshot({ path: 'artifacts/buddy-mini.png' })
+  await child.click('footer button')
+  await p.waitForSelector('#buddyRoom[open]')
+  await p.evaluate(() => {
+    delete window.documentPictureInPicture
+  })
   await click('buddyClose')
   await click('lang')
   await p.setViewportSize({ width: 360, height: 800 })
