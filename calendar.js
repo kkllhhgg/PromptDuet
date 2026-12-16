@@ -38,7 +38,13 @@ const RhythmCalendar = (() => {
     for (const [key, counts] of sample) {
       const n = counts.reduce((a, b) => a + b, 0)
       for (let i = 0; i < n; i++) {
-        const day = key + '-' + String(1 + ((i * 17 + Math.floor(i / 9) * 3) % 28)).padStart(2, '0')
+        const slot = (i * 17 + Math.floor(i / 9) * 3) % 40
+        const day =
+          key +
+          '-' +
+          String(
+            1 + (slot < 27 ? slot : [1, 4, 9, 13, 16, 22, 22, 23, 23, 23, 25, 25, 26][slot - 27]),
+          ).padStart(2, '0')
         out.set(day, (out.get(day) ?? 0) + 1)
       }
     }

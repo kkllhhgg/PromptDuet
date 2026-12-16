@@ -23,6 +23,7 @@ async function inspect() {
     await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
     await require('./test/pass-browser.cjs')(p)
     await require('./test/month-browser.cjs')(p)
+    await require('./test/trends-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
@@ -265,6 +266,10 @@ async function inspect() {
     assert.equal(await p.innerText('#total'), '3')
     assert.equal(await p.inputValue('#period'), '')
     assert.match(await p.innerText('#note'), /Original time slots/)
+    await p.click('#trendsOpen')
+    assert.ok(await p.isDisabled('#weekTab'))
+    assert.equal(await p.locator('#trendTable tr').count(), 12)
+    await p.click('#trendClose')
     await p.click('#meet')
     assert.equal(await p.locator('#castMonths button').count(), 2)
     assert.ok(

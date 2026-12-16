@@ -4,6 +4,15 @@ const dict = {
     guide: 'How it works',
     review: 'Year in review ↗',
     monthly: 'Monthly mix',
+    trends: 'Rhythm trends',
+    weekTab: 'Weekly',
+    yearTab: '12 months',
+    endMonth: 'Ending month',
+    noEntry: 'No records',
+    noDays: 'This library contains only monthly totals. Import a conversation export to see weeks.',
+    noPriorWeek: 'No records for last week',
+    trendHint: 'Dashes mark gaps. Partial records can affect comparisons.',
+    exactCounts: 'View counts by date',
     monthSave: 'Save monthly mix · PNG ↓',
     monthPrivacy: 'The image shows counts and activity hours. Review it before sharing.',
     missingMonth: 'No records for the previous calendar month. Showing your solo only.',
@@ -111,6 +120,15 @@ const dict = {
     guide: '使用说明',
     review: '年度回顾 ↗',
     monthly: '节奏月报',
+    trends: '节奏趋势',
+    weekTab: '周报',
+    yearTab: '近 12 个月',
+    endMonth: '结束月份',
+    noEntry: '无记录',
+    noDays: '这份资料库只有月度统计。导入原始对话记录后可查看周报。',
+    noPriorWeek: '上一周无记录',
+    trendHint: '横线表示没有记录。数据不完整时，对比结果可能有偏差。',
+    exactCounts: '按日期查看提问量',
     monthSave: '保存月报 · PNG ↓',
     monthPrivacy: '图片包含提问量和活跃时段，分享前请先检查。',
     missingMonth: '上一个自然月没有记录，本月只展示独奏。',
@@ -229,6 +247,7 @@ const sample = new Map([
 ])
 const partner = Duet.quantize([10, 3, 8, 94, 118, 69, 40, 97, 80, 78, 35, 12])
 let months = sample,
+  days = RhythmCalendar.demoDays(sample),
   mode = 'duet',
   friend = partner,
   key = '2026-12',
@@ -252,6 +271,7 @@ function localize() {
     ['yearClose', 'close'],
     ['libraryClose', 'close'],
     ['monthClose', 'close'],
+    ['trendClose', 'close'],
     ['monthPicker', 'monthly'],
     ['passClose', 'close'],
     ['passRange', 'range'],
@@ -397,6 +417,7 @@ el('solo').onclick = el('past').onclick = (e) => {
 }
 el('demo').onclick = () => {
   months = sample
+  days = RhythmCalendar.demoDays(sample)
   key = '2026-12'
   mode = 'duet'
   friend = partner
@@ -501,10 +522,11 @@ el('files').onchange = async (event) => {
     return
   }
   dialog.close()
-  openLibrary(lib.months, { ...lib.summary(), emptyFiles })
+  openLibrary(lib.months, { ...lib.summary(), emptyFiles }, lib.days)
 }
-function openLibrary(data, summary = null) {
+function openLibrary(data, summary = null, daily = new Map()) {
   months = data
+  days = daily
   stats = summary
   key = ''
   mode = 'solo'
@@ -531,6 +553,7 @@ function showReport() {
 installViewer()
 installLibrary()
 installMonthView()
+installTrends()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()
