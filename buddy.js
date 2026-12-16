@@ -61,9 +61,66 @@ function installBuddy() {
     el('buddyBar').max = next || 30
     el('buddyBar').value = Math.min(state.days, next || 30)
   }
+  const remember = el('rememberBuddy'),
+    result = el('buddyResult'),
+    file = el('buddyFile')
+  let initialized = false
+  function storageError() {
+    result.textContent = tr(
+      'Storage unavailable. Export a save instead.',
+      '浏览器存档不可用，请导出文件。',
+    )
+  }
+  function persist(change) {
+    try {
+      BuddySave.save(localStorage, remember.checked ? state : null)
+      result.textContent = remember.checked
+        ? tr('Saved locally', '已在本机保存')
+        : tr('Browser copy removed', '浏览器存档已删除')
+    } catch {
+      if (change) remember.checked = !remember.checked
+      storageError()
+    }
+  }
+  remember.onchange = persist
+  el('buddySave').onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' }))
+    download(url, 'buddy.json')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+  el('buddyLoad').onclick = () => file.click()
+  file.onchange = async () => {
+    const item = file.files[0]
+    file.value = ''
+    if (!item) return
+    try {
+      if (item.size > 512) throw Error('size')
+      const loaded = BuddySave.parse(await item.text())
+      if (
+        !room.open ||
+        !confirm(
+          tr(
+            'Replace progress with ' + loaded.days + ' days and ' + loaded.stars + ' stars?',
+            '将进度替换为 ' + loaded.days + ' 天、' + loaded.stars + ' 颗星？',
+          ),
+        )
+      )
+        return
+      state = loaded
+      finish()
+      stats()
+      draw()
+      hello()
+      result.textContent = tr('Restored', '已恢复')
+      if (remember.checked) persist()
+    } catch {
+      result.textContent = tr('Invalid buddy save', '无效的伙伴存档')
+    }
+  }
   function play(won = false) {
     const previous = state
     state = Bond.visit(state, Bond.day(), won)
+    if (remember.checked) persist()
     hit = performance.now()
     stats()
     draw()
@@ -211,6 +268,16 @@ function installBuddy() {
   el('buddyOpen').onclick = () => {
     unpin()
     music.pause()
+    if (!initialized) {
+      initialized = true
+      try {
+        const saved = BuddySave.load(localStorage)
+        remember.checked = !!saved
+        if (saved) state = saved
+      } catch {
+        storageError()
+      }
+    }
     artist = Lineup.member(Cast.identify(Duet.aggregate(months, key)).id, lang)
     el('buddyName').textContent = artist.name
     el('buddySource').textContent = t(months === sample ? 'sample' : 'local') + ' · ' + (key || t('all'))

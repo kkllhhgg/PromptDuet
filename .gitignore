@@ -4,5 +4,6 @@ dist/
 *.jsonl
 conversations*.json
 PromptDuet.library*.json
+PromptDuet.buddy*.json
 *.zip
 *.bundle
