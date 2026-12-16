@@ -236,6 +236,11 @@ async function inspect() {
     const saved = fs.readFileSync('artifacts/library.json', 'utf8')
     assert.equal(JSON.parse(saved).months.length, 2)
     assert.doesNotMatch(saved, /message|test|sensitive phrase/)
+    assert.ok(!JSON.parse(saved).days)
+    await p.check('#includeDays')
+    const detailed = p.waitForEvent('download')
+    await p.click('#librarySave')
+    await (await detailed).saveAs('artifacts/detailed.json')
     await p.click('#libraryClose')
     await p.click('#demo')
     await p.click('#libraryOpen')
@@ -276,6 +281,13 @@ async function inspect() {
       await p.locator('#badgeTiles [value="tour"]').evaluate((el) => el.dataset.earned === 'true'),
     )
     await p.click('#passClose')
+    await p.click('#libraryOpen')
+    await p.setInputFiles('#libraryFile', 'artifacts/detailed.json')
+    await p.click('#libraryRestore')
+    await p.click('#trendsOpen')
+    assert.ok(await p.isEnabled('#weekTab'))
+    assert.equal(await p.innerText('#trendTotal'), '2')
+    await p.click('#trendClose')
     assert.deepEqual(errors, [])
     console.log(
       'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',

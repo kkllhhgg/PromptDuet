@@ -24,9 +24,15 @@ In the local development build, choose **Monthly mix**. The report opens on the 
 
 **Compare in studio** loads the selected pair for playback. Closing the report preserves the studio selection. **Save monthly mix** exports the displayed 1080 × 1350 PNG. Review its dates, counts and time patterns before sharing. Partial imports can skew comparisons.
 
+### Explore weeks and trends
+
+In the local build, open **Rhythm trends** in the footer. Weeks run Monday through Sunday in the original device time zone. Compare with the preceding calendar week, switch to a rolling 12-month window, or expand the table for exact counts. Missing dates are gaps. A partial export may cover only part of a week. Demo days are synthetic.
+
 ### Keep your collection locally
 
 In this source build, open **Local library** in the footer after importing your own records. **Save all months** downloads `PromptDuet.library.json`, even if you are listening to just one month. The file contains month labels and 12 counts per month in the original local time slots. It omits messages, IDs, selected filters and friend codes. Keep it private. It is unencrypted and reveals activity patterns.
+
+For weekly reports after a reload, explicitly include daily totals when saving. This adds exact calendar dates and daily counts to your private file. The default and older monthly files support monthly trends only. To recover weekly detail from a monthly file, import the original conversation export again.
 
 Next time, choose **Local library → Open a saved library**. Check the date range and total, then confirm replacement. This replaces the current session without adding duplicate counts. Roles and badges are calculated again. Clearing the session leaves the downloaded file on your device. The app never saves a library automatically.
 
