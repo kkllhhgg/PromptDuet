@@ -2,7 +2,12 @@ function installBuddy() {
   const room = el('buddyRoom'),
     stage = el('buddyStage'),
     canvas = el('buddyCanvas')
-  const say = (s) => (el('buddyLine').textContent = s)
+  let mini,
+    clock = window
+  const say = (s) => {
+    el('buddyLine').textContent = s
+    if (mini) mini.message.textContent = s
+  }
   const tr = (en, cn) => (lang === 'zh' ? cn : en)
   let state = Bond.fresh(),
     artist,
@@ -11,13 +16,14 @@ function installBuddy() {
     hit = -1000,
     quiet = false
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  function tick(now) {
-    if (!room.open) return
+  function tick() {
+    if (!room.open && !mini) return
+    const now = performance.now()
     const still = quiet || reduced.matches
     if (still || now - last >= 50) {
       const phase = Math.min(1, (now - hit) / 640)
       paintNest(
-        canvas,
+        mini?.canvas ?? canvas,
         artist,
         Bond.level(state),
         still ? 0 : now / 1000,
@@ -25,12 +31,13 @@ function installBuddy() {
       )
       last = now
     }
-    if (!still) frame = requestAnimationFrame(tick)
+    if (!still) frame = clock.requestAnimationFrame(tick)
   }
   function draw() {
-    cancelAnimationFrame(frame)
+    clock.cancelAnimationFrame(frame)
+    clock = mini?.child ?? window
     last = -100
-    tick(performance.now())
+    tick()
   }
   reduced.addEventListener('change', draw)
   function stats() {
@@ -80,7 +87,49 @@ function installBuddy() {
     say(quiet ? tr('I’ll wait here.', '我在这里安静等你。') : artist.line)
     draw()
   }
+  function unpin() {
+    const w = mini?.child
+    mini = null
+    if (!w) return
+    if (!w.closed) {
+      w.cancelAnimationFrame(frame)
+      w.close()
+    }
+    clock = window
+  }
+  window.addEventListener('pagehide', unpin)
+  const pin = el('buddyPin')
+  pin.onclick = async () => {
+    pin.disabled = true
+    try {
+      const result = await buddyWindow(
+        artist.name,
+        t('buddyHint'),
+        tr('Studio', '回工作区'),
+        () => el('buddyPet').click(),
+        () => el('buddyOpen').click(),
+        (child) => {
+          if (mini?.child === child) {
+            mini = null
+            clock = window
+          }
+        },
+      )
+      if (!room.open) {
+        result.child.close()
+        return
+      }
+      mini = result
+      room.close()
+      draw()
+    } catch {
+      say(tr('Window blocked. Allow pop-ups and retry.', '小窗未打开，请允许弹窗后重试。'))
+    } finally {
+      pin.disabled = false
+    }
+  }
   el('buddyOpen').onclick = () => {
+    unpin()
     music.pause()
     artist = Lineup.member(Cast.identify(Duet.aggregate(months, key)).id, lang)
     el('buddyName').textContent = artist.name
@@ -94,6 +143,6 @@ function installBuddy() {
   }
   el('buddyClose').onclick = () => room.close()
   room.onclose = () => {
-    if (!room.open) cancelAnimationFrame(frame)
+    if (!room.open && !mini) cancelAnimationFrame(frame)
   }
 }
