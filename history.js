@@ -74,6 +74,28 @@ const RhythmHistory = (() => {
     if (file.size > maxBytes) throw Error('size')
     return (await restore(file)).months
   }
-  return { encode, read, withDays, restore }
+  // Without permanent message IDs, a shared month cannot safely be summed.
+  function append(current, incoming) {
+    const months = new Map(current.months)
+    const added = []
+    let skipped = 0
+    for (const [key, row] of incoming.months) {
+      if (months.has(key)) {
+        skipped++
+        continue
+      }
+      months.set(key, row.slice())
+      added.push(key)
+    }
+    const checked = validate([...months])
+    const days = new Map()
+    if (current.days.size && incoming.days.size) {
+      for (const [d, n] of current.days) days.set(d, n)
+      for (const [d, n] of incoming.days) if (!current.months.has(d.slice(0, 7))) days.set(d, n)
+      checkDays(checked, [...days])
+    }
+    return { months: checked, days, added: added.sort(), skipped }
+  }
+  return { encode, read, withDays, restore, append }
 })()
 if (typeof module !== 'undefined') module.exports = RhythmHistory
