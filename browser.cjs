@@ -21,6 +21,7 @@ async function inspect() {
     })
     await p.goto(pathToFileURL('dist/PromptDuet.html').href)
     await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
+    await require('./test/pass-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
@@ -160,6 +161,11 @@ async function inspect() {
     )
     await p.waitForFunction(() => document.querySelector('#total').textContent === '1')
     assert.ok(!(await p.content()).includes('sensitive phrase'))
+    await p.click('#meet')
+    assert.equal(await p.innerText('#artistName'), '初音蛋')
+    assert.equal(await p.locator('#historyPanel').isVisible(), false)
+    assert.ok(!(await p.content()).includes('sensitive phrase'))
+    await p.click('#passClose')
     const part = (id) => ({
       name: 'history/conversations-' + id + '.json',
       text: JSON.stringify([
