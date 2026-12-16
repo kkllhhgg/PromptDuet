@@ -5,6 +5,8 @@ const dict = {
     review: 'Year in review ↗',
     monthly: 'Monthly mix',
     atlasTitle: 'Topic galaxy',
+    skySave: 'Save galaxy PNG',
+    skyNames: 'Include topic names. Even without labels, patterns may reveal interests.',
     atlasHelp:
       'Drag or use arrow keys to rotate. Selecting chat files enables local keyword matching for 24 topics. Closing clears this map.',
     atlasImport: 'Analyze chat files…',
@@ -137,6 +139,8 @@ const dict = {
     review: '年度回顾 ↗',
     monthly: '节奏月报',
     atlasTitle: '知识宇宙',
+    skySave: '保存星图 PNG',
+    skyNames: '显示主题名。即使隐藏名称，星点分布也可能透露兴趣。',
     atlasHelp: '拖动或用方向键旋转。选择对话文件后，在本机匹配 24 个主题的关键词。关闭后清空星图。',
     atlasImport: '选择对话文件并分析…',
     atlasNone: '没有匹配到主题，请尝试其他对话文件。',

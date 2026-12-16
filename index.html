@@ -1664,6 +1664,25 @@
       color: var(--lime);
       margin-top: 12px;
     }
+    #skySave {
+      background: #372953;
+      color: white;
+      padding: 10px;
+      border-radius: 12px;
+      margin-top: 12px;
+      width: 100%;
+    }
+    #skyPrivacy {
+      display: block;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #ccc2ea;
+      margin-top: 8px;
+    }
+    #skyNames {
+      width: auto;
+      accent-color: #dafb80;
+    }
     #atlasLinks {
       margin-bottom: 15px;
     }
@@ -1818,6 +1837,10 @@
           <p id="topicSummary"></p>
         </div>
         <div id="atlasLinks"></div>
+        <button id="skySave" data-i="skySave"></button>
+        <label id="skyPrivacy"
+          ><input type="checkbox" id="skyNames" /> <span data-i="skyNames"></span
+        ></label>
         <p data-i="atlasHelp"></p>
         <button class="hot" id="atlasImport" data-i="atlasImport"></button>
         <input type="file" id="atlasFiles" multiple accept=".json,.jsonl,.zip" hidden />
