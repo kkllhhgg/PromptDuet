@@ -4,6 +4,15 @@ const dict = {
     guide: 'How it works',
     review: 'Year in review ↗',
     monthly: 'Monthly mix',
+    atlasTitle: 'Topic galaxy',
+    atlasHelp:
+      'Drag or use arrow keys to rotate. Selecting chat files enables local keyword matching for 24 topics. Closing clears this map.',
+    atlasImport: 'Analyze chat files…',
+    atlasNone: 'No topics matched. Try another export.',
+    pickTopic: 'Select a topic',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    skyReset: 'Reset camera',
     trends: 'Rhythm trends',
     weekTab: 'Weekly',
     yearTab: '12 months',
@@ -127,6 +136,14 @@ const dict = {
     guide: '使用说明',
     review: '年度回顾 ↗',
     monthly: '节奏月报',
+    atlasTitle: '知识宇宙',
+    atlasHelp: '拖动或用方向键旋转。选择对话文件后，在本机匹配 24 个主题的关键词。关闭后清空星图。',
+    atlasImport: '选择对话文件并分析…',
+    atlasNone: '没有匹配到主题，请尝试其他对话文件。',
+    pickTopic: '选择主题',
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    skyReset: '重置视角',
     trends: '节奏趋势',
     weekTab: '周报',
     yearTab: '近 12 个月',
@@ -285,6 +302,12 @@ function localize() {
     ['yearClose', 'close'],
     ['libraryClose', 'close'],
     ['monthClose', 'close'],
+    ['atlasClose', 'close'],
+    ['topicPick', 'pickTopic'],
+    ['zoomIn', 'zoomIn'],
+    ['zoomOut', 'zoomOut'],
+    ['skyReset', 'skyReset'],
+    ['sky', 'atlasTitle'],
     ['trendClose', 'close'],
     ['monthPicker', 'monthly'],
     ['passClose', 'close'],
@@ -620,6 +643,7 @@ installViewer()
 installLibrary()
 installMonthView()
 installTrends()
+installAtlas()
 installPassRoom()
 el('toPoster').onclick = () => {
   el('score').pause()
