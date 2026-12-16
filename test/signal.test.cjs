@@ -2,6 +2,23 @@ const test = require('node:test'),
   assert = require('node:assert/strict'),
   card = require('../signal.js')
 const counts = [20, 14, 6, 2, 4, 3, 2, 1, 2, 2, 1, 1]
+test('each role has a distinct record label in every palette', () => {
+  const rows = [0, 3, 6, 9].map((start) =>
+    Array.from({ length: 12 }, (_, i) => (i >= start && i < start + 3 ? 10 : 1)),
+  )
+  rows.push(
+    [40, ...Array(11).fill(0)],
+    rows[0].map((v, i) => v + rows[1][i]),
+    Array(12).fill(2),
+    [1, ...Array(11).fill(0)],
+  )
+  for (const theme of ['night', 'paper', 'pool']) {
+    const marks = rows.map(
+      (row) => card.render(row, { theme }).match(/translate\(126 126\)" d="(M[^"]+)"/)[1],
+    )
+    assert.equal(new Set(marks).size, 8)
+  }
+})
 test('public signal omits private details and ignores arbitrary labels', () => {
   const a = card.describe(counts, { theme: '<script>', name: 'private' })
   assert.deepEqual(a, card.describe(counts.map((x) => x * 4)))
