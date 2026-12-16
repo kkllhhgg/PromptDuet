@@ -1394,6 +1394,128 @@
         font-size: 14px;
       }
     }
+    #trendsOpen {
+      color: var(--pink);
+      min-height: 36px;
+    }
+    #trendsDialog {
+      width: min(840px, 95vw);
+      max-width: none;
+      background: radial-gradient(ellipse at 90% 10%, #392951, transparent 65%), #181622;
+    }
+    #trendControls,
+    #trendFacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #trendControls button {
+      border-radius: 20px;
+      padding: 8px 15px;
+      background: #ffffff10;
+      font-size: 14px;
+    }
+    #trendControls button[aria-pressed='true'] {
+      background: var(--pink);
+      color: #1a1422;
+    }
+    #trendPeriod {
+      max-width: 100%;
+    }
+    #trendSpan {
+      margin-top: 26px;
+      color: var(--pink);
+      font:
+        600 15px Consolas,
+        monospace;
+    }
+    #trendTotal {
+      font-size: clamp(42px, 7vw, 78px);
+      letter-spacing: -0.045em;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    #trendFacts {
+      font-size: 15px;
+      color: #ddd7f6;
+    }
+    #trendChart {
+      padding: 42px 12px 12px;
+      margin: 18px 0;
+      display: flex;
+      list-style: none;
+      background: #ffffff08;
+      border-radius: 16px;
+    }
+    #trendChart li {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+      color: #c4bdd5;
+      font-size: 13px;
+    }
+    #trendChart li div {
+      height: clamp(105px, 19vh, 190px);
+      position: relative;
+      border-bottom: 1px solid #ffffff40;
+      margin-bottom: 6px;
+    }
+    #trendChart i {
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      width: 60%;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(#c2aafa, #755bd3);
+    }
+    #trendChart .top i {
+      background: linear-gradient(var(--lime), #86ba4d);
+    }
+    #trendChart .top {
+      color: var(--lime);
+    }
+    #trendChart b {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-bottom: 4px;
+    }
+    #trendsDialog p {
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    #trendDetails summary {
+      cursor: pointer;
+      color: var(--lime);
+    }
+    #trendDetails table {
+      width: 100%;
+      text-align: left;
+    }
+    #trendDetails td {
+      text-align: right;
+    }
+    @media (max-width: 600px) {
+      #trendsDialog {
+        padding: 18px;
+      }
+      #trendChart:not(.week) li:not(.gap) b {
+        display: none;
+      }
+      #trendChart:not(.week) {
+        padding-top: 18px;
+      }
+      #trendChart li {
+        font-size: 11px;
+      }
+      #trendFacts {
+        font-size: 13px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -1469,9 +1591,34 @@
   </main>
   <footer>
     <span id="note"></span>
+    <button id="trendsOpen" data-i="trends"></button>
     <button id="libraryOpen" data-i="libraryOpen"></button>
     <button id="demo" data-i="demo"></button>
   </footer>
+  <dialog id="trendsDialog" aria-labelledby="trendHeading">
+    <button id="trendClose" class="close">×</button>
+    <h2 id="trendHeading" data-i="trends"></h2>
+    <div id="trendControls">
+      <div>
+        <button id="weekTab" data-i="weekTab"></button> <button id="yearTab" data-i="yearTab"></button>
+      </div>
+      <select id="trendPeriod"></select>
+    </div>
+    <p id="noDays" data-i="noDays" hidden></p>
+    <div aria-live="polite">
+      <div id="trendSpan"></div>
+      <b id="trendTotal"></b> <span id="trendUnit"></span>
+      <div id="trendFacts"><span id="trendCount"></span><strong id="trendCompare"></strong></div>
+    </div>
+    <ol id="trendChart"></ol>
+    <p data-i="trendHint"></p>
+    <details id="trendDetails">
+      <summary data-i="exactCounts"></summary>
+      <table>
+        <tbody id="trendTable"></tbody>
+      </table>
+    </details>
+  </dialog>
   <dialog id="monthDialog" aria-labelledby="monthHeading">
     <button id="monthClose" class="close">×</button>
     <div id="monthLayout">
@@ -1608,6 +1755,8 @@
   <audio id="music" preload="auto" loop></audio>
   <audio id="score" preload="auto"></audio>
   <script src="core.js"></script>
+  <script src="calendar.js"></script>
+  <script src="trends.js"></script>
   <script src="history.js"></script>
   <script src="library.js"></script>
   <script src="archive.js"></script>
