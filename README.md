@@ -1,12 +1,26 @@
 # PromptDuet
 
-**What would your year with AI sound like?** Play an animated recap of your prompts and hear a duet between your first and last recorded months. Everything runs in one offline HTML file.
+**Which musician are you when you talk to AI?** Discover your character, swap role names and make a tour poster with a friend. Turn the same activity into a 12-second duet or an animated annual recap. One offline HTML file.
 
 [**Download PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
-![PromptDuet annual story with a record drawn from synthetic activity](docs/story.png)
+![A demo Moon Owl and Neon Fox form Lunar Arcade](docs/band.png)
+
+## Find your bandmate
+
+1. Open the download and choose **Meet your AI persona**. Try the demo first. Switch between November and December to see two different performers.
+2. Check **Badges** to see which of eight milestones you earned. Revisit the first qualifying month or pin one earned badge to your solo pass.
+3. Save the PNG and **Copy invite**. Ask a friend for their character name. Under **Form a band**, pick that role to make your joint poster. Two matching roles work too. Eight performers make 36 bands.
+
+![The eight original performers](docs/cast.png)
+
+Roles are playful descriptions of when you prompt. They can hint at your routine. Exact counts, dates, time bins, text and PD1 codes stay off these passes. An optional badge can reveal a milestone. A tour poster shows the two characters you chose, with no solo badge. **Share** appears where the browser offers file sharing. Nothing is posted automatically.
+
+The collection is rebuilt from the open import and disappears on reload. [See character rules and achievements](docs/roles.md). No account, API key or persistent profile.
 
 ## Play your year
+
+![PromptDuet annual story with a record drawn from synthetic activity](docs/story.png)
 
 Open the download in a recent browser and choose **Year in review → Play story**. Try the built-in demo first. No account, setup or chat export required.
 
@@ -26,8 +40,8 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | --- | --- |
 | **v0.1 · Available** | Hear your AI activity, trade duet codes and save an annual poster. |
 | **v0.2 · Available** | Play your year as an animated story with a personal soundtrack and vertical cards. |
-| **v0.3 · Next** | Collect playful personas and milestones based on when you chat. |
-| v0.4 | Keep a local history and compare your rhythms week to week and month to month. |
+| **v0.3 · Available** | Meet your persona, collect badges and design a two-artist tour poster. |
+| **v0.4 · Next** | Keep a local history and compare your rhythms week to week and month to month. |
 | v0.5 | Explore a 3D map of recurring topics with optional local text analysis. |
 | v0.6 | Put a shareable activity card on your GitHub profile and choose which details to show. |
 | v0.7 | Grow a desktop companion that changes with your rhythms. |
