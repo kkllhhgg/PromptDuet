@@ -104,6 +104,11 @@ const dict = {
     logHelp:
       'Select one Codex or Claude Code log (32 MiB max). Reselect the full file after more messages. Starting over replaces the studio after confirmation. Tracking ends on reload or data switch.',
     logStart: 'Start from file…',
+    logConnect: 'Link for this session…',
+    logRead: 'Check linked file',
+    logForget: 'Unlink',
+    logDenied: 'Cannot reopen this file. Select it manually or unlink it.',
+    logUnlinked: 'File unlinked. Your counts remain.',
     logUpdate: 'Refresh same log…',
     logSame: 'No changes since the last import.',
     logChanged: 'Earlier records or time zone changed. Check the file or start over.',
@@ -274,6 +279,11 @@ const dict = {
     logHelp:
       '选择一份 Codex 或 Claude Code 日志（最大 32 MiB）。有新消息时重新选择完整文件。从头导入会在确认后替换工作区。刷新页面或切换数据后需重新开始。',
     logStart: '从头导入…',
+    logConnect: '本次会话关联文件…',
+    logRead: '检查已关联文件',
+    logForget: '解除关联',
+    logDenied: '无法读取文件，请手动选择或解除关联。',
+    logUnlinked: '已解除文件关联，当前统计已保留。',
     logUpdate: '更新同一日志…',
     logSame: '日志没有变化。',
     logChanged: '旧记录或时区已变化，请检查文件或从头导入。',
