@@ -2,6 +2,16 @@ const test = require('node:test'),
   assert = require('node:assert/strict')
 const duet = require('../core.js')
 const { preview } = require('../logbook.js')
+test('walkthrough logs reproduce two original prompts and one addition', async () => {
+  const read = (name) =>
+    new Blob([require('node:fs').readFileSync(require.resolve('../docs/log-' + name + '.jsonl'))])
+  const initial = await preview(read('before'))
+  const updated = await preview(read('after'), initial)
+  assert.deepEqual(
+    [initial.total, updated.added, updated.total, updated.lib.summary().duplicates],
+    [2, 1, 3, 1],
+  )
+})
 const file = (...events) => new Blob([events.join('\r\n')])
 test('only appended bytes count, including records without IDs and cross-month updates', async () => {
   const records = [row(), row('abc')]

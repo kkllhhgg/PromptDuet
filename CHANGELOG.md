@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 0.8.0 · Incremental JSONL / 日志增量更新
+
+- Preview appended prompts in the current month from one selected Codex or Claude Code log. Optionally link that file for manual refresh during the session.
+- 选择单份 Codex 或 Claude Code 日志，预览当月新增提问。可以在当前页面关联文件，按需检查更新。
+
 ## 0.7.0 · Desk buddy / 桌面伙伴
 
 - Take your current performer into a small browser window, play a daily four-note echo and unlock stage decorations. Progress saves are optional and separate from chat data.
