@@ -90,7 +90,8 @@ const dict = {
     back: 'Previous chapter',
     replay: 'Replay ↺',
     yearTitle: 'Year in review',
-    yearHelp: 'This poster shows your own activity only. Check the counts and hours before sharing.',
+    yearHelp:
+      'This poster shows your own activity only. Check the counts and hours before sharing.',
     yearSave: 'Download poster · PNG',
     load: 'Import history',
     appendFiles: 'Add missing months…',
@@ -99,6 +100,17 @@ const dict = {
     appendMonthly: 'This collection will remain monthly only.',
     noNewMonths: 'No new months. Existing months were left intact.',
     libraryOpen: 'Local library ↗',
+    logTitle: 'Update a JSONL log',
+    logHelp:
+      'Select one Codex or Claude Code log (32 MiB max). Reselect the full file after more messages. Starting over replaces the studio after confirmation. Tracking ends on reload or data switch.',
+    logStart: 'Start from file…',
+    logUpdate: 'Refresh same log…',
+    logSame: 'No changes since the last import.',
+    logChanged: 'Earlier records or time zone changed. Check the file or start over.',
+    logInvalid: 'No readable prompts or incomplete JSONL. Wait for writing to finish, then retry.',
+    logApply: 'Apply update',
+    logNew: 'Replace studio',
+    logAdded: 'New prompts',
     libraryTitle: 'Local library',
     libraryHint:
       'Save all imported months to a private file. It contains counts by local two-hour slot, without messages or IDs. Keep it private. Restore replaces the current session after confirmation.',
@@ -258,6 +270,17 @@ const dict = {
     appendMonthly: '此资料库仍只保留月度统计。',
     noNewMonths: '没有新月份，已有记录保持不变。',
     libraryOpen: '本地资料库 ↗',
+    logTitle: '增量更新 JSONL 日志',
+    logHelp:
+      '选择一份 Codex 或 Claude Code 日志（最大 32 MiB）。有新消息时重新选择完整文件。从头导入会在确认后替换工作区。刷新页面或切换数据后需重新开始。',
+    logStart: '从头导入…',
+    logUpdate: '更新同一日志…',
+    logSame: '日志没有变化。',
+    logChanged: '旧记录或时区已变化，请检查文件或从头导入。',
+    logInvalid: '没有可读提问，或日志尚未写完，请稍后重试。',
+    logApply: '应用更新',
+    logNew: '替换工作区',
+    logAdded: '新增提问',
     libraryTitle: '本地资料库',
     libraryHint:
       '默认保存月份及每两小时的提问量。文件不含原文或消息 ID，仍会透露作息，请妥善保管。确认恢复后将替换当前记录。',
@@ -424,7 +447,9 @@ function render() {
   const overlap = b ? Duet.overlap(a, b) + '%' : '—'
   el('overlap').textContent = overlap
   el('dot').hidden = el('guest').hidden = !b
-  el('guest').textContent = t(mode === 'past' ? 'past' : friend === partner ? 'demoPartner' : 'friend')
+  el('guest').textContent = t(
+    mode === 'past' ? 'past' : friend === partner ? 'demoPartner' : 'friend',
+  )
   el('bars').replaceChildren()
   for (let i = 0; i < 12; i++) {
     const column = document.createElement('div')
@@ -450,7 +475,8 @@ function render() {
     el('bars').append(column)
   }
   for (const name of ['solo', 'past', 'duet']) el(name).setAttribute('aria-pressed', mode === name)
-  const caption = h < 6 ? 'Night Shift' : h < 12 ? 'First Light' : h < 18 ? 'Day Drift' : 'After Hours'
+  const caption =
+    h < 6 ? 'Night Shift' : h < 12 ? 'First Light' : h < 18 ? 'Day Drift' : 'After Hours'
   album(
     el('cover'),
     a,

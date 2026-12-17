@@ -1300,6 +1300,7 @@
     }
     #libraryDialog {
       width: min(450px, 92vw);
+      padding: clamp(16px, 4vw, 30px);
     }
     #libraryCurrent {
       font:
@@ -1308,10 +1309,36 @@
       color: var(--pink);
       margin: 4px 0 14px;
     }
+    #logPanel {
+      background: #262334;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 12px 0;
+      border: 1px solid #514269;
+    }
+    #logPanel summary {
+      color: #d1bcff;
+      cursor: pointer;
+      font-weight: 650;
+    }
+    #logPanel p {
+      font-size: 14px;
+      margin: 10px 0;
+      color: #d0ccdd;
+    }
+    #logPanel button {
+      color: var(--lime);
+      padding: 8px 10px;
+      border: 1px solid #66607c;
+      border-radius: 12px;
+      font-size: 14px;
+      margin: 3px;
+    }
     #libraryHint {
       font-size: 14px;
     }
     #libraryPreview:not(:empty) {
+      white-space: pre-line;
       margin-top: 16px;
       padding: 13px;
       border-radius: 12px;
@@ -1946,7 +1973,8 @@
           <path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 2v2" /></svg
         ><span data-i="guide"></span>
       </button>
-      <button id="lang" data-i="lang"></button><button class="hot" id="import" data-i="load"></button>
+      <button id="lang" data-i="lang"></button
+      ><button class="hot" id="import" data-i="load"></button>
     </nav>
   </header>
   <main>
@@ -2086,7 +2114,8 @@
       <div id="skyArea">
         <canvas id="sky" tabindex="0" role="img"></canvas>
         <div id="skyNav">
-          <button id="zoomOut">−</button><button id="zoomIn">+</button><button id="skyReset">↺</button>
+          <button id="zoomOut">−</button><button id="zoomIn">+</button
+          ><button id="skyReset">↺</button>
         </div>
         <div id="skyTime">
           <button id="skyPlay"></button>
@@ -2117,7 +2146,8 @@
     <h2 id="trendHeading" data-i="trends"></h2>
     <div id="trendControls">
       <div>
-        <button id="weekTab" data-i="weekTab"></button> <button id="yearTab" data-i="yearTab"></button>
+        <button id="weekTab" data-i="weekTab"></button>
+        <button id="yearTab" data-i="yearTab"></button>
       </div>
       <select id="trendPeriod"></select>
     </div>
@@ -2164,6 +2194,13 @@
     <button id="librarySave" class="outline" data-i="librarySave"></button>
     <button id="libraryChoose" class="outline" data-i="libraryChoose"></button>
     <input id="libraryFile" type="file" accept=".json" hidden />
+    <details id="logPanel">
+      <summary data-i="logTitle"></summary>
+      <p data-i="logHelp"></p>
+      <button id="logStart" data-i="logStart"></button>
+      <button id="logUpdate" data-i="logUpdate" hidden></button>
+      <input id="logFile" type="file" accept=".jsonl" hidden />
+    </details>
     <p id="libraryPreview" role="status"></p>
     <button id="libraryRestore" class="hot" data-i="libraryRestore" hidden></button>
   </dialog>
@@ -2282,6 +2319,7 @@
   <script src="calendar.js"></script>
   <script src="trends.js"></script>
   <script src="history.js"></script>
+  <script src="logbook.js"></script>
   <script src="library.js"></script>
   <script src="archive.js"></script>
   <script src="sound.js"></script>

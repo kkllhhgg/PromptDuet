@@ -3,6 +3,9 @@ function installLibrary() {
     input = el('libraryFile'),
     preview = el('libraryPreview')
   const restore = el('libraryRestore')
+  const checkpoints = new WeakMap(),
+    logFile = el('logFile')
+  let updating = false
   let pending,
     version = 0
   function reset() {
@@ -10,6 +13,7 @@ function installLibrary() {
     pending = null
     input.value = ''
     restore.hidden = true
+    restore.textContent = t('libraryRestore')
     preview.textContent = ''
   }
   function describe(rows) {
@@ -35,6 +39,8 @@ function installLibrary() {
     el('librarySave').hidden = demo
     el('dayOption').hidden = demo || !days.size
     el('includeDays').checked = false
+    el('logUpdate').hidden = !checkpoints.has(months)
+    el('logPanel').open = checkpoints.has(months)
     room.showModal()
   }
   el('librarySave').onclick = () => {
@@ -49,6 +55,48 @@ function installLibrary() {
     setTimeout(() => URL.revokeObjectURL(url), 30000)
   }
   el('libraryChoose').onclick = () => input.click()
+  function pickLog(update) {
+    reset()
+    updating = update
+    logFile.value = ''
+    logFile.click()
+  }
+  el('logStart').onclick = () => pickLog(false)
+  el('logUpdate').onclick = () => pickLog(true)
+  logFile.onchange = async () => {
+    const file = logFile.files[0]
+    logFile.value = ''
+    if (!file || !room.open) return
+    reset()
+    const source = months,
+      request = version,
+      base = updating ? checkpoints.get(source) : null
+    if (updating && !base) return
+    preview.textContent = t('busy')
+    try {
+      const log = await Logbook.preview(file, base)
+      if (request !== version || !room.open || months !== source) return
+      if (log.unchanged) {
+        preview.textContent = t('logSame')
+        return
+      }
+      const { months: rows, days } = log.lib
+      pending = { months: rows, days, log, source }
+      preview.textContent = t('logAdded') + ' +' + log.added + '\n' + describe(rows)
+      restore.textContent = t(base ? 'logApply' : 'logNew')
+      restore.hidden = false
+      restore.scrollIntoView({ block: 'nearest' })
+    } catch (err) {
+      if (request === version && room.open)
+        preview.textContent = t(
+          err.message === 'changed'
+            ? 'logChanged'
+            : err.message === 'large'
+              ? 'large'
+              : 'logInvalid',
+        )
+    }
+  }
   input.onchange = async () => {
     const file = input.files[0]
     if (!file) return
@@ -70,7 +118,11 @@ function installLibrary() {
     const data = pending
     reset()
     room.close()
-    openLibrary(data.months, null, data.days)
+    if (data.log) {
+      if (data.source !== months) return
+      checkpoints.set(data.months, data.log)
+      openLibrary(data.months, { ...data.log.lib.summary(), emptyFiles: 0 }, data.days)
+    } else openLibrary(data.months, null, data.days)
   }
   el('libraryClose').onclick = () => room.close()
   room.onclose = () => {
