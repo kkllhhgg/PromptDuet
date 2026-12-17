@@ -26,6 +26,7 @@ async function inspect() {
     await require('./test/atlas-browser.cjs')(p)
     await require('./test/fm-browser.cjs')(p)
     await require('./test/buddy-browser.cjs')(p)
+    await require('./test/log-browser.cjs')(p)
     await require('./test/trends-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
@@ -85,12 +86,17 @@ async function inspect() {
     await p.click('#forward')
     assert.equal(await p.locator('#score').evaluate((a) => a.currentTime), 12)
     assert.ok(
-      await p.locator('#needle').evaluate((c) => c.getContext('2d').getImageData(65, 898, 1, 1).data[3]),
+      await p
+        .locator('#needle')
+        .evaluate((c) => c.getContext('2d').getImageData(65, 898, 1, 1).data[3]),
     )
     await p.click('#storyPlay')
     await p.click('#toPoster')
     assert.ok(await p.locator('#score').evaluate((a) => a.paused))
-    assert.match(await p.getAttribute('#poster', 'aria-label'), /2026, 5,882 prompts, 12 active months/)
+    assert.match(
+      await p.getAttribute('#poster', 'aria-label'),
+      /2026, 5,882 prompts, 12 active months/,
+    )
     const posterDownload = p.waitForEvent('download')
     await p.click('#yearSave')
     await (await posterDownload).saveAs('artifacts/year.png')
@@ -156,7 +162,9 @@ async function inspect() {
         buffer: Buffer.from(str),
       })
     await upload('bad input')
-    await p.waitForFunction(() => document.querySelector('#feedback').textContent.includes('未识别'))
+    await p.waitForFunction(() =>
+      document.querySelector('#feedback').textContent.includes('未识别'),
+    )
     await upload(
       JSON.stringify({
         type: 'event_msg',
@@ -304,7 +312,9 @@ async function inspect() {
       })
     }
     await addSelection()
-    await p.waitForFunction(() => document.querySelector('#feedback').textContent.includes('2026-06'))
+    await p.waitForFunction(() =>
+      document.querySelector('#feedback').textContent.includes('2026-06'),
+    )
     assert.equal(await p.innerText('#total'), '3')
     await p.screenshot({ path: 'artifacts/incremental.png' })
     await p.keyboard.press('Escape')
