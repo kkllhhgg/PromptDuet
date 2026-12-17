@@ -54,4 +54,48 @@ module.exports = async (p) => {
   await click('libraryClose')
   await p.setViewportSize({ width: 1440, height: 900 })
   await click('lang')
+  await p.evaluate((rows) => {
+    window.fakeLog = { rows, reads: 0, picks: 0 }
+    window.showOpenFilePicker = async () => {
+      fakeLog.picks++
+      return [
+        {
+          getFile: async () => {
+            fakeLog.reads++
+            if (fakeLog.denied) throw Error('denied')
+            return new File([fakeLog.rows.join('\n')], 'test.jsonl')
+          },
+        },
+      ]
+    }
+  }, rows)
+  await click('libraryOpen')
+  await p.click('#logPanel summary')
+  await click('logConnect')
+  await click('libraryRestore')
+  await click('libraryOpen')
+  assert.equal(await p.evaluate(() => fakeLog.reads), 1)
+  await p.evaluate(() => (fakeLog.denied = true))
+  await click('logConnect')
+  await p.waitForFunction(() =>
+    document.querySelector('#libraryPreview').textContent.includes('Cannot reopen'),
+  )
+  await p.evaluate((r) => {
+    fakeLog.denied = false
+    fakeLog.rows.push(r)
+  }, event('later'))
+  await click('logConnect')
+  await click('libraryRestore')
+  assert.equal(await total(), '4')
+  assert.equal(await p.evaluate(() => fakeLog.picks), 1)
+  await click('libraryOpen')
+  await click('logForget')
+  assert.equal(await p.isVisible('#logForget'), false)
+  assert.equal(await total(), '4')
+  await click('libraryClose')
+  await click('demo')
+  await p.evaluate(() => {
+    delete window.fakeLog
+    delete window.showOpenFilePicker
+  })
 }

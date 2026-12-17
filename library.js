@@ -40,6 +40,7 @@ function installLibrary() {
     el('dayOption').hidden = demo || !days.size
     el('includeDays').checked = false
     el('logUpdate').hidden = !checkpoints.has(months)
+    syncLink()
     el('logPanel').open = checkpoints.has(months)
     room.showModal()
   }
@@ -63,15 +64,56 @@ function installLibrary() {
   }
   el('logStart').onclick = () => pickLog(false)
   el('logUpdate').onclick = () => pickLog(true)
+  const link = el('logConnect'),
+    forget = el('logForget')
+  function syncLink() {
+    const linked = checkpoints.get(months)?.handle
+    link.hidden = !linked && typeof window.showOpenFilePicker !== 'function'
+    link.textContent = t(linked ? 'logRead' : 'logConnect')
+    forget.hidden = !linked
+  }
+  forget.onclick = () => {
+    reset()
+    const checkpoint = checkpoints.get(months)
+    if (checkpoint) delete checkpoint.handle
+    syncLink()
+    preview.textContent = t('logUnlinked')
+  }
+  link.onclick = async () => {
+    reset()
+    const request = version,
+      source = months,
+      existing = checkpoints.get(source)?.handle
+    try {
+      const handle =
+        existing ??
+        (
+          await window.showOpenFilePicker({
+            multiple: false,
+            types: [{ description: 'JSONL', accept: { 'application/json': ['.jsonl'] } }],
+          })
+        )[0]
+      if (request !== version || !room.open || source !== months) return
+      const file = await handle.getFile()
+      if (request !== version || !room.open || source !== months) return
+      await previewLog(file, !!existing, handle)
+    } catch (err) {
+      if (request === version && room.open && err.name !== 'AbortError')
+        preview.textContent = t('logDenied')
+    }
+  }
   logFile.onchange = async () => {
     const file = logFile.files[0]
     logFile.value = ''
+    await previewLog(file, updating)
+  }
+  async function previewLog(file, update, handle) {
     if (!file || !room.open) return
     reset()
     const source = months,
       request = version,
-      base = updating ? checkpoints.get(source) : null
-    if (updating && !base) return
+      base = update ? checkpoints.get(source) : null
+    if (update && !base) return
     preview.textContent = t('busy')
     try {
       const log = await Logbook.preview(file, base)
@@ -81,6 +123,7 @@ function installLibrary() {
         return
       }
       const { months: rows, days } = log.lib
+      if (handle) log.handle = handle
       pending = { months: rows, days, log, source }
       preview.textContent = t('logAdded') + ' +' + log.added + '\n' + describe(rows)
       restore.textContent = t(base ? 'logApply' : 'logNew')
