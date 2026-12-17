@@ -2,6 +2,8 @@ artifacts/
 node_modules/
 dist/
 *.jsonl
+!docs/log-before.jsonl
+!docs/log-after.jsonl
 conversations*.json
 PromptDuet.library*.json
 PromptDuet.buddy*.json
