@@ -1,11 +1,11 @@
 const Duet = (() => {
   // Retain only counts. A message ID is used for deduplication within this import.
-  function library(onPrompt) {
-    const seen = new Set(),
-      months = new Map(),
-      days = new Map()
-    let skipped = 0,
-      duplicates = 0
+  function library(onPrompt, base) {
+    const seen = new Set(base?.seen),
+      months = new Map(Array.from(base?.months ?? [], ([key, row]) => [key, row.slice()])),
+      days = new Map(base?.days)
+    let skipped = base?.skipped ?? 0,
+      duplicates = base?.duplicates ?? 0
     function add(type, id, time, message) {
       const date = typeof time === 'number' ? new Date(time * 1000) : new Date(time || '')
       if (!Number.isFinite(+date) || date.getFullYear() < 2000 || date.getFullYear() > 2100) {
@@ -114,7 +114,17 @@ const Duet = (() => {
         record(row)
       }
     }
-    return { months, days, ingest, summary: () => ({ skipped, duplicates }) }
+    // A preview must never advance the original counters or replay text callbacks.
+    function fork() {
+      return library(undefined, { seen, months, days, skipped, duplicates })
+    }
+    function ingestLine(line) {
+      const event = JSON.parse(line)
+      if (!event || typeof event !== 'object' || Array.isArray(event) || typeof event.type !== 'string')
+        throw Error('event')
+      record(event)
+    }
+    return { months, days, ingest, ingestLine, fork, summary: () => ({ skipped, duplicates }) }
   }
   const sum = (a) => a.reduce((n, x) => n + x, 0)
   function aggregate(months, prefix = '') {
