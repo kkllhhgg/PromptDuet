@@ -1,6 +1,29 @@
 const test = require('node:test'),
   assert = require('node:assert/strict')
 const duet = require('../core.js')
+const { preview } = require('../logbook.js')
+const file = (...events) => new Blob([events.join('\r\n')])
+test('only appended bytes count, including records without IDs and cross-month updates', async () => {
+  const records = [row(), row('abc')]
+  const initial = await preview(file(...records))
+  assert.deepEqual(await preview(file(...records), initial), { unchanged: true })
+  const next = await preview(file(...records, row('abc'), row(), row('feb', '2026-02-02')), initial)
+  assert.equal(next.total, 4)
+  assert.equal(next.added, 2)
+  assert.equal(next.lib.months.size, 2)
+  assert.equal(next.lib.summary().duplicates, 1)
+  assert.equal(count(initial.lib), 2)
+  assert.ok(!JSON.stringify(next).includes('private'))
+})
+test('truncation, replacement, malformed suffixes and timezone changes leave the last import intact', async () => {
+  const r = row('old')
+  const base = await preview(file(r))
+  for (const source of [file(''), file(row('new')), file(r, row('new'), '{'), file(r + '{}')])
+    await assert.rejects(preview(source, base))
+  await assert.rejects(preview(file(r), { ...base, zone: 'elsewhere' }), /changed/)
+  assert.equal((await preview(file(r, row('new')), base)).added, 1)
+  await assert.rejects(preview({ size: 33 * 1024 * 1024 }), /large/)
+})
 const row = (id, date = '2026-01-10') =>
   JSON.stringify({
     type: 'event_msg',
