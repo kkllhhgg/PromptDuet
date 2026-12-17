@@ -60,6 +60,16 @@ After loading your own data, use **Import history → Add missing months** with 
 
 Use files from the same time zone. Adding to a monthly-only library keeps it monthly only. Save again to keep changes. The import counters describe the latest selection.
 
+## Update the current month from one log
+
+1. Open **Local library → Update a JSONL log → Start from file**. Choose a UTF-8 Codex or Claude Code log up to 32 MiB and confirm replacement. Save any previous studio data first.
+2. After new messages arrive, choose **Refresh same log** and select the full file again. Check the added count and total before applying. Closing discards the preview.
+3. Where available, **Link for this session** starts from a file you can later check with one click. No background polling. **Unlink** releases the file handle while retaining the counts.
+
+Each refresh reads the whole file to verify the previous bytes and parses only the appended lines. A rewritten log or a time zone change requires a fresh start. Retry an unfinished line after writing completes. IDs are deduplicated across updates. A repeated event without an ID on a new line still counts.
+
+Reloading or switching datasets ends tracking. Saved summaries cannot resume it. Try the two synthetic files in [the walkthrough](docs/logs.md).
+
 ## Explore your topic galaxy
 
 ![Synthetic topic galaxy showing connections to AI](docs/galaxy.png)
@@ -97,6 +107,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.5 · Source build** | Explore a topic galaxy, replay its growth and export a poster. |
 | **v0.6 · Source build** | Give your GitHub profile a spinning record and invite a bandmate. |
 | **v0.7 · Source build** | Adopt a desk buddy and play the daily echo. |
+| **v0.8 · Source build** | Preview same-month additions to a selected JSONL log. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
@@ -126,7 +137,7 @@ From a source checkout, open `index.html` directly or run `node build.cjs` with 
 
 ZIP import reads only `conversations.json` and numbered parts like `conversations-001.json` or `conversations_2.json`, even inside folders. Attachments are skipped. Standard stored and DEFLATE archives with up to 512 conversation parts are supported. For encrypted, multi-volume or ZIP64 archives, extract the JSON first. A browser without raw DEFLATE support also needs extracted JSON.
 
-These are format adapters tested on synthetic examples, with no official integration. Unrecognized formats and events can be ignored. IDs are deduplicated where available. Repeated files without IDs can inflate counts. The app never scans your computer. Selected conversations are read into browser memory, including any text they contain. Only time buckets and import counters are used by the studio after parsing. No analytics or remote fonts.
+These are format adapters tested on synthetic examples, with no official integration. Unrecognized formats and events can be ignored. IDs are deduplicated where available. Repeated files without IDs can inflate counts. The app never scans your computer. Selected conversations are read into browser memory, including any text they contain. The log updater keeps counters, a file digest, available message IDs and an optional file handle in memory for this session. Saved library files contain only time-based counts. No analytics or remote fonts.
 
 ### What the numbers mean
 
