@@ -46,6 +46,8 @@ function installLibrary() {
   })
   badge.onclick = () => {
     el('libraryOpen').click()
+    room.classList.add('signal')
+    el('libraryHeading').textContent = t('logTitle')
     el('logPanel').open = true
     el('logPanel').scrollIntoView({ block: 'nearest' })
     if (status.status === 'ready') el('logConnect').click()
@@ -77,6 +79,8 @@ function installLibrary() {
     )
   }
   el('libraryOpen').onclick = () => {
+    room.classList.remove('signal')
+    el('libraryHeading').textContent = t('libraryTitle')
     reset()
     const demo = months === sample
     el('libraryCurrent').textContent = demo ? t('sample') : describe(months)
