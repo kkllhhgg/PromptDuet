@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.0.0 · Windows player / Windows 桌面版
+
+- Open the embedded studio from one Windows executable. Link a local JSONL file to review new prompts, enable optional update checks and remember a source across launches.
+- 双击 Windows 单文件启动器打开工作室。关联一份 JSONL 日志后，可以预览新增提问、开启定时检查或选择在本机记住文件。
+
 ## 0.9.0 · Record desk / 唱片工作室
 
 - Play the live mix from its vinyl artwork. The arm and disc respect reduced motion. Cover downloads retain the full square sleeve.

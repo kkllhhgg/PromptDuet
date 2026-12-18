@@ -6,6 +6,10 @@
 
 ![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
 
+### Windows desktop
+
+Double-click `PromptDuet.exe` in the desktop package. The launcher opens the embedded studio in Edge or Chrome app mode with a separate profile. No server, account or runtime installation on a typical Windows 10/11 PC. The portable HTML remains available. [Desktop guide and local builds](docs/desktop.md).
+
 ### Your first 12 seconds
 
 1. Open the source build and click the record or **Play demo**. The two colors represent your part and a second voice. Try **Solo** to hear the difference.
@@ -70,11 +74,11 @@ Use files from the same time zone. Adding to a monthly-only library keeps it mon
 
 1. Open **Local library → Update a JSONL log → Start from file**. Choose a UTF-8 Codex or Claude Code log up to 32 MiB and confirm replacement. Save any previous studio data first.
 2. After new messages arrive, choose **Refresh same log** and select the full file again. Check the added count and total before applying. Closing discards the preview.
-3. Where available, **Link for this session** starts from a file you can later check with one click. No background polling. **Unlink** releases the file handle while retaining the counts.
+3. Choose **Link a log → Link for this session** where available. After confirmation, reopen the log panel to enable checks every 15 seconds while the studio is open. Review and apply changes manually. **Unlink** stops checks and keeps the counts.
 
 Each refresh reads the whole file to verify the previous bytes and parses only the appended lines. A rewritten log or a time zone change requires a fresh start. Retry an unfinished line after writing completes. IDs are deduplicated across updates. A repeated event without an ID on a new line still counts.
 
-Reloading or switching datasets ends tracking. Saved summaries cannot resume it. Try the two synthetic files in [the walkthrough](docs/logs.md).
+Reloading or switching datasets stops monitoring. **Remember this file on device** stores a file reference in the browser profile. **Reopen saved log** reads it afresh on request. **Forget saved file** removes the saved reference separately from unlinking. Try the two synthetic files in [the walkthrough](docs/logs.md).
 
 ## Explore your topic galaxy
 
@@ -115,7 +119,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.7 · Source build** | Adopt a desk buddy and play the daily echo. |
 | **v0.8 · Source build** | Preview same-month additions to a selected JSONL log. |
 | **v0.9 · Source build** | Spin your mix and explore six illustrated destinations. |
-| v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
+| **v1.0 · Source build** | Windows app window, optional live checks and a remembered log. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
