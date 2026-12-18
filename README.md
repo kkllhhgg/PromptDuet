@@ -4,7 +4,13 @@
 
 [**Download PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
-![A demo Moon Owl and Neon Fox form Lunar Arcade](docs/band.png)
+![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
+
+### Your first 12 seconds
+
+1. Open the source build and click the record or **Play demo**. The two colors represent your part and a second voice. Try **Solo** to hear the difference.
+2. Select **Import history** to choose your export or open a saved library. The record changes with the selected period. **Cover PNG** saves the full square artwork.
+3. Use **Explore** (the four shapes on mobile) to find the annual film, topic galaxy, desk buddy, monthly mix, trends and profile card.
 
 ## A rooftop gig on your desk
 
@@ -44,7 +50,7 @@ In the local development build, choose **Monthly mix**. The report opens on the 
 
 ### Explore weeks and trends
 
-In the local build, open **Rhythm trends** in the footer. Weeks run Monday through Sunday in the original device time zone. Compare with the preceding calendar week, switch to a rolling 12-month window, or expand the table for exact counts. Missing dates are gaps. A partial export may cover only part of a week. Demo days are synthetic.
+In the local build, open **Rhythm trends** under **Explore**. Weeks run Monday through Sunday in the original device time zone. Compare with the preceding calendar week, switch to a rolling 12-month window, or expand the table for exact counts. Missing dates are gaps. A partial export may cover only part of a week. Demo days are synthetic.
 
 ### Keep your collection locally
 
@@ -108,6 +114,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.6 · Source build** | Give your GitHub profile a spinning record and invite a bandmate. |
 | **v0.7 · Source build** | Adopt a desk buddy and play the daily echo. |
 | **v0.8 · Source build** | Preview same-month additions to a selected JSONL log. |
+| **v0.9 · Source build** | Spin your mix and explore six illustrated destinations. |
 | v1.0 | Bring the studio to a desktop app with incremental imports from sources you select. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
