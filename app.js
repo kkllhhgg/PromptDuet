@@ -1,5 +1,11 @@
 const dict = {
   en: {
+    saveLog: 'Remember this file on device',
+    resumeLog: 'Reopen saved log',
+    eraseLog: 'Forget saved file',
+    savedLog: 'File link saved. Reopen manually next time.',
+    saveFailed: 'Cannot save or remove link. Check browser storage.',
+    erasedLog: 'Saved link removed.',
     liveOpen: 'Link a log',
     linked: 'Log linked',
     watchLabel: 'Check every 15 seconds while open',
@@ -208,6 +214,12 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    saveLog: '在本机记住此文件',
+    resumeLog: '重新打开上次日志',
+    eraseLog: '忘记已保存的文件',
+    savedLog: '已记住文件引用，下次可手动重新打开。',
+    saveFailed: '无法保存或移除关联，请检查浏览器存储。',
+    erasedLog: '已移除保存的文件引用。',
     liveOpen: '关联日志',
     linked: '已关联日志',
     watchLabel: '页面打开时每 15 秒检查一次',

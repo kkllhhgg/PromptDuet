@@ -6,6 +6,60 @@ function installLibrary() {
   const checkpoints = new WeakMap(),
     logFile = el('logFile')
   let updating = false
+  let remembered
+  const save = el('saveLog'),
+    resume = el('resumeLog'),
+    erase = el('eraseLog'),
+    notice = el('saveStatus')
+  function sourceButtons() {
+    const active = checkpoints.get(months)?.handle
+    save.hidden = !active || active === remembered
+    resume.hidden = !remembered || !!active
+    erase.hidden = !remembered
+  }
+  savedLog('read')
+    .then((handle) => {
+      remembered = handle
+      sourceButtons()
+    })
+    .catch(() => {})
+  async function storeLink(handle) {
+    save.disabled = erase.disabled = true
+    try {
+      await savedLog(handle ? 'save' : 'erase', handle)
+      remembered = handle
+      notice.textContent = t(handle ? 'savedLog' : 'erasedLog')
+    } catch {
+      notice.textContent = t('saveFailed')
+    } finally {
+      save.disabled = erase.disabled = false
+      sourceButtons()
+    }
+  }
+  save.onclick = () => {
+    const handle = checkpoints.get(months)?.handle
+    if (handle) storeLink(handle)
+  }
+  erase.onclick = () => storeLink(null)
+  resume.onclick = async () => {
+    reset()
+    const request = version,
+      handle = remembered,
+      source = months
+    try {
+      if (
+        handle.requestPermission &&
+        (await handle.requestPermission({ mode: 'read' })) !== 'granted'
+      )
+        throw Error('denied')
+      if (!room.open || version !== request || source !== months || handle !== remembered) return
+      const file = await handle.getFile()
+      if (room.open && version === request && source === months && handle === remembered)
+        await previewLog(file, false, handle)
+    } catch {
+      if (room.open && request === version) preview.textContent = t('logDenied')
+    }
+  }
   const badge = el('liveBadge'),
     toggle = el('watchLog')
   let observed,
@@ -15,6 +69,7 @@ function installLibrary() {
     refresh()
   })
   function refresh() {
+    sourceButtons()
     const current = checkpoints.get(months)
     if (observed !== current) {
       watcher.stop()
@@ -79,6 +134,7 @@ function installLibrary() {
     )
   }
   el('libraryOpen').onclick = () => {
+    notice.textContent = ''
     room.classList.remove('signal')
     el('libraryHeading').textContent = t('libraryTitle')
     reset()
