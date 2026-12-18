@@ -21,6 +21,7 @@ async function inspect() {
     })
     await p.goto(pathToFileURL('dist/PromptDuet.html').href)
     await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
+    await require('./test/desk-browser.cjs')(p)
     await require('./test/pass-browser.cjs')(p)
     await require('./test/month-browser.cjs')(p)
     await require('./test/atlas-browser.cjs')(p)

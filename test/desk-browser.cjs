@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict')
+module.exports=async p=>{
+ await p.click('#spin')
+ await p.waitForSelector('#deck.spinning')
+ await p.click('#play')
+ await p.waitForSelector('#deck:not(.spinning)')
+ await p.evaluate(()=>{document.querySelector('#play').click();document.querySelector('#lang').click()})
+ await p.emulateMedia({reducedMotion:'reduce'})
+ assert.equal(await p.locator('#vinyl').evaluate(n=>getComputedStyle(n).animationName),'none')
+ for(const locale of ['zh','en']){
+ for(const width of [320,375,768,852,1024,1440]){
+ await p.setViewportSize({width,height:width===320?640:900})
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),locale+width)
+ assert.ok(await p.locator('#play').evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight),locale+' player '+width)
+ if(width===375||width===1440)await p.screenshot({path:'artifacts/desk-'+locale+width+'.png',fullPage:true})
+ }
+ if(locale==='zh'){
+ assert.doesNotMatch(await p.textContent('#note'),/无法播放/)
+ await p.click('#lang')
+ }
+ }
+ await p.emulateMedia({reducedMotion:null})
+}

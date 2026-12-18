@@ -1,5 +1,5 @@
 // A pair of interpolated radial traces. One revolution represents 24 local hours.
-function album(canvas, a, b, caption, tag, example) {
+function album(canvas, a, b, caption, tag, example, vinyl) {
   const ctx = canvas.getContext('2d')
   const pi = Math.PI,
     turn = pi * 2
@@ -81,6 +81,7 @@ function album(canvas, a, b, caption, tag, example) {
   const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   ctx.fillStyle = '#ffffff27'
   for (let i = 0; i < 40000; i++) ctx.fillRect(rand() * 1000, rand() * 1000, 1.2, 1.2)
+  if (vinyl) vinyl.getContext('2d').drawImage(canvas, 75, 80, 1200, 1200, 0, 0, 1200, 1200)
   ctx.fillStyle = '#faf4e8'
   ctx.textAlign = 'left'
   ctx.font = 'bold 28px Arial'
