@@ -15,7 +15,7 @@ async function inspect() {
     const p = await browser.newPage({ locale: 'en-US', viewport: { width: 1440, height: 900 } })
     p.setDefaultTimeout(30000)
     const errors = []
-    p.on('pageerror', (e) => errors.push(String(e)))
+    p.on('pageerror', (e) => errors.push(e.stack || String(e)))
     p.on('request', (r) => {
       if (/^https?:/.test(r.url())) errors.push(r.url())
     })
@@ -31,6 +31,8 @@ async function inspect() {
     await require('./test/trends-browser.cjs')(p)
     await p.click('#review')
     assert.equal(await p.innerText('#value'), '5,882')
+    assert.ok(await p.textContent('#trackTitle'))
+    assert.ok(await p.textContent('#story #track'))
     await p.screenshot({ path: 'artifacts/story.png', animations: 'disabled' })
     for (const [width, height] of [
       [320, 568],

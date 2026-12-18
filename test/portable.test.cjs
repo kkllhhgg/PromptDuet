@@ -5,6 +5,16 @@ const { createHash } = require('node:crypto')
 const { readFileSync } = require('node:fs')
 const { Script } = require('node:vm')
 
+test('studio and dialog controls have unique element IDs', () => {
+  const html = readFileSync('index.html', 'utf8')
+  const seen = new Set()
+  for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+    assert.ok(!seen.has(id), 'Duplicate ID: ' + id)
+    seen.add(id)
+  }
+  assert.ok(seen.has('deckTrack') && seen.has('track'))
+})
+
 test('portable HTML embeds every script and reproduces its checksum', () => {
   const build = () => {
     execFileSync(process.execPath, ['build.cjs'])
