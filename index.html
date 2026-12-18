@@ -2418,6 +2418,65 @@
         display: none;
       }
     }
+    #sourceRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #liveBadge {
+      font-size: 13px;
+      color: #dec8ff;
+      background: #2c243e;
+      border: 1px solid #564575;
+      padding: 7px 12px;
+      border-radius: 22px;
+    }
+    #liveBadge:before {
+      content: '';
+      height: 8px;
+      width: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #liveBadge[data-live='true'] {
+      color: var(--lime);
+      background: #233025;
+      border-color: #4e6045;
+    }
+    #logPanel[open] {
+      background: linear-gradient(145deg, #35284b, #211d2e);
+      border-color: #604a86;
+    }
+    #logPanel #logConnect {
+      background: var(--lime);
+      color: #1b1921;
+      border: none;
+      font-weight: 700;
+    }
+    #logPanel label {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      gap: 8px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    #logPanel input[type='checkbox'] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--lime);
+      margin: 0;
+    }
+    #watchState {
+      display: block;
+      font-size: 13px;
+      color: #dec8ff;
+    }
+    #libraryDialog {
+      max-height: 94vh;
+    }
   </style>
   <header>
     <div class="brand">
@@ -2452,7 +2511,10 @@
   </header>
   <main id="studio">
     <section id="intro">
-      <div class="kicker" id="source"></div>
+      <div id="sourceRow">
+        <div class="kicker" id="source"></div>
+        <button id="liveBadge"></button>
+      </div>
       <h1><span data-i="headline"></span> <em data-i="accent"></em></h1>
       <p id="lead"></p>
     </section>
@@ -2809,6 +2871,10 @@
       <button id="logConnect" hidden></button>
       <button id="logForget" data-i="logForget" hidden></button>
       <button id="logUpdate" data-i="logUpdate" hidden></button>
+      <label id="watchOption" hidden
+        ><input type="checkbox" id="watchLog" /><span data-i="watchLabel"></span
+      ></label>
+      <span id="watchState" role="status"></span>
       <input id="logFile" type="file" accept=".jsonl" hidden />
     </details>
     <p id="libraryPreview" role="status"></p>
@@ -2938,6 +3004,7 @@
   <script src="history.js"></script>
   <script src="logbook.js"></script>
   <script src="library.js"></script>
+  <script src="watch.js"></script>
   <script src="archive.js"></script>
   <script src="sound.js"></script>
   <script src="cover.js"></script>
