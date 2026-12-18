@@ -128,7 +128,7 @@ const dict = {
     libraryOpen: 'Local library ↗',
     logTitle: 'Update a JSONL log',
     logHelp:
-      'Select one Codex or Claude Code log (32 MiB max). Reselect the full file after more messages. Starting over replaces the studio after confirmation. Tracking ends on reload or data switch.',
+      'Select one Codex or Claude Code log up to 32 MiB. Link it for repeat checks or import once. Confirm before replacing your mix.',
     logStart: 'Start from file…',
     logConnect: 'Link for this session…',
     logRead: 'Check linked file',
@@ -329,7 +329,7 @@ const dict = {
     libraryOpen: '本地资料库 ↗',
     logTitle: '增量更新 JSONL 日志',
     logHelp:
-      '选择一份 Codex 或 Claude Code 日志（最大 32 MiB）。有新消息时重新选择完整文件。从头导入会在确认后替换工作区。刷新页面或切换数据后需重新开始。',
+      '选择一份不超过 32 MiB 的 Codex 或 Claude Code 日志。关联后可持续检查，也可只导入一次。确认后才会替换当前统计。',
     logStart: '从头导入…',
     logConnect: '本次会话关联文件…',
     logRead: '检查已关联文件',

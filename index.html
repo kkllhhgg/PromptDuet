@@ -2477,6 +2477,74 @@
     #libraryDialog {
       max-height: 94vh;
     }
+    #libraryDialog.signal {
+      width: min(480px, 95vw);
+      border: 1px solid #58466d;
+      background: linear-gradient(145deg, #342944, #17141f 65%);
+      padding: 24px;
+    }
+    #libraryDialog.signal
+      :is(#libraryHint, #librarySave, #libraryChoose, #dayOption, #logPanel summary) {
+      display: none;
+    }
+    #libraryDialog.signal #logPanel {
+      border: 0;
+      background: transparent;
+      margin: 0;
+      padding: 0;
+    }
+    #libraryDialog.signal #libraryCurrent {
+      color: #d9c5f5;
+      font-size: 13px;
+    }
+    #tape {
+      display: none;
+    }
+    .signal #tape {
+      display: block;
+      width: 100%;
+      border-radius: 15px;
+      background: linear-gradient(115deg, #d9caff, #a682df);
+      margin: 14px 0;
+    }
+    .signal #logPanel button {
+      border-radius: 20px;
+      padding: 9px 13px;
+      margin: 4px 2px;
+      font-size: 13px;
+    }
+    .signal #logPanel #logConnect {
+      width: 100%;
+      margin: 4px 0;
+      font-size: 15px;
+    }
+    .signal #watchState:not(:empty) {
+      background: #282237;
+      padding: 9px 15px;
+      border-radius: 12px;
+      color: #dcff85;
+    }
+    .signal #libraryPreview:not(:empty) {
+      font-size: 14px;
+      margin: 10px 0 0;
+      background: #352a44;
+    }
+    @media (max-width: 420px) {
+      #libraryDialog.signal {
+        padding: 17px;
+      }
+      #sourceRow {
+        gap: 4px;
+      }
+      #source {
+        font-size: 10px;
+        letter-spacing: 0.4px;
+      }
+      #liveBadge {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -2857,6 +2925,29 @@
     <button id="libraryClose" class="close">×</button>
     <h2 id="libraryHeading" data-i="libraryTitle"></h2>
     <div id="libraryCurrent"></div>
+    <svg id="tape" viewBox="0 0 410 112" aria-hidden="true">
+      <g fill="#211831" font-family="monospace" font-weight="bold">
+        <text x="18" y="30" font-size="12" letter-spacing="2">PROMPTDUET</text>
+        <text x="16" y="70" font-size="32" letter-spacing="-2">SIDE A</text>
+        <text x="18" y="94" font-size="12">JSONL / 32 MiB</text>
+        <rect x="154" y="13" width="242" height="86" rx="40" />
+        <path d="M201 56H351" stroke="#755f99" stroke-width="2" />
+        <g fill="none" stroke="#cbb9ee" stroke-width="3">
+          <circle cx="202" cy="56" r="31" />
+          <circle cx="349" cy="56" r="31" />
+        </g>
+        <g stroke="#e8dbff" stroke-width="11" fill="none" stroke-dasharray="9 6.7">
+          <circle cx="202" cy="56" r="20" />
+          <circle cx="349" cy="56" r="20" />
+        </g>
+        <path
+          d="M248 50V62M257 43V69M266 48V64M275 34V78M284 44V68M293 40V72M302 50V62"
+          stroke="#d4fb70"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </g>
+    </svg>
     <p id="libraryHint" data-i="libraryHint"></p>
     <label id="dayOption"
       ><input id="includeDays" type="checkbox" /><span data-i="includeDays"></span
@@ -2867,8 +2958,8 @@
     <details id="logPanel">
       <summary data-i="logTitle"></summary>
       <p data-i="logHelp"></p>
-      <button id="logStart" data-i="logStart"></button>
       <button id="logConnect" hidden></button>
+      <button id="logStart" data-i="logStart"></button>
       <button id="logForget" data-i="logForget" hidden></button>
       <button id="logUpdate" data-i="logUpdate" hidden></button>
       <label id="watchOption" hidden
