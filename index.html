@@ -1953,86 +1953,471 @@
         padding: 6px 9px;
       }
     }
-body{background:radial-gradient(ellipse at 76% 24%,#33254988,transparent 50%),#100f16;min-height:100vh;--ink:#faf6ee;--muted:#bbb6c8}
-header{height:76px}
-header,main,footer,#shelf{max-width:1130px}
-#studio{display:grid;grid-template-areas:"intro deck" "mix deck";grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,90px);row-gap:20px;margin:clamp(28px,5vh,56px) auto;align-items:center}
-#intro{grid-area:intro;align-self:end}
-#intro h1{font:750 clamp(38px,5.25vw,68px)/1.08 'Segoe UI',sans-serif;letter-spacing:-.06em;margin:13px 0}
-#intro em{font:italic 1.1em/1 Georgia,serif;color:#cdb3ff;letter-spacing:-.055em}
-html[lang=zh] #intro h1{letter-spacing:-.04em;font-size:clamp(32px,4.3vw,56px)}
-html[lang=zh] #intro em{font:inherit}
-#intro p{max-width:455px}
-#mixer{grid-area:mix;align-self:start}
-#deck{grid-area:deck;border-radius:28px;padding:12px 12px 19px;border:1px solid #ffffff28;background:linear-gradient(150deg,#40374f,#201d2b 72%);box-shadow:0 22px 54px #06050a80,inset 0 1px #ffffff33}
-#machine{background:repeating-linear-gradient(112deg,#ffffff09 0 1px,transparent 1px 3px),linear-gradient(130deg,#e0d2ff,#b592ea 64%,#a480d9);aspect-ratio:500/380;position:relative;box-shadow:inset 0 1px 2px white,0 5px #614b83,0 9px 12px #121020aa;border-radius:19px}
-#machine svg{position:absolute;inset:0;width:100%;pointer-events:none}
-.platter{position:absolute;top:5%;left:6%;width:68.4%;border-radius:50%;box-shadow:0 0 0 3px #393248,0 0 0 5px #bfb6c7,0 0 0 8px #282038,1px 10px 15px #241537bb}
-#vinyl{border-radius:50%;box-shadow:none;border:none;animation:turnDisc 12s linear infinite paused}
-.spinning #vinyl{animation-play-state:running}
-#arm{transform-origin:432px 73px;transition:transform .55s;filter:drop-shadow(3px 4px 2px #25133666)}
-.spinning #arm{transform:rotate(21deg)}
-#lamp{fill:#91829c}
-.spinning #lamp{fill:var(--lime)}
-@keyframes turnDisc{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#vinyl{animation:none}#arm{transition:none}}
-#track{display:flex;align-items:center;justify-content:space-between;margin:22px 12px 0}
-#track strong{font-size:22px;letter-spacing:-.6px}
-#trackLabel{font:14px monospace;color:#cfbbef}
-.player{margin:12px 10px 0}
-#mixer .metric{margin:17px 0 16px;justify-content:space-between;gap:6px}
-#mixer .metric b{font-size:clamp(20px,2vw,28px)}
-#mixer .choice{margin:16px 0 12px}
-#mixer .choice button[aria-pressed=true]{background:#d2baff;color:#211935}
-#bars{height:68px;background:repeating-linear-gradient(to top,#ffffff0c 0 1px,transparent 1px 33%);gap:2px}
-#shelf{width:90%;margin:0 auto 32px;gap:14px}
-@media(max-width:850px){
-#studio{grid-template-areas:"intro" "deck" "mix";grid-template-columns:minmax(0,1fr);max-width:530px;width:91%;gap:22px;margin:24px auto}
-#intro h1{font-size:clamp(35px,10.6vw,57px);margin:9px 0}
-#intro p{font-size:14px}
-#shelf{max-width:530px}
-#deck{padding:8px 8px 14px;border-radius:24px}
-#track{margin:16px 7px 0}
-#track strong{font-size:18px}
-.player{margin:8px 6px 0;gap:12px}
-#play{width:42px;height:42px}
-#clock{font-size:11px}
-#seek{min-width:0}
-}
-@media(max-width:460px){
-header{height:62px}
-.brand{font-size:17px;gap:5px}
-.brand svg{width:22px}
-header nav{gap:10px}
-header #import{font-size:12px;padding:9px 10px}
-#info{display:inline-flex}
-#mixer .metric{font-size:12px}
-#mixer .metric b{font-size:clamp(17px,5vw,22px)}
-}
-#explore,#shelf a{color:#ddd5ee;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
-#explore:hover,#shelf a:hover{color:var(--lime)}
-#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));scroll-margin-top:20px;outline:none;margin-bottom:44px}
-#shelf .row{grid-column:1/-1;border-top:1px solid #ffffff1a;padding:25px 0 6px}
-#shelf h2{margin:0;letter-spacing:-.7px}
-#shelf button{background:linear-gradient(110deg,color-mix(in srgb,var(--swatch) 10%,#191620),#1c1924 85%);border:1px solid #ffffff17;border-radius:19px;padding:13px;gap:15px;text-align:left;justify-content:flex-start;color:var(--ink);font:inherit;min-width:0;transition:transform .2s,border-color .2s}
-#shelf button span{flex:1}
-#shelf button:after{content:'↗';align-self:flex-start;color:var(--swatch);font-size:18px}
-#shelf button:hover{border-color:var(--swatch);transform:translateY(-3px)}
-#shelf button svg{width:clamp(60px,6vw,82px);border-radius:13px;background:var(--swatch);padding:5px;flex:none}
-#shelf b{font-size:17px;line-height:1.25;display:block}
-#shelf small{display:block;font-size:13px;line-height:1.4;margin-top:6px;color:#c5bed1}
-@media(max-width:1050px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){
-#shelf{gap:10px;width:91%}
-#shelf button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative}
-#shelf button:after{position:absolute;top:12px;right:13px}
-#shelf button svg{width:50px;margin-bottom:7px}
-#shelf b{font-size:15px}
-#shelf small{font-size:12px}
-#explore span{display:none}
-}
-@media(max-width:440px){header nav{gap:8px}header #import{padding:8px;font-size:11px}.brand{font-size:16px}.brand svg{width:18px}}
-@media(prefers-reduced-motion:reduce){#shelf button:hover{transform:none}}
+    body {
+      background: radial-gradient(ellipse at 76% 24%, #33254988, transparent 50%), #100f16;
+      min-height: 100vh;
+      --ink: #faf6ee;
+      --muted: #bbb6c8;
+    }
+    header {
+      height: 76px;
+    }
+    header,
+    main,
+    footer,
+    #shelf {
+      max-width: 1130px;
+    }
+    #studio {
+      display: grid;
+      grid-template-areas: 'intro deck' 'mix deck';
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(32px, 6vw, 90px);
+      row-gap: 20px;
+      margin: clamp(28px, 5vh, 56px) auto;
+      align-items: center;
+    }
+    #intro {
+      grid-area: intro;
+      align-self: end;
+    }
+    #intro h1 {
+      font:
+        750 clamp(38px, 5.25vw, 68px) / 1.08 'Segoe UI',
+        sans-serif;
+      letter-spacing: -0.06em;
+      margin: 13px 0;
+    }
+    #intro em {
+      font:
+        italic 1.1em/1 Georgia,
+        serif;
+      color: #cdb3ff;
+      letter-spacing: -0.055em;
+    }
+    html[lang='zh'] #intro h1 {
+      letter-spacing: -0.04em;
+      font-size: clamp(32px, 4.3vw, 56px);
+    }
+    html[lang='zh'] #intro em {
+      font: inherit;
+    }
+    #intro p {
+      max-width: 455px;
+    }
+    #mixer {
+      grid-area: mix;
+      align-self: start;
+    }
+    #deck {
+      grid-area: deck;
+      border-radius: 28px;
+      padding: 12px 12px 19px;
+      border: 1px solid #ffffff28;
+      background: linear-gradient(150deg, #40374f, #201d2b 72%);
+      box-shadow:
+        0 22px 54px #06050a80,
+        inset 0 1px #ffffff33;
+    }
+    #machine {
+      background:
+        repeating-linear-gradient(112deg, #ffffff09 0 1px, transparent 1px 3px),
+        linear-gradient(130deg, #e0d2ff, #b592ea 64%, #a480d9);
+      aspect-ratio: 500/380;
+      position: relative;
+      box-shadow:
+        inset 0 1px 2px white,
+        0 5px #614b83,
+        0 9px 12px #121020aa;
+      border-radius: 19px;
+    }
+    #machine svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+    .platter {
+      position: absolute;
+      top: 5%;
+      left: 6%;
+      width: 68.4%;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 3px #393248,
+        0 0 0 5px #bfb6c7,
+        0 0 0 8px #282038,
+        1px 10px 15px #241537bb;
+    }
+    #vinyl {
+      border-radius: 50%;
+      box-shadow: none;
+      border: none;
+      animation: turnDisc 12s linear infinite paused;
+    }
+    .spinning #vinyl {
+      animation-play-state: running;
+    }
+    #arm {
+      transform-origin: 432px 73px;
+      transition: transform 0.55s;
+      filter: drop-shadow(3px 4px 2px #25133666);
+    }
+    .spinning #arm {
+      transform: rotate(21deg);
+    }
+    #lamp {
+      fill: #91829c;
+    }
+    .spinning #lamp {
+      fill: var(--lime);
+    }
+    @keyframes turnDisc {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #vinyl {
+        animation: none;
+      }
+      #arm {
+        transition: none;
+      }
+    }
+    #track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 12px 0;
+    }
+    #track strong {
+      font-size: 22px;
+      letter-spacing: -0.6px;
+    }
+    #trackLabel {
+      font: 14px monospace;
+      color: #cfbbef;
+    }
+    .player {
+      margin: 12px 10px 0;
+    }
+    #mixer .metric {
+      margin: 17px 0 16px;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #mixer .metric b {
+      font-size: clamp(20px, 2vw, 28px);
+    }
+    #mixer .choice {
+      margin: 16px 0 12px;
+    }
+    #mixer .choice button[aria-pressed='true'] {
+      background: #d2baff;
+      color: #211935;
+    }
+    #bars {
+      height: 68px;
+      background: repeating-linear-gradient(to top, #ffffff0c 0 1px, transparent 1px 33%);
+      gap: 2px;
+    }
+    #shelf {
+      width: 90%;
+      margin: 0 auto 32px;
+      gap: 14px;
+    }
+    @media (max-width: 850px) {
+      #studio {
+        grid-template-areas: 'intro' 'deck' 'mix';
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 530px;
+        width: 91%;
+        gap: 22px;
+        margin: 24px auto;
+      }
+      #intro h1 {
+        font-size: clamp(35px, 10.6vw, 57px);
+        margin: 9px 0;
+      }
+      #intro p {
+        font-size: 14px;
+      }
+      #shelf {
+        max-width: 530px;
+      }
+      #deck {
+        padding: 8px 8px 14px;
+        border-radius: 24px;
+      }
+      #track {
+        margin: 16px 7px 0;
+      }
+      #track strong {
+        font-size: 18px;
+      }
+      .player {
+        margin: 8px 6px 0;
+        gap: 12px;
+      }
+      #play {
+        width: 42px;
+        height: 42px;
+      }
+      #clock {
+        font-size: 11px;
+      }
+      #seek {
+        min-width: 0;
+      }
+    }
+    @media (max-width: 460px) {
+      header {
+        height: 62px;
+      }
+      .brand {
+        font-size: 17px;
+        gap: 5px;
+      }
+      .brand svg {
+        width: 22px;
+      }
+      header nav {
+        gap: 10px;
+      }
+      header #import {
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+      #info {
+        display: inline-flex;
+      }
+      #mixer .metric {
+        font-size: 12px;
+      }
+      #mixer .metric b {
+        font-size: clamp(17px, 5vw, 22px);
+      }
+    }
+    #explore,
+    #shelf a {
+      color: #ddd5ee;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #explore:hover,
+    #shelf a:hover {
+      color: var(--lime);
+    }
+    #shelf {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      scroll-margin-top: 20px;
+      outline: none;
+      margin-bottom: 44px;
+    }
+    #shelf .row {
+      grid-column: 1/-1;
+      border-top: 1px solid #ffffff1a;
+      padding: 25px 0 6px;
+    }
+    #shelf h2 {
+      margin: 0;
+      letter-spacing: -0.7px;
+    }
+    #shelf button {
+      background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--swatch) 10%, #191620),
+        #1c1924 85%
+      );
+      border: 1px solid #ffffff17;
+      border-radius: 19px;
+      padding: 13px;
+      gap: 15px;
+      text-align: left;
+      justify-content: flex-start;
+      color: var(--ink);
+      font: inherit;
+      min-width: 0;
+      transition:
+        transform 0.2s,
+        border-color 0.2s;
+    }
+    #shelf button span {
+      flex: 1;
+    }
+    #shelf button:after {
+      content: '↗';
+      align-self: flex-start;
+      color: var(--swatch);
+      font-size: 18px;
+    }
+    #shelf button:hover {
+      border-color: var(--swatch);
+      transform: translateY(-3px);
+    }
+    #shelf button svg {
+      width: clamp(60px, 6vw, 82px);
+      border-radius: 13px;
+      background: var(--swatch);
+      padding: 5px;
+      flex: none;
+    }
+    #shelf b {
+      font-size: 17px;
+      line-height: 1.25;
+      display: block;
+    }
+    #shelf small {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-top: 6px;
+      color: #c5bed1;
+    }
+    @media (max-width: 1050px) {
+      #shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 850px) {
+      #shelf {
+        gap: 10px;
+        width: 91%;
+      }
+      #shelf button {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        position: relative;
+      }
+      #shelf button:after {
+        position: absolute;
+        top: 12px;
+        right: 13px;
+      }
+      #shelf button svg {
+        width: 50px;
+        margin-bottom: 7px;
+      }
+      #shelf b {
+        font-size: 15px;
+      }
+      #shelf small {
+        font-size: 12px;
+      }
+      #explore span {
+        display: none;
+      }
+    }
+    @media (max-width: 440px) {
+      header nav {
+        gap: 8px;
+      }
+      header #import {
+        padding: 8px;
+        font-size: 11px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      .brand svg {
+        width: 18px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #shelf button:hover {
+        transform: none;
+      }
+    }
+    #play {
+      width: auto;
+      min-width: 110px;
+      height: 46px;
+      padding: 0 14px;
+      font-size: 14px;
+    }
+    #play svg {
+      width: 16px;
+      height: 16px;
+    }
+    #seek {
+      min-width: 0;
+    }
+    #dialog {
+      background: linear-gradient(145deg, #30293d, #191720 65%);
+      border: 1px solid #ffffff26;
+      max-width: min(460px, 94vw);
+      padding: clamp(18px, 4vw, 30px);
+    }
+    #dialog #desc {
+      font-size: 15px;
+      color: #d7d1e0;
+    }
+    #importGuide {
+      background: #15131e;
+      border: 1px solid #453a55;
+      border-radius: 16px;
+      padding: 5px 14px;
+      margin-bottom: 12px;
+    }
+    #importGuide div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ffffff1a;
+    }
+    #importGuide span {
+      color: #d6baff;
+      font: 13px monospace;
+    }
+    #importGuide small {
+      display: block;
+      color: #c2bacf;
+      padding: 10px 0;
+    }
+    #tryDemo {
+      margin: 16px auto 0;
+      display: flex;
+      color: #d6baff;
+      font-size: 14px;
+    }
+    @media (max-width: 460px) {
+      #play {
+        height: 42px;
+        padding: 0 12px;
+        min-width: 96px;
+        font-size: 13px;
+        gap: 5px;
+      }
+      #clock {
+        font-size: 10px;
+      }
+      .player {
+        gap: 8px;
+      }
+    }
+    @media (max-width: 350px) {
+      header nav {
+        gap: 6px;
+      }
+      .brand {
+        font-size: 15px;
+      }
+      .brand svg {
+        display: none;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -2047,7 +2432,14 @@ header #import{font-size:12px;padding:9px 10px}
       >PromptDuet
     </div>
     <nav>
-      <a id="explore" href="#shelf"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect width="7" height="7" rx="2"/><rect y="11" width="7" height="7" rx="2"/><rect x="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="3.5"/></svg><span data-i="explore"></span></a>
+      <a id="explore" href="#shelf"
+        ><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <rect width="7" height="7" rx="2" />
+          <rect y="11" width="7" height="7" rx="2" />
+          <rect x="11" width="7" height="7" rx="2" />
+          <rect x="11" y="11" width="7" height="7" rx="3.5" /></svg
+        ><span data-i="explore"></span
+      ></a>
       <button id="info">
         <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="12" cy="12" r="10" />
@@ -2062,29 +2454,51 @@ header #import{font-size:12px;padding:9px 10px}
     <section id="intro">
       <div class="kicker" id="source"></div>
       <h1><span data-i="headline"></span> <em data-i="accent"></em></h1>
-      <p data-i="lede"></p>
+      <p id="lead"></p>
     </section>
     <section id="deck">
       <canvas id="cover" width="1350" height="1350" hidden></canvas>
       <div id="machine">
-        <button class="platter" id="spin"><canvas id="vinyl" width="1200" height="1200" role="img"></canvas></button>
+        <button class="platter" id="spin">
+          <canvas id="vinyl" width="1200" height="1200" role="img"></canvas>
+        </button>
         <svg viewBox="0 0 500 380" aria-hidden="true">
           <defs>
-            <linearGradient id="steel"><stop stop-color="#898494"/><stop offset=".32" stop-color="#fff"/><stop offset=".6" stop-color="#d6d1ed"/><stop offset="1" stop-color="#756b89"/></linearGradient>
+            <linearGradient id="steel">
+              <stop stop-color="#898494" />
+              <stop offset=".32" stop-color="#fff" />
+              <stop offset=".6" stop-color="#d6d1ed" />
+              <stop offset="1" stop-color="#756b89" />
+            </linearGradient>
           </defs>
           <g fill="#362b52" font-family="monospace" font-weight="bold" font-size="12">
-            <text x="22" y="31">PD / 01</text><text x="397" y="351">120 BPM</text>
-            <g transform="translate(430 301)"><circle r="22" fill="#504368"/><circle r="19" fill="#272236"/><circle r="15" fill="url(#steel)"/><path d="M0 0l-7 -13" stroke="#34264d" stroke-width="3"/></g>
-            <rect x="22" y="337" width="54" height="19" rx="6" fill="#30263e"/><circle id="lamp" cx="35" cy="346" r="5"/>
-            <path d="M47 346h20" stroke="#bcb4d0" stroke-width="3"/>
+            <text x="22" y="31">PD / 01</text>
+            <text x="397" y="351">120 BPM</text>
+            <g transform="translate(430 301)">
+              <circle r="22" fill="#504368" />
+              <circle r="19" fill="#272236" />
+              <circle r="15" fill="url(#steel)" />
+              <path d="M0 0l-7 -13" stroke="#34264d" stroke-width="3" />
+            </g>
+            <rect x="22" y="337" width="54" height="19" rx="6" fill="#30263e" />
+            <circle id="lamp" cx="35" cy="346" r="5" />
+            <path d="M47 346h20" stroke="#bcb4d0" stroke-width="3" />
           </g>
-          <g transform="translate(432 73)"><circle r="38" fill="#8975b6"/><circle r="35" fill="#292239"/><circle r="28" fill="url(#steel)"/><circle r="21" fill="#292239"/></g>
+          <g transform="translate(432 73)">
+            <circle r="38" fill="#8975b6" />
+            <circle r="35" fill="#292239" />
+            <circle r="28" fill="url(#steel)" />
+            <circle r="21" fill="#292239" />
+          </g>
           <g id="arm" stroke-linejoin="round">
-            <path d="M432 40V200L398 245" stroke="#261c36" stroke-width="14" fill="none"/>
-            <path d="M432 40V200L398 245" stroke="url(#steel)" stroke-width="9" fill="none"/>
-            <rect x="416" y="24" width="32" height="32" rx="6" fill="#262135"/>
-            <circle cx="432" cy="73" r="12" fill="url(#steel)"/>
-            <g transform="translate(401 241) rotate(37)"><rect x="-13" y="-11" width="26" height="44" rx="5" fill="#282039"/><rect x="-9" y="19" width="18" height="10" fill="#dbfb75"/></g>
+            <path d="M432 40V200L398 245" stroke="#261c36" stroke-width="14" fill="none" />
+            <path d="M432 40V200L398 245" stroke="url(#steel)" stroke-width="9" fill="none" />
+            <rect x="416" y="24" width="32" height="32" rx="6" fill="#262135" />
+            <circle cx="432" cy="73" r="12" fill="url(#steel)" />
+            <g transform="translate(401 241) rotate(37)">
+              <rect x="-13" y="-11" width="26" height="44" rx="5" fill="#282039" />
+              <rect x="-9" y="19" width="18" height="10" fill="#dbfb75" />
+            </g>
           </g>
         </svg>
       </div>
@@ -2128,13 +2542,102 @@ header #import{font-size:12px;padding:9px 10px}
     </section>
   </main>
   <section id="shelf" tabindex="-1" aria-labelledby="shelfTitle">
-    <div class="row"><h2 id="shelfTitle" data-i="shelfTitle"></h2><a href="#studio" data-i="up"></a></div>
-    <button id="review" style="--swatch:#f8aa93"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(-12 50 50)"><rect x="12" y="19" width="76" height="62" rx="8" fill="#2a1b40"/><path d="M14 28H86M14 72H86" stroke="#ffdcc0" stroke-width="6" stroke-dasharray="7 5"/><path fill="#ffbdb4" d="M42 36L65 50 42 64Z"/></g><path fill="#fffbd9" d="M77 0Q77 21 97 22Q78 24 77 42Q74 23 55 22Q75 19 77 0"/></svg><span><b data-i="review"></b><small data-i="yearDoor"></small></span></button>
-    <button id="atlasOpen" style="--swatch:#b79aec"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="29" fill="#412b78"/><path d="M27 52Q33 24 60 27Q39 16 27 52" fill="#e7dcff"/><ellipse cx="50" cy="50" rx="48" ry="11" transform="rotate(-30 50 50)" fill="none" stroke="#fff5bb" stroke-width="4"/><circle cx="22" cy="17" r="6" fill="#fff5bb"/><circle cx="84" cy="75" r="8" fill="#6341ac"/></svg><span><b data-i="atlasTitle"></b><small data-i="atlasDoor"></small></span></button>
-    <button id="buddyOpen" style="--swatch:#ffba84"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#ffdaae"/><path fill="#44263d" d="M17 24L40 34Q49 31 60 34L83 24L78 48L87 59L50 83L13 59L22 48Z"/><path d="M32 52L40 56M68 52L60 56M46 65H54L50 68Z" stroke="#ffd99b" stroke-width="5" stroke-linecap="round"/><path d="M11 53A39 39 0 0 1 89 53" fill="none" stroke="#372846" stroke-width="6"/><path d="M10 49V63M90 49V63" stroke="#8756bc" stroke-linecap="round" stroke-width="14"/></svg><span><b data-i="buddyOpen"></b><small data-i="buddyDoor"></small></span></button>
-    <button id="monthOpen" style="--swatch:#f9a9d2"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(10 50 50)"><rect x="11" y="15" width="78" height="71" rx="10" fill="#4b264d"/><path stroke="#fff7c8" stroke-linecap="round" stroke-width="6" d="M31 11V26M69 11V26M26 52V65M38 43V69M50 38V74M62 46V67M74 53V61"/></g></svg><span><b data-i="monthly"></b><small data-i="monthDoor"></small></span></button>
-    <button id="trendsOpen" style="--swatch:#ade5d6"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#26434a"/><g stroke="#4c7b7b" stroke-width="1.5"><path d="M12 50H88M50 12V88"/><circle cx="50" cy="50" r="27" fill="none"/></g><path fill="none" d="M5 64L33 42L51 59L87 24" stroke="#f5ff9d" stroke-width="6" stroke-linejoin="round"/><circle cx="87" cy="24" r="8" fill="#fffcee"/></svg><span><b data-i="trends"></b><small data-i="trendDoor"></small></span></button>
-    <button id="fmOpen" style="--swatch:#daf599"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(-12 50 50)"><rect x="5" y="21" width="90" height="58" rx="8" fill="#263233"/><circle cx="34" cy="50" r="21" stroke="#d6fa88" stroke-width="2"/><circle cx="34" cy="50" r="8" fill="#fca6bf"/><path d="M64 39H83M64 48H78M64 63H83" stroke="#def99c" stroke-width="4" stroke-linecap="round"/></g></svg><span><b data-i="fmTitle"></b><small data-i="fmDoor"></small></span></button>
+    <div class="row">
+      <h2 id="shelfTitle" data-i="shelfTitle"></h2>
+      <a href="#studio" data-i="up"></a>
+    </div>
+    <button id="review" style="--swatch: #f8aa93">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <g transform="rotate(-12 50 50)">
+          <rect x="12" y="19" width="76" height="62" rx="8" fill="#2a1b40" />
+          <path d="M14 28H86M14 72H86" stroke="#ffdcc0" stroke-width="6" stroke-dasharray="7 5" />
+          <path fill="#ffbdb4" d="M42 36L65 50 42 64Z" />
+        </g>
+        <path fill="#fffbd9" d="M77 0Q77 21 97 22Q78 24 77 42Q74 23 55 22Q75 19 77 0" /></svg
+      ><span><b data-i="review"></b><small data-i="yearDoor"></small></span>
+    </button>
+    <button id="atlasOpen" style="--swatch: #b79aec">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="29" fill="#412b78" />
+        <path d="M27 52Q33 24 60 27Q39 16 27 52" fill="#e7dcff" />
+        <ellipse
+          cx="50"
+          cy="50"
+          rx="48"
+          ry="11"
+          transform="rotate(-30 50 50)"
+          fill="none"
+          stroke="#fff5bb"
+          stroke-width="4"
+        />
+        <circle cx="22" cy="17" r="6" fill="#fff5bb" />
+        <circle cx="84" cy="75" r="8" fill="#6341ac" /></svg
+      ><span><b data-i="atlasTitle"></b><small data-i="atlasDoor"></small></span>
+    </button>
+    <button id="buddyOpen" style="--swatch: #ffba84">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <circle cx="50" cy="52" r="40" fill="#ffdaae" />
+        <path fill="#44263d" d="M17 24L40 34Q49 31 60 34L83 24L78 48L87 59L50 83L13 59L22 48Z" />
+        <path
+          d="M32 52L40 56M68 52L60 56M46 65H54L50 68Z"
+          stroke="#ffd99b"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <path d="M11 53A39 39 0 0 1 89 53" fill="none" stroke="#372846" stroke-width="6" />
+        <path
+          d="M10 49V63M90 49V63"
+          stroke="#8756bc"
+          stroke-linecap="round"
+          stroke-width="14"
+        /></svg
+      ><span><b data-i="buddyOpen"></b><small data-i="buddyDoor"></small></span>
+    </button>
+    <button id="monthOpen" style="--swatch: #f9a9d2">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <g transform="rotate(10 50 50)">
+          <rect x="11" y="15" width="78" height="71" rx="10" fill="#4b264d" />
+          <path
+            stroke="#fff7c8"
+            stroke-linecap="round"
+            stroke-width="6"
+            d="M31 11V26M69 11V26M26 52V65M38 43V69M50 38V74M62 46V67M74 53V61"
+          />
+        </g></svg
+      ><span><b data-i="monthly"></b><small data-i="monthDoor"></small></span>
+    </button>
+    <button id="trendsOpen" style="--swatch: #ade5d6">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="#26434a" />
+        <g stroke="#4c7b7b" stroke-width="1.5">
+          <path d="M12 50H88M50 12V88" />
+          <circle cx="50" cy="50" r="27" fill="none" />
+        </g>
+        <path
+          fill="none"
+          d="M5 64L33 42L51 59L87 24"
+          stroke="#f5ff9d"
+          stroke-width="6"
+          stroke-linejoin="round"
+        />
+        <circle cx="87" cy="24" r="8" fill="#fffcee" /></svg
+      ><span><b data-i="trends"></b><small data-i="trendDoor"></small></span>
+    </button>
+    <button id="fmOpen" style="--swatch: #daf599">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <g transform="rotate(-12 50 50)">
+          <rect x="5" y="21" width="90" height="58" rx="8" fill="#263233" />
+          <circle cx="34" cy="50" r="21" stroke="#d6fa88" stroke-width="2" />
+          <circle cx="34" cy="50" r="8" fill="#fca6bf" />
+          <path
+            d="M64 39H83M64 48H78M64 63H83"
+            stroke="#def99c"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </g></svg
+      ><span><b data-i="fmTitle"></b><small data-i="fmDoor"></small></span>
+    </button>
   </section>
   <footer>
     <span id="note"></span>
@@ -2407,13 +2910,20 @@ header #import{font-size:12px;padding:9px 10px}
     <p data-i="yearHelp"></p>
     <button id="yearSave" class="hot" data-i="yearSave"></button>
   </dialog>
-  <dialog id="dialog">
+  <dialog id="dialog" aria-labelledby="subject">
     <button class="close" id="close">×</button>
     <h2 id="subject"></h2>
     <p id="desc"></p>
+    <div id="importGuide" hidden>
+      <div><b>ChatGPT · Claude</b><span>ZIP / JSON</span></div>
+      <div><b>Claude Code · Codex</b><span>JSONL</span></div>
+      <small data-i="limit"></small>
+    </div>
     <input id="code" maxlength="26" spellcheck="false" /><button id="ok" class="hot"></button
     ><button id="example" class="outline" data-i="try"></button>
     <button id="appendFiles" class="outline" data-i="appendFiles" hidden></button>
+    <button id="openSaved" class="outline" data-i="fromLibrary" hidden></button>
+    <button id="tryDemo" data-i="tryDemo" hidden></button>
     <div id="feedback" role="status"></div>
   </dialog>
   <input type="file" id="files" accept=".json,.jsonl,.zip" multiple hidden />
