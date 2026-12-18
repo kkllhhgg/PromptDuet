@@ -1,5 +1,12 @@
 # PromptDuet
 
+## 0.9.0 · Record desk / 唱片工作室
+
+- Play the live mix from its vinyl artwork. The arm and disc respect reduced motion. Cover downloads retain the full square sleeve.
+- Find six illustrated experiences under Explore. Try the demo directly from the import guide or restore a library.
+- 点击唱片试听，唱臂和转盘遵循系统减少动态效果设置。下载的封面仍是完整方图。
+- 从「探索」直达六种玩法。导入窗口支持试听示例或恢复资料库。
+
 ## 0.8.0 · Incremental JSONL / 日志增量更新
 
 - Preview appended prompts in the current month from one selected Codex or Claude Code log. Optionally link that file for manual refresh during the session.
