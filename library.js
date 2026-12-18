@@ -6,6 +6,50 @@ function installLibrary() {
   const checkpoints = new WeakMap(),
     logFile = el('logFile')
   let updating = false
+  const badge = el('liveBadge'),
+    toggle = el('watchLog')
+  let observed,
+    status = { status: 'idle' }
+  const watcher = createLogWatch(Logbook.preview, (next) => {
+    status = next
+    refresh()
+  })
+  function refresh() {
+    const current = checkpoints.get(months)
+    if (observed !== current) {
+      watcher.stop()
+      observed = current
+      status = { status: 'idle' }
+    }
+    const linked = !!current?.handle
+    const message = t(status.status) + (status.status === 'ready' ? ' +' + status.added : '')
+    badge.textContent = !linked ? t('liveOpen') : status.status === 'idle' ? t('linked') : message
+    badge.dataset.live = String(watcher.active())
+    toggle.checked = watcher.active()
+    el('watchOption').hidden = !linked
+    el('watchState').textContent = linked ? message : ''
+  }
+  toggle.onchange = () => {
+    const base = checkpoints.get(months)
+    watcher.stop()
+    status = { status: 'idle' }
+    if (toggle.checked && base?.handle) {
+      status = { status: 'watching' }
+      watcher.start(base)
+    }
+    refresh()
+  }
+  window.addEventListener('pagehide', () => {
+    watcher.stop()
+    status = { status: 'idle' }
+    refresh()
+  })
+  badge.onclick = () => {
+    el('libraryOpen').click()
+    el('logPanel').open = true
+    el('logPanel').scrollIntoView({ block: 'nearest' })
+    if (status.status === 'ready') el('logConnect').click()
+  }
   let pending,
     version = 0
   function reset() {
@@ -76,6 +120,9 @@ function installLibrary() {
     reset()
     const checkpoint = checkpoints.get(months)
     if (checkpoint) delete checkpoint.handle
+    watcher.stop()
+    status = { status: 'idle' }
+    refresh()
     syncLink()
     preview.textContent = t('logUnlinked')
   }
@@ -164,7 +211,12 @@ function installLibrary() {
     if (data.log) {
       if (data.source !== months) return
       checkpoints.set(data.months, data.log)
+      const resume = watcher.active() && data.log.handle && data.log.handle === observed?.handle
       openLibrary(data.months, { ...data.log.lib.summary(), emptyFiles: 0 }, data.days)
+      if (resume) {
+        toggle.checked = true
+        toggle.onchange()
+      }
     } else openLibrary(data.months, null, data.days)
   }
   el('libraryClose').onclick = () => room.close()
@@ -173,4 +225,5 @@ function installLibrary() {
     reset()
     el('libraryCurrent').textContent = ''
   }
+  return refresh
 }

@@ -1,5 +1,14 @@
 const dict = {
   en: {
+    liveOpen: 'Link a log',
+    linked: 'Log linked',
+    watchLabel: 'Check every 15 seconds while open',
+    watching: 'Watching log',
+    ready: 'Review changes',
+    denied: 'Access lost',
+    retry: 'Incomplete update · retrying',
+    changed: 'Source changed',
+    idle: 'Manual checks',
     demoLead:
       'Press play to hear 12 seconds of sample data. Import your own chats to hear your rhythm.',
     tryDemo: 'No files yet? Play the demo →',
@@ -199,6 +208,15 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    liveOpen: '关联日志',
+    linked: '已关联日志',
+    watchLabel: '页面打开时每 15 秒检查一次',
+    watching: '正在监听',
+    ready: '查看更新',
+    denied: '访问已失效',
+    retry: '日志尚未写完，稍后重试',
+    changed: '原始内容已改变',
+    idle: '手动检查',
     demoLead: '先听一段 12 秒的示范合奏。导入自己的对话记录，就能听见你的提问节奏。',
     tryDemo: '还没有文件？先听示例 →',
     fromLibrary: '打开本地资料库',
@@ -471,6 +489,7 @@ function localize() {
   render()
 }
 function render() {
+  updateLogBadge()
   music.pause()
   const counts = Duet.aggregate(months, key)
   a = Duet.quantize(counts)
@@ -815,7 +834,7 @@ function showReport() {
   paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
 }
 installViewer()
-installLibrary()
+const updateLogBadge = installLibrary()
 installMonthView()
 installTrends()
 installAtlas()
