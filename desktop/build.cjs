@@ -12,11 +12,14 @@ const compiler = path.join(
   'csc.exe',
 )
 const exe = path.resolve('dist/PromptDuet.exe')
+const icon = path.resolve('dist/PromptDuet.ico')
+fs.writeFileSync(icon, require('./icon.cjs'))
 execFileSync(
   compiler,
   [
     '/nologo',
     '/target:winexe',
+    '/win32icon:' + icon,
     '/platform:anycpu',
     '/codepage:65001',
     '/optimize+',

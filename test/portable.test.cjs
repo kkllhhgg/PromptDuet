@@ -21,8 +21,13 @@ test('portable HTML embeds every script and reproduces its checksum', () => {
     return readFileSync('dist/PromptDuet.html', 'utf8')
   }
   const html = build()
+  assert.ok(
+    html.includes('data:image/x-icon;base64,' + require('../desktop/icon.cjs').toString('base64')),
+  )
   assert.equal(build(), html)
-  assert.doesNotMatch(html, /\r|<script\b[^>]*\bsrc\s*=|<link\b[^>]*\bhref\s*=|@import\s/i)
+  const icon='<link rel="icon" href="data:image/x-icon;base64,'+require('../desktop/icon.cjs').toString('base64')+'">'
+  assert.ok(html.includes(icon))
+  assert.doesNotMatch(html.replace(icon,''), /\r|<script\b[^>]*\bsrc\s*=|<link\b[^>]*\bhref\s*=|@import\s/i)
   const source = readFileSync('index.html', 'utf8')
   const modules = Array.from(source.matchAll(/<script src="([\w.]+)">/g), ([, file]) => file)
   assert.ok(modules.includes('app.js'))
