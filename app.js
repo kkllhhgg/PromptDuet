@@ -1,9 +1,23 @@
 const dict = {
   en: {
+    demoLead:
+      'Press play to hear 12 seconds of sample data. Import your own chats to hear your rhythm.',
+    tryDemo: 'No files yet? Play the demo →',
+    fromLibrary: 'Open local library',
+    limit: 'Up to 32 MiB of decoded conversations. Attachments are skipped.',
+    demoPlay: 'Play demo',
+    localPlay: 'Play mix',
+    resume: 'Resume',
     buddyOpen: 'Desk buddy',
-    explore:'Explore',shelfTitle:'Beyond the mix',up:'Studio ↑',
-    yearDoor:'Watch your year in music',atlasDoor:'Map topics in your chats',buddyDoor:'Play a daily four-note echo',
-    monthDoor:'Compare two months',trendDoor:'See your most active days',fmDoor:'Spin a record on your README',
+    explore: 'Explore',
+    shelfTitle: 'Beyond the mix',
+    up: 'Studio ↑',
+    yearDoor: 'Watch your year in music',
+    atlasDoor: 'Map topics in your chats',
+    buddyDoor: 'Play a daily four-note echo',
+    monthDoor: 'Compare two months',
+    trendDoor: 'See your most active days',
+    fmDoor: 'Spin a record on your README',
     echoSound: 'Sound',
     buddyHint: 'Tap your buddy once a day',
     buddyQuiet: 'Quiet mode',
@@ -129,7 +143,8 @@ const dict = {
     libraryRestore: 'Replace current session',
     libraryError: 'Unable to open this summary. Choose a PromptDuet library file.',
     libraryNote: 'Offline · Original time slots · No uploads',
-    headline: 'Your AI',accent:'rhythm.',
+    headline: 'Your AI',
+    accent: 'rhythm.',
     lede: 'Hear a day of AI conversations in 12 seconds. Every note comes from when you prompt.',
     total: 'Your prompts',
     peak: 'Peak hours',
@@ -155,7 +170,7 @@ const dict = {
     about:
       'Only the time of each recognized user message counts. The 12 bars are two-hour blocks in this device’s time zone. Each track is scaled to its own peak. Taller bars play higher, stronger notes. The second voice enters a quarter second later. Overlap compares the normalized bar distributions. It describes timing only. Previous month compares the selected month to its calendar predecessor and requires data for both.',
     importHelp:
-      'Choose a ChatGPT or Claude ZIP export, conversations JSON, or Claude Code / Codex JSONL. Up to 32 MiB of decoded conversations combined. Attachments are skipped. Your files stay on this device.',
+      'Choose an export to make music from your message times. Files are read locally and never uploaded.',
     choose: 'Choose files',
     failed: 'No supported messages. Check the export format and try again.',
     large: 'The decoded conversations exceed 32 MiB or 512 ZIP parts. Try a smaller selection.',
@@ -184,10 +199,23 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    demoLead: '先听一段 12 秒的示范合奏。导入自己的对话记录，就能听见你的提问节奏。',
+    tryDemo: '还没有文件？先听示例 →',
+    fromLibrary: '打开本地资料库',
+    limit: '解压后对话总量不超过 32 MiB，自动跳过附件。',
+    demoPlay: '试听示例',
+    localPlay: '播放音乐',
+    resume: '继续',
     buddyOpen: '桌面伙伴',
-    explore:'探索',shelfTitle:'更多玩法',up:'回到唱片机 ↑',
-    yearDoor:'看一场年度音乐短片',atlasDoor:'把对话主题画成星图',buddyDoor:'和乐手玩每日回声',
-    monthDoor:'对比两个月的节奏',trendDoor:'看看哪几天最活跃',fmDoor:'给个人主页放一张唱片',
+    explore: '探索',
+    shelfTitle: '更多玩法',
+    up: '回到唱片机 ↑',
+    yearDoor: '看一场年度音乐短片',
+    atlasDoor: '把对话主题画成星图',
+    buddyDoor: '和乐手玩每日回声',
+    monthDoor: '对比两个月的节奏',
+    trendDoor: '看看哪几天最活跃',
+    fmDoor: '给个人主页放一张唱片',
     echoSound: '音效',
     buddyHint: '每天点一点伙伴，累计陪伴天数',
     buddyQuiet: '安静模式',
@@ -307,7 +335,8 @@ const dict = {
     libraryRestore: '确认替换当前记录',
     libraryError: '无法打开这份统计，请选择由 PromptDuet 保存的资料库文件。',
     libraryNote: '离线运行 · 沿用原始时段 · 无上传',
-    headline:'听见你的',accent:'AI 节奏',
+    headline: '听见你的',
+    accent: 'AI 节奏',
     lede: '把一天的提问时段谱成 12 秒音乐。每个音符，都来自你与 AI 对话的时间。',
     total: '你的提问数',
     peak: '活跃高峰',
@@ -332,8 +361,7 @@ const dict = {
     close: '关闭',
     about:
       '只统计识别到的用户消息时间。按本机时区每两小时一组，各自按最高值缩放。柱形越高，音符越高、越响。第二声部延迟四分之一秒进入。重合度是归一化后各时段较小占比之和，只反映使用时段。选择月份且上一个自然月有数据时，可对比前后变化。',
-    importHelp:
-      '选择 ChatGPT 或 Claude 导出的 ZIP、对话 JSON，或 Claude Code、Codex 会话 JSONL。解压后对话合计不超过 32 MiB，自动跳过附件。文件仅在本机解析。',
+    importHelp: '选择导出文件，用提问时间生成音乐。文件只在本机读取，不会上传。',
     choose: '选择文件',
     failed: '未识别到有效消息，请检查文件格式。',
     large: '解压后的对话超过 32 MiB 或压缩包内分片多于 512 个，请减少导入量。',
@@ -406,7 +434,7 @@ function localize() {
     ['atlasClose', 'close'],
     ['fmClose', 'close'],
     ['buddyClose', 'close'],
-    ['explore','explore'],
+    ['explore', 'explore'],
     ['buddyPet', 'buddyHint'],
     ['fmEmbed', 'fmCopy'],
     ['topicPick', 'pickTopic'],
@@ -452,6 +480,7 @@ function render() {
   el('past').disabled = !prev
   el('past').title = prev ? '' : t('needMonth')
   el('source').textContent = 'AI WRAPPED  /  ' + t(months === sample ? 'sample' : 'local')
+  el('lead').textContent = t(months === sample ? 'demoLead' : 'lede')
   el('note').textContent =
     t(months !== sample && !stats ? 'libraryNote' : 'note') +
     (stats
@@ -494,9 +523,17 @@ function render() {
   for (const name of ['solo', 'past', 'duet']) el(name).setAttribute('aria-pressed', mode === name)
   const caption =
     h < 6 ? 'Night Shift' : h < 12 ? 'First Light' : h < 18 ? 'Day Drift' : 'After Hours'
-  el('trackTitle').textContent=lang==='zh'?({'Night Shift':'深夜电台','First Light':'破晓微光','Day Drift':'午后漫游','After Hours':'日落之后'})[caption]:caption
-  el('trackLabel').textContent=key||t('all')
-  label(el('vinyl'),el('trackTitle').textContent)
+  el('trackTitle').textContent =
+    lang === 'zh'
+      ? {
+          'Night Shift': '深夜电台',
+          'First Light': '破晓微光',
+          'Day Drift': '午后漫游',
+          'After Hours': '日落之后',
+        }[caption]
+      : caption
+  el('trackLabel').textContent = key || t('all')
+  label(el('vinyl'), el('trackTitle').textContent)
   album(
     el('cover'),
     a,
@@ -529,20 +566,30 @@ function update(time) {
   )
 }
 function playState() {
-  el('deck').classList.toggle('spinning',!music.paused)
-  label(el('spin'),t(music.paused?'play':'pause')+' · '+el('trackTitle').textContent)
-  label(el('play'), t(music.paused ? 'play' : 'pause'))
+  el('deck').classList.toggle('spinning', !music.paused)
+  label(el('spin'), t(music.paused ? 'play' : 'pause') + ' · ' + el('trackTitle').textContent)
+  const caption = t(
+    !music.paused
+      ? 'pause'
+      : music.currentTime > 0
+        ? 'resume'
+        : months === sample
+          ? 'demoPlay'
+          : 'localPlay',
+  )
+  label(el('play'), caption)
   el('play').innerHTML =
     `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${music.paused ? 'M5 3v18l16-9Z' : 'M5 3h5v18H5zm9 0h5v18h-5Z'}"/></svg>`
+  el('play').append(document.createTextNode(caption))
 }
-el('spin').onclick=()=>el('play').click()
+el('spin').onclick = () => el('play').click()
 el('play').onclick = async () => {
   if (!music.paused) return music.pause()
-  const request=audio()
+  const request = audio()
   try {
     await music.play()
   } catch (error) {
-    if(request===blobURL&&error.name!=='AbortError')el('note').textContent = t('audioFail')
+    if (request === blobURL && error.name !== 'AbortError') el('note').textContent = t('audioFail')
   }
 }
 music.onplay = music.onpause = () => {
@@ -581,6 +628,9 @@ const code = el('code'),
   ok = el('ok'),
   feedback = el('feedback')
 function modal(subject, description, action, input = false) {
+  const importing = subject === 'load'
+  el('openSaved').hidden = el('importGuide').hidden = !importing
+  el('tryDemo').hidden = !importing || months !== sample
   el('appendFiles').hidden = true
   el('subject').textContent = t(subject)
   el('desc').textContent = t(description)
@@ -632,6 +682,15 @@ el('example').onclick = () => {
   mode = 'duet'
   dialog.close()
   render()
+}
+el('openSaved').onclick = () => {
+  dialog.close()
+  el('libraryOpen').click()
+}
+el('tryDemo').onclick = () => {
+  dialog.close()
+  if (music.paused) el('play').click()
+  el('play').focus()
 }
 el('import').onclick = () => {
   const demo = months === sample
