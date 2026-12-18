@@ -2009,6 +2009,30 @@ header #import{font-size:12px;padding:9px 10px}
 #mixer .metric{font-size:12px}
 #mixer .metric b{font-size:clamp(17px,5vw,22px)}
 }
+#explore,#shelf a{color:#ddd5ee;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+#explore:hover,#shelf a:hover{color:var(--lime)}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));scroll-margin-top:20px;outline:none;margin-bottom:44px}
+#shelf .row{grid-column:1/-1;border-top:1px solid #ffffff1a;padding:25px 0 6px}
+#shelf h2{margin:0;letter-spacing:-.7px}
+#shelf button{background:linear-gradient(110deg,color-mix(in srgb,var(--swatch) 10%,#191620),#1c1924 85%);border:1px solid #ffffff17;border-radius:19px;padding:13px;gap:15px;text-align:left;justify-content:flex-start;color:var(--ink);font:inherit;min-width:0;transition:transform .2s,border-color .2s}
+#shelf button span{flex:1}
+#shelf button:after{content:'↗';align-self:flex-start;color:var(--swatch);font-size:18px}
+#shelf button:hover{border-color:var(--swatch);transform:translateY(-3px)}
+#shelf button svg{width:clamp(60px,6vw,82px);border-radius:13px;background:var(--swatch);padding:5px;flex:none}
+#shelf b{font-size:17px;line-height:1.25;display:block}
+#shelf small{display:block;font-size:13px;line-height:1.4;margin-top:6px;color:#c5bed1}
+@media(max-width:1050px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+#shelf{gap:10px;width:91%}
+#shelf button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative}
+#shelf button:after{position:absolute;top:12px;right:13px}
+#shelf button svg{width:50px;margin-bottom:7px}
+#shelf b{font-size:15px}
+#shelf small{font-size:12px}
+#explore span{display:none}
+}
+@media(max-width:440px){header nav{gap:8px}header #import{padding:8px;font-size:11px}.brand{font-size:16px}.brand svg{width:18px}}
+@media(prefers-reduced-motion:reduce){#shelf button:hover{transform:none}}
   </style>
   <header>
     <div class="brand">
@@ -2023,6 +2047,7 @@ header #import{font-size:12px;padding:9px 10px}
       >PromptDuet
     </div>
     <nav>
+      <a id="explore" href="#shelf"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect width="7" height="7" rx="2"/><rect y="11" width="7" height="7" rx="2"/><rect x="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="3.5"/></svg><span data-i="explore"></span></a>
       <button id="info">
         <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="12" cy="12" r="10" />
@@ -2102,16 +2127,17 @@ header #import{font-size:12px;padding:9px 10px}
       </div>
     </section>
   </main>
-  <div class="reviews" id="shelf">
-    <button id="buddyOpen" data-i="buddyOpen"></button>
-    <button id="fmOpen" data-i="fmTitle"></button>
-    <button id="atlasOpen" data-i="atlasTitle"></button>
-    <button id="monthOpen" data-i="monthly"></button>
-    <button id="review" data-i="review"></button>
-  </div>
+  <section id="shelf" tabindex="-1" aria-labelledby="shelfTitle">
+    <div class="row"><h2 id="shelfTitle" data-i="shelfTitle"></h2><a href="#studio" data-i="up"></a></div>
+    <button id="review" style="--swatch:#f8aa93"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(-12 50 50)"><rect x="12" y="19" width="76" height="62" rx="8" fill="#2a1b40"/><path d="M14 28H86M14 72H86" stroke="#ffdcc0" stroke-width="6" stroke-dasharray="7 5"/><path fill="#ffbdb4" d="M42 36L65 50 42 64Z"/></g><path fill="#fffbd9" d="M77 0Q77 21 97 22Q78 24 77 42Q74 23 55 22Q75 19 77 0"/></svg><span><b data-i="review"></b><small data-i="yearDoor"></small></span></button>
+    <button id="atlasOpen" style="--swatch:#b79aec"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="29" fill="#412b78"/><path d="M27 52Q33 24 60 27Q39 16 27 52" fill="#e7dcff"/><ellipse cx="50" cy="50" rx="48" ry="11" transform="rotate(-30 50 50)" fill="none" stroke="#fff5bb" stroke-width="4"/><circle cx="22" cy="17" r="6" fill="#fff5bb"/><circle cx="84" cy="75" r="8" fill="#6341ac"/></svg><span><b data-i="atlasTitle"></b><small data-i="atlasDoor"></small></span></button>
+    <button id="buddyOpen" style="--swatch:#ffba84"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#ffdaae"/><path fill="#44263d" d="M17 24L40 34Q49 31 60 34L83 24L78 48L87 59L50 83L13 59L22 48Z"/><path d="M32 52L40 56M68 52L60 56M46 65H54L50 68Z" stroke="#ffd99b" stroke-width="5" stroke-linecap="round"/><path d="M11 53A39 39 0 0 1 89 53" fill="none" stroke="#372846" stroke-width="6"/><path d="M10 49V63M90 49V63" stroke="#8756bc" stroke-linecap="round" stroke-width="14"/></svg><span><b data-i="buddyOpen"></b><small data-i="buddyDoor"></small></span></button>
+    <button id="monthOpen" style="--swatch:#f9a9d2"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(10 50 50)"><rect x="11" y="15" width="78" height="71" rx="10" fill="#4b264d"/><path stroke="#fff7c8" stroke-linecap="round" stroke-width="6" d="M31 11V26M69 11V26M26 52V65M38 43V69M50 38V74M62 46V67M74 53V61"/></g></svg><span><b data-i="monthly"></b><small data-i="monthDoor"></small></span></button>
+    <button id="trendsOpen" style="--swatch:#ade5d6"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#26434a"/><g stroke="#4c7b7b" stroke-width="1.5"><path d="M12 50H88M50 12V88"/><circle cx="50" cy="50" r="27" fill="none"/></g><path fill="none" d="M5 64L33 42L51 59L87 24" stroke="#f5ff9d" stroke-width="6" stroke-linejoin="round"/><circle cx="87" cy="24" r="8" fill="#fffcee"/></svg><span><b data-i="trends"></b><small data-i="trendDoor"></small></span></button>
+    <button id="fmOpen" style="--swatch:#daf599"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(-12 50 50)"><rect x="5" y="21" width="90" height="58" rx="8" fill="#263233"/><circle cx="34" cy="50" r="21" stroke="#d6fa88" stroke-width="2"/><circle cx="34" cy="50" r="8" fill="#fca6bf"/><path d="M64 39H83M64 48H78M64 63H83" stroke="#def99c" stroke-width="4" stroke-linecap="round"/></g></svg><span><b data-i="fmTitle"></b><small data-i="fmDoor"></small></span></button>
+  </section>
   <footer>
     <span id="note"></span>
-    <button id="trendsOpen" data-i="trends"></button>
     <button id="libraryOpen" data-i="libraryOpen"></button>
     <button id="demo" data-i="demo"></button>
   </footer>

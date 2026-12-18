@@ -20,4 +20,10 @@ module.exports=async p=>{
  }
  }
  await p.emulateMedia({reducedMotion:null})
+ await p.click('#explore')
+ await p.waitForFunction(()=>document.activeElement.id==='shelf')
+ assert.equal(await p.locator('#shelf button svg').count(),6)
+ assert.ok(await p.locator('#shelf button').evaluateAll(cards=>cards.every(n=>n.innerText.trim()&&n.scrollWidth<=n.clientWidth)))
+ await p.click('#shelf a')
+ await p.evaluate(()=>{history.replaceState(null,'',location.pathname?location.href.split('#')[0]:location.href);scrollTo(0,0)})
 }
