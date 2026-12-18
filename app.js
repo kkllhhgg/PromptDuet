@@ -126,8 +126,8 @@ const dict = {
     libraryRestore: 'Replace current session',
     libraryError: 'Unable to open this summary. Choose a PromptDuet library file.',
     libraryNote: 'Offline · Original time slots · No uploads',
-    title: 'Your AI rhythm.',
-    lede: 'Turn your AI chat habits into 12 seconds of music. Play solo, compare months, or add a friend’s melody.',
+    headline: 'Your AI',accent:'rhythm.',
+    lede: 'Hear a day of AI conversations in 12 seconds. Every note comes from when you prompt.',
     total: 'Your prompts',
     peak: 'Peak hours',
     match: 'Rhythm overlap',
@@ -301,8 +301,8 @@ const dict = {
     libraryRestore: '确认替换当前记录',
     libraryError: '无法打开这份统计，请选择由 PromptDuet 保存的资料库文件。',
     libraryNote: '离线运行 · 沿用原始时段 · 无上传',
-    title: '听见你的 AI 节奏',
-    lede: '把提问时段谱成 12 秒音乐。听听上个月的自己，或与朋友合奏。',
+    headline:'听见你的',accent:'AI 节奏',
+    lede: '把一天的提问时段谱成 12 秒音乐。每个音符，都来自你与 AI 对话的时间。',
     total: '你的提问数',
     peak: '活跃高峰',
     match: '节奏重合度',
@@ -487,6 +487,9 @@ function render() {
   for (const name of ['solo', 'past', 'duet']) el(name).setAttribute('aria-pressed', mode === name)
   const caption =
     h < 6 ? 'Night Shift' : h < 12 ? 'First Light' : h < 18 ? 'Day Drift' : 'After Hours'
+  el('trackTitle').textContent=lang==='zh'?({'Night Shift':'深夜电台','First Light':'破晓微光','Day Drift':'午后漫游','After Hours':'日落之后'})[caption]:caption
+  el('trackLabel').textContent=key||t('all')
+  label(el('vinyl'),el('trackTitle').textContent)
   album(
     el('cover'),
     a,
@@ -494,6 +497,7 @@ function render() {
     caption,
     b ? overlap + ' OVERLAP' : 'SOLO MIX',
     months === sample || (mode === 'duet' && friend === partner),
+    el('vinyl'),
   )
   if (blobURL) URL.revokeObjectURL(blobURL)
   blobURL = null
@@ -518,17 +522,20 @@ function update(time) {
   )
 }
 function playState() {
+  el('deck').classList.toggle('spinning',!music.paused)
+  label(el('spin'),t(music.paused?'play':'pause')+' · '+el('trackTitle').textContent)
   label(el('play'), t(music.paused ? 'play' : 'pause'))
   el('play').innerHTML =
     `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${music.paused ? 'M5 3v18l16-9Z' : 'M5 3h5v18H5zm9 0h5v18h-5Z'}"/></svg>`
 }
+el('spin').onclick=()=>el('play').click()
 el('play').onclick = async () => {
   if (!music.paused) return music.pause()
-  audio()
+  const request=audio()
   try {
     await music.play()
-  } catch {
-    el('note').textContent = t('audioFail')
+  } catch (error) {
+    if(request===blobURL&&error.name!=='AbortError')el('note').textContent = t('audioFail')
   }
 }
 music.onplay = music.onpause = () => {

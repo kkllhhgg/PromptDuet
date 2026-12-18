@@ -1953,6 +1953,62 @@
         padding: 6px 9px;
       }
     }
+body{background:radial-gradient(ellipse at 76% 24%,#33254988,transparent 50%),#100f16;min-height:100vh;--ink:#faf6ee;--muted:#bbb6c8}
+header{height:76px}
+header,main,footer,#shelf{max-width:1130px}
+#studio{display:grid;grid-template-areas:"intro deck" "mix deck";grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,90px);row-gap:20px;margin:clamp(28px,5vh,56px) auto;align-items:center}
+#intro{grid-area:intro;align-self:end}
+#intro h1{font:750 clamp(38px,5.25vw,68px)/1.08 'Segoe UI',sans-serif;letter-spacing:-.06em;margin:13px 0}
+#intro em{font:italic 1.1em/1 Georgia,serif;color:#cdb3ff;letter-spacing:-.055em}
+html[lang=zh] #intro h1{letter-spacing:-.04em;font-size:clamp(32px,4.3vw,56px)}
+html[lang=zh] #intro em{font:inherit}
+#intro p{max-width:455px}
+#mixer{grid-area:mix;align-self:start}
+#deck{grid-area:deck;border-radius:28px;padding:12px 12px 19px;border:1px solid #ffffff28;background:linear-gradient(150deg,#40374f,#201d2b 72%);box-shadow:0 22px 54px #06050a80,inset 0 1px #ffffff33}
+#machine{background:repeating-linear-gradient(112deg,#ffffff09 0 1px,transparent 1px 3px),linear-gradient(130deg,#e0d2ff,#b592ea 64%,#a480d9);aspect-ratio:500/380;position:relative;box-shadow:inset 0 1px 2px white,0 5px #614b83,0 9px 12px #121020aa;border-radius:19px}
+#machine svg{position:absolute;inset:0;width:100%;pointer-events:none}
+.platter{position:absolute;top:5%;left:6%;width:68.4%;border-radius:50%;box-shadow:0 0 0 3px #393248,0 0 0 5px #bfb6c7,0 0 0 8px #282038,1px 10px 15px #241537bb}
+#vinyl{border-radius:50%;box-shadow:none;border:none;animation:turnDisc 12s linear infinite paused}
+.spinning #vinyl{animation-play-state:running}
+#arm{transform-origin:432px 73px;transition:transform .55s;filter:drop-shadow(3px 4px 2px #25133666)}
+.spinning #arm{transform:rotate(21deg)}
+#lamp{fill:#91829c}
+.spinning #lamp{fill:var(--lime)}
+@keyframes turnDisc{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#vinyl{animation:none}#arm{transition:none}}
+#track{display:flex;align-items:center;justify-content:space-between;margin:22px 12px 0}
+#track strong{font-size:22px;letter-spacing:-.6px}
+#trackLabel{font:14px monospace;color:#cfbbef}
+.player{margin:12px 10px 0}
+#mixer .metric{margin:17px 0 16px;justify-content:space-between;gap:6px}
+#mixer .metric b{font-size:clamp(20px,2vw,28px)}
+#mixer .choice{margin:16px 0 12px}
+#mixer .choice button[aria-pressed=true]{background:#d2baff;color:#211935}
+#bars{height:68px;background:repeating-linear-gradient(to top,#ffffff0c 0 1px,transparent 1px 33%);gap:2px}
+#shelf{width:90%;margin:0 auto 32px;gap:14px}
+@media(max-width:850px){
+#studio{grid-template-areas:"intro" "deck" "mix";grid-template-columns:minmax(0,1fr);max-width:530px;width:91%;gap:22px;margin:24px auto}
+#intro h1{font-size:clamp(35px,10.6vw,57px);margin:9px 0}
+#intro p{font-size:14px}
+#shelf{max-width:530px}
+#deck{padding:8px 8px 14px;border-radius:24px}
+#track{margin:16px 7px 0}
+#track strong{font-size:18px}
+.player{margin:8px 6px 0;gap:12px}
+#play{width:42px;height:42px}
+#clock{font-size:11px}
+#seek{min-width:0}
+}
+@media(max-width:460px){
+header{height:62px}
+.brand{font-size:17px;gap:5px}
+.brand svg{width:22px}
+header nav{gap:10px}
+header #import{font-size:12px;padding:9px 10px}
+#info{display:inline-flex}
+#mixer .metric{font-size:12px}
+#mixer .metric b{font-size:clamp(17px,5vw,22px)}
+}
   </style>
   <header>
     <div class="brand">
@@ -1977,9 +2033,37 @@
       ><button class="hot" id="import" data-i="load"></button>
     </nav>
   </header>
-  <main>
-    <section>
-      <canvas id="cover" width="1350" height="1350" role="img" aria-label="PromptDuet"></canvas>
+  <main id="studio">
+    <section id="intro">
+      <div class="kicker" id="source"></div>
+      <h1><span data-i="headline"></span> <em data-i="accent"></em></h1>
+      <p data-i="lede"></p>
+    </section>
+    <section id="deck">
+      <canvas id="cover" width="1350" height="1350" hidden></canvas>
+      <div id="machine">
+        <button class="platter" id="spin"><canvas id="vinyl" width="1200" height="1200" role="img"></canvas></button>
+        <svg viewBox="0 0 500 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="steel"><stop stop-color="#898494"/><stop offset=".32" stop-color="#fff"/><stop offset=".6" stop-color="#d6d1ed"/><stop offset="1" stop-color="#756b89"/></linearGradient>
+          </defs>
+          <g fill="#362b52" font-family="monospace" font-weight="bold" font-size="12">
+            <text x="22" y="31">PD / 01</text><text x="397" y="351">120 BPM</text>
+            <g transform="translate(430 301)"><circle r="22" fill="#504368"/><circle r="19" fill="#272236"/><circle r="15" fill="url(#steel)"/><path d="M0 0l-7 -13" stroke="#34264d" stroke-width="3"/></g>
+            <rect x="22" y="337" width="54" height="19" rx="6" fill="#30263e"/><circle id="lamp" cx="35" cy="346" r="5"/>
+            <path d="M47 346h20" stroke="#bcb4d0" stroke-width="3"/>
+          </g>
+          <g transform="translate(432 73)"><circle r="38" fill="#8975b6"/><circle r="35" fill="#292239"/><circle r="28" fill="url(#steel)"/><circle r="21" fill="#292239"/></g>
+          <g id="arm" stroke-linejoin="round">
+            <path d="M432 40V200L398 245" stroke="#261c36" stroke-width="14" fill="none"/>
+            <path d="M432 40V200L398 245" stroke="url(#steel)" stroke-width="9" fill="none"/>
+            <rect x="416" y="24" width="32" height="32" rx="6" fill="#262135"/>
+            <circle cx="432" cy="73" r="12" fill="url(#steel)"/>
+            <g transform="translate(401 241) rotate(37)"><rect x="-13" y="-11" width="26" height="44" rx="5" fill="#282039"/><rect x="-9" y="19" width="18" height="10" fill="#dbfb75"/></g>
+          </g>
+        </svg>
+      </div>
+      <div id="track"><strong id="trackTitle"></strong><span id="trackLabel"></span></div>
       <div class="player">
         <button id="play" class="hot"></button
         ><input type="range" id="seek" min="0" max="12" step=".01" value="0" /><time id="clock"
@@ -1987,19 +2071,7 @@
         >
       </div>
     </section>
-    <section>
-      <div class="row reviewRow">
-        <div class="kicker" id="source"></div>
-        <div class="reviews">
-          <button id="buddyOpen" data-i="buddyOpen"></button>
-          <button id="fmOpen" data-i="fmTitle"></button>
-          <button id="atlasOpen" data-i="atlasTitle"></button>
-          <button id="monthOpen" data-i="monthly"></button>
-          <button id="review" data-i="review"></button>
-        </div>
-      </div>
-      <h1 data-i="title"></h1>
-      <p data-i="lede"></p>
+    <section id="mixer">
       <button id="meet">
         <canvas id="teaser" width="156" height="156" aria-hidden="true"></canvas>
         <span data-i="meet"></span>
@@ -2030,6 +2102,13 @@
       </div>
     </section>
   </main>
+  <div class="reviews" id="shelf">
+    <button id="buddyOpen" data-i="buddyOpen"></button>
+    <button id="fmOpen" data-i="fmTitle"></button>
+    <button id="atlasOpen" data-i="atlasTitle"></button>
+    <button id="monthOpen" data-i="monthly"></button>
+    <button id="review" data-i="review"></button>
+  </div>
   <footer>
     <span id="note"></span>
     <button id="trendsOpen" data-i="trends"></button>
