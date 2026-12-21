@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.2.0 · Annual awards / 年度榜单
+
+- Rank your own months, two-hour slots and days. Pick an earned title, save an illustrated sleeve and invite a friend to name their bandmate.
+- 比较个人月份、两小时时段和单日提问量。从解锁的称号中挑一款保存为唱片封面，邀请朋友晒称号组乐队。
+
 ## 1.1.0 · Update preview / 增量预览
 
 - Review new prompts by two-hour slot, affected days and skipped duplicate IDs. Updating the same log preserves your period and duet partner.
