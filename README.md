@@ -6,6 +6,14 @@
 
 ![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
 
+### My annual awards · v1.2 source build
+
+Open **My annual awards** and pick a year. Which month took the stage? Compare your own prompt counts by month, two-hour slot or day. Ties share a rank (1, 1, 3). Missing months are omitted. Daily charts need daily totals.
+
+Choose an unlocked title to see why it fits. The ten designs include **Midnight DJ** and **Neon Headliner**. With fewer than 12 prompts you get a starter title. Save the 1080 × 1350 cover or copy a band invitation. Titles can hint at habits. Counts stay off the cover unless you opt in, and invitations omit counts and prompt text. Demo results are marked.
+
+![Annual awards and the fox record sleeve, demo](docs/annual-awards.png)
+
 ### Windows desktop
 
 Double-click `PromptDuet.exe` in the desktop package. The launcher opens the embedded studio in Edge or Chrome app mode with a separate profile. No server, account or runtime installation on a typical Windows 10/11 PC. The portable HTML remains available. [Desktop guide and local builds](docs/desktop.md).
@@ -121,6 +129,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.9 · Source build** | Spin your mix and explore six illustrated destinations. |
 | **v1.0 · Source build** | Windows app window, optional live checks and a remembered log. |
 | **v1.1 · Source build** | See what changed before applying a log update and keep the active mix. |
+| **v1.2 · Source build** | Explore personal annual charts and share illustrated music titles. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
