@@ -1,5 +1,6 @@
 const dict = {
   en: {
+    deltaTitle: 'New prompts · 2h slots',
     saveLog: 'Remember this file on device',
     resumeLog: 'Reopen saved log',
     eraseLog: 'Forget saved file',
@@ -214,6 +215,7 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    deltaTitle: '新增提问时段',
     saveLog: '在本机记住此文件',
     resumeLog: '重新打开上次日志',
     eraseLog: '忘记已保存的文件',
