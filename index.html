@@ -2728,6 +2728,39 @@
     #awardRoom #awardReason {
       color: #ede1fa;
     }
+    #awardActions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    #awardActions label {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #ddd2ed;
+    }
+    #awardDetails {
+      accent-color: var(--prize);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+    #awardActions button {
+      border: 1px solid var(--prize);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--prize);
+      background: transparent;
+    }
+    #awardActions #awardSave {
+      background: var(--prize);
+      color: #170e1a;
+    }
     @media (max-width: 730px) {
       #awardLayout {
         grid-template-columns: minmax(0, 1fr);
@@ -3303,6 +3336,10 @@
         <div id="awardCount"></div>
         <div id="awardChoices"></div>
         <p id="awardReason" role="status"></p>
+        <div id="awardActions">
+          <label><input type="checkbox" id="awardDetails" /><span id="awardConsent"></span></label>
+          <button id="awardSave"></button>
+        </div>
       </div>
     </div>
   </dialog>

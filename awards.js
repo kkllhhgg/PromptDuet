@@ -6,7 +6,10 @@ function installAwards() {
   let chart, titles, selected, tab
   function paint() {
     const title = titles[selected]
-    awardPoster(poster, title, chart.year, lang, months === sample)
+    const detail = el('awardDetails').checked
+      ? chart.total.toLocaleString('en-US') + tr(' prompts', ' 次提问')
+      : ''
+    awardPoster(poster, title, chart.year, lang, months === sample, detail)
     poster.setAttribute('aria-label', title.name + ' · ' + title.line)
     el('awardReason').textContent = title.reason
     room.style.setProperty('--prize', title.color)
@@ -64,6 +67,12 @@ function installAwards() {
     list.scrollTop = 0
   }
   function loadYear() {
+    el('awardConsent').textContent = tr(
+      'Show annual prompt count on poster',
+      '在海报上显示全年提问量',
+    )
+    el('awardSave').textContent = tr('Save PNG', '保存海报 PNG')
+    el('awardDetails').checked = false
     chart = YearCharts.build(months, days, year.value)
     titles = Honors.list(chart, lang)
     selected = 0
@@ -101,6 +110,8 @@ function installAwards() {
     room.scrollTop = 0
   }
   year.onchange = loadYear
+  el('awardDetails').onchange = paint
+  el('awardSave').onclick = () => saveCanvas(poster, 'awards.' + chart.year + '.png')
   el('awardClose').onclick = () => room.close()
   room.onclose = () => {
     if (room.open) return
