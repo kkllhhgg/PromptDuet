@@ -2599,6 +2599,163 @@
       color: #cec4e3;
       margin: 8px 0 0;
     }
+    #awardOpen {
+      color: #ffdda1;
+      background: linear-gradient(115deg, #422a36, #272038);
+      border: 1px solid #8d6750;
+      border-radius: 14px;
+      padding: 12px 18px;
+      gap: 12px;
+      width: 100%;
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    #awardOpen:before {
+      content: '✦';
+      font-size: 24px;
+      line-height: 1;
+      color: #ffda83;
+    }
+    #awardOpen:after {
+      content: '↗';
+      margin-left: auto;
+    }
+    #awardRoom {
+      width: 980px;
+      max-width: 96vw;
+      max-height: 94vh;
+      background: radial-gradient(ellipse at 10% 12%, #402757, transparent 65%), #181420;
+      padding: clamp(14px, 2.5vw, 30px);
+      border: 1px solid #6a527a;
+    }
+    #awardHead,
+    #awardTabs,
+    #awardChoices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #awardHead h2 {
+      margin: 0 auto 0 0;
+      letter-spacing: -0.6px;
+      font-size: clamp(18px, 3vw, 26px);
+    }
+    #awardClose {
+      font-size: 24px;
+      width: 34px;
+      height: 36px;
+    }
+    #awardLayout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+    #awardLayout > div {
+      min-width: 0;
+    }
+    #awardPoster {
+      border: none;
+      box-shadow: none;
+    }
+    #awardScope,
+    #awardCount {
+      color: var(--prize);
+      font-size: 14px;
+      font-weight: 650;
+    }
+    #awardTabs {
+      margin: 12px 0;
+      background: #100e16;
+      padding: 4px;
+      border-radius: 13px;
+    }
+    #awardTabs button {
+      flex: 1;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    #awardChoices button {
+      padding: 6px 12px;
+      border-radius: 22px;
+      border: 1px solid #625275;
+      font-size: 14px;
+    }
+    #awardRoom button[aria-pressed='true'] {
+      background: var(--prize);
+      color: #1b1121;
+      border-color: transparent;
+    }
+    #awardRows {
+      max-height: 215px;
+      overflow: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0 5px 0 0;
+      font-size: 14px;
+      scrollbar-width: thin;
+      overscroll-behavior: contain;
+    }
+    #awardRows li {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 13px;
+      margin-bottom: 5px;
+      background: linear-gradient(90deg, #a981ed33 var(--amount), #ffffff05 var(--amount));
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    #awardRows .gold {
+      color: #ffe6ad;
+      background: #503842;
+    }
+    #awardRows b {
+      font: 700 14px monospace;
+      color: var(--prize);
+    }
+    #awardRoom p {
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 8px 0 12px;
+    }
+    #awardChoices {
+      margin: 9px 0;
+    }
+    #awardRoom #awardReason {
+      color: #ede1fa;
+    }
+    @media (max-width: 730px) {
+      #awardLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+        margin-top: 12px;
+      }
+      #awardPoster {
+        width: min(78%, 290px);
+        margin: auto;
+      }
+      #awardRoom {
+        width: 460px;
+      }
+      #awardYear {
+        font-size: 13px;
+        padding: 5px;
+      }
+      #awardHead {
+        gap: 3px;
+      }
+      #awardRows {
+        max-height: 160px;
+      }
+      #awardRows li {
+        grid-template-columns: 40px 1fr auto;
+        padding: 7px 8px;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -2695,6 +2852,7 @@
       </div>
     </section>
     <section id="mixer">
+      <button id="awardOpen" data-i="awards"></button>
       <button id="meet">
         <canvas id="teaser" width="156" height="156" aria-hidden="true"></canvas>
         <span data-i="meet"></span>
@@ -3123,6 +3281,31 @@
       </div>
     </div>
   </dialog>
+  <dialog id="awardRoom" aria-labelledby="awardHeading">
+    <div id="awardHead">
+      <h2 id="awardHeading" data-i="awards"></h2>
+      <select id="awardYear"></select
+      ><button id="awardClose">×</button>
+    </div>
+    <div id="awardLayout">
+      <div id="awardArt">
+        <canvas id="awardPoster" width="1080" height="1350" role="img"></canvas>
+      </div>
+      <div>
+        <div id="awardScope"></div>
+        <div id="awardTabs">
+          <button data-chart="month" data-i="monthRank"></button
+          ><button data-chart="hour" data-i="hourRank"></button
+          ><button data-chart="day" data-i="dayRank"></button>
+        </div>
+        <ol id="awardRows" tabindex="0"></ol>
+        <p data-i="rankHelp"></p>
+        <div id="awardCount"></div>
+        <div id="awardChoices"></div>
+        <p id="awardReason" role="status"></p>
+      </div>
+    </div>
+  </dialog>
   <dialog id="yearDialog" aria-labelledby="yearTitle">
     <button class="close" id="yearClose">×</button>
     <div class="row">
@@ -3191,5 +3374,9 @@
   <script src="buddy.js"></script>
   <script src="echo.js"></script>
   <script src="dock.js"></script>
+  <script src="charts.js"></script>
+  <script src="honors.js"></script>
+  <script src="awardart.js"></script>
+  <script src="awards.js"></script>
   <script src="app.js"></script>
 </html>
