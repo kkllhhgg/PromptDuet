@@ -1,6 +1,40 @@
 const test = require('node:test'),
   assert = require('node:assert/strict')
 const charts = require('../charts.js')
+const honors = require('../honors.js')
+test('short and tied histories never invent a single peak', () => {
+  const titles = (counts) =>
+    honors.list(charts.build(new Map([['2026-01', counts]]), new Map(), '2026'), 'zh')
+  assert.deepEqual(
+    titles(bins(11)).map((x) => x.id),
+    [9],
+  )
+  assert.equal(titles(bins(6, 6))[0].id, 4)
+  for (let i = 0; i < 12; i++) {
+    const values = Array(12).fill(0)
+    values[i] = 12
+    assert.equal(titles(values)[0].id, Math.floor(i / 3))
+  }
+})
+test('special titles require observed coverage and inclusive thresholds', () => {
+  const months = new Map(
+    Array.from({ length: 12 }, (_, i) => [
+      '2026-' + String(i + 1).padStart(2, '0'),
+      i ? bins(2) : [11, ...Array(11).fill(1)],
+    ]),
+  )
+  const days = new Map([
+    ['2026-01-01', 11],
+    ['2026-01-02', 11],
+    ...[...months.keys()].slice(1).map((m) => [m + '-01', 2]),
+  ])
+  const chart = charts.build(months, days, '2026')
+  for (const lang of ['en', 'zh'])
+    assert.deepEqual(
+      honors.list(chart, lang).map((x) => x.id),
+      [0, 7, 5, 6, 8],
+    )
+})
 const bins = (a, b = 0) => [a, b, ...Array(10).fill(0)]
 const data = new Map([
   ['2026-12', bins(3)],
