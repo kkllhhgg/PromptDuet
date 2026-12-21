@@ -22,7 +22,13 @@ const Logbook = ((duet) => {
     for (const line of tail.split('\n')) if (line.trim()) lib.ingestLine(line)
     if (!lib.months.size) throw Error('empty')
     const total = duet.sum(duet.aggregate(lib.months))
+    const prior = base?.lib
+    const previous = duet.aggregate(prior?.months ?? new Map())
+    const slots = duet.aggregate(lib.months).map((n, i) => n - previous[i])
+    const changedDays = [...lib.days].filter(([day, n]) => n > (prior?.days.get(day) ?? 0))
+    const duplicates = lib.summary().duplicates - (prior?.summary().duplicates ?? 0)
     return {
+      delta: { slots, days: changedDays.length, duplicates },
       lib,
       zone,
       total,
