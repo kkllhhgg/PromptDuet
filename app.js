@@ -1,5 +1,10 @@
 const dict = {
   en: {
+    awards: 'My annual awards',
+    monthRank: 'Months',
+    hourRank: 'Hours',
+    dayRank: 'Days',
+    rankHelp: 'Personal rankings by prompt count. Only recorded activity appears. = marks a tie.',
     deltaTitle: 'New prompts · 2h slots',
     saveLog: 'Remember this file on device',
     resumeLog: 'Reopen saved log',
@@ -215,6 +220,11 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    awards: '我的年度榜单',
+    monthRank: '月份榜',
+    hourRank: '时段榜',
+    dayRank: '单日榜',
+    rankHelp: '按个人提问量排名，仅统计有记录的时段。= 表示并列。',
     deltaTitle: '新增提问时段',
     saveLog: '在本机记住此文件',
     resumeLog: '重新打开上次日志',
@@ -461,6 +471,8 @@ function localize() {
     ['seek', 'seek'],
     ['close', 'close'],
     ['yearClose', 'close'],
+    ['awardClose', 'close'],
+    ['awardYear', 'yearTitle'],
     ['libraryClose', 'close'],
     ['monthClose', 'close'],
     ['atlasClose', 'close'],
@@ -850,6 +862,7 @@ function showReport() {
   paintYear(el('poster'), Duet.yearly(months, el('year').value), lang, months === sample)
 }
 installViewer()
+installAwards()
 const updateLogBadge = installLibrary()
 installMonthView()
 installTrends()
