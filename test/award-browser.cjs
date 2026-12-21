@@ -1,6 +1,17 @@
 const assert = require('node:assert/strict')
 module.exports = async (p) => {
   const click = (id) => p.click('#' + id)
+  await p.evaluate(() => {
+    Object.defineProperties(navigator, {
+      canShare: { configurable: true, value: () => true },
+      share: {
+        configurable: true,
+        value: async ({ files, text }) => {
+          window.awardPayload = [files[0].type, text, files[0].size]
+        },
+      },
+    })
+  })
   await click('awardOpen')
   assert.equal(await p.locator('#awardRows li').count(), 12)
   assert.match(await p.textContent('#awardScope'), /5,882/)
@@ -12,6 +23,29 @@ module.exports = async (p) => {
   const reason = await p.textContent('#awardReason')
   await p.locator('#awardChoices button').nth(1).click()
   assert.notEqual(await p.textContent('#awardReason'), reason)
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }),
+  )
+  await click('awardCopy')
+  const invite = await p.inputValue('#awardFallback')
+  assert.match(invite, /Demo.*2026/)
+  assert.ok(invite.includes(await p.locator('#awardChoices button').nth(1).textContent()))
+  assert.doesNotMatch(invite, /5,?882|PD1/)
+  await p.evaluate(() => delete navigator.clipboard)
+  await click('awardSend')
+  await p.waitForFunction(() => window.awardPayload)
+  const [type, text, size] = await p.evaluate(() => {
+    delete navigator.canShare
+    delete navigator.share
+    const payload = window.awardPayload
+    delete window.awardPayload
+    return payload
+  })
+  assert.equal(type, 'image/png')
+  assert.equal(text, invite)
+  assert.ok(size > 10000)
+  await p.locator('#awardChoices button').first().click()
+  assert.equal(await p.inputValue('#awardFallback'), '')
   const preview = () => p.locator('#awardPoster').evaluate((n) => n.toDataURL())
   const initial = await preview()
   const done = p.waitForEvent('download')
