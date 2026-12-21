@@ -231,7 +231,7 @@ function installLibrary() {
       }
       const { months: rows, days } = log.lib
       if (handle) log.handle = handle
-      pending = { months: rows, days, log, source }
+      pending = { months: rows, days, log, source, update }
       preview.textContent = t('logAdded') + ' +' + log.added + '\n' + describe(rows)
       restore.textContent = t(base ? 'logApply' : 'logNew')
       restore.hidden = false
@@ -272,7 +272,7 @@ function installLibrary() {
       if (data.source !== months) return
       checkpoints.set(data.months, data.log)
       const resume = watcher.active() && data.log.handle && data.log.handle === observed?.handle
-      openLibrary(data.months, { ...data.log.lib.summary(), emptyFiles: 0 }, data.days)
+      openLibrary(data.months, { ...data.log.lib.summary(), emptyFiles: 0 }, data.days, data.update)
       if (resume) {
         toggle.checked = true
         toggle.onchange()

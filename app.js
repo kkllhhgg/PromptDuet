@@ -819,13 +819,15 @@ el('files').onchange = async (event) => {
   dialog.close()
   openLibrary(lib.months, summary, lib.days)
 }
-function openLibrary(data, summary = null, daily = new Map()) {
+function openLibrary(data, summary = null, daily = new Map(), keepMix = false) {
   months = data
   days = daily
   stats = summary
-  key = ''
-  mode = 'solo'
-  friend = partner
+  if (!keepMix) {
+    key = ''
+    mode = 'solo'
+    friend = partner
+  }
   localize()
 }
 function download(href, name) {
