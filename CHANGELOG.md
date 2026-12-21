@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.1.0 · Update preview / 增量预览
+
+- Review new prompts by two-hour slot, affected days and skipped duplicate IDs. Updating the same log preserves your period and duet partner.
+- 查看新增提问在各时段的分布、涉及天数和跳过的重复 ID 数量。更新同一日志时保留所选周期和合奏搭档。
+
 ## 1.0.0 · Windows player / Windows 桌面版
 
 - Open the embedded studio from one Windows executable. Link a local JSONL file to review new prompts, enable optional update checks and remember a source across launches.

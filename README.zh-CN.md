@@ -120,6 +120,7 @@
 | **v0.8 · 源码版** | 预览并导入指定 JSONL 日志的当月新增提问。 |
 | **v0.9 · 源码版** | 点击唱片试听，从插画入口探索更多玩法。 |
 | **v1.0 · 源码版** | Windows 桌面窗口、日志更新提醒与跨会话文件关联。 |
+| **v1.1 · 源码版** | 预览新增时段和重复记录，更新时保留当前合奏。 |
 
 后续计划会根据反馈调整。欢迎[告诉我们什么功能会让你再回来](https://github.com/kkllhhgg/PromptDuet/issues)，请勿附上私人记录。可以用 Star 收藏项目，或选择 **Watch → Custom → Releases** 订阅[新版本](https://github.com/kkllhhgg/PromptDuet/releases)。
 
