@@ -110,12 +110,38 @@ function installLibrary() {
   let pending,
     version = 0
   function reset() {
+    el('delta').hidden = true
+    el('deltaBars').replaceChildren()
+    el('deltaBars').removeAttribute('aria-label')
+    el('deltaPeak').textContent = el('deltaDetail').textContent = ''
     version++
     pending = null
     input.value = ''
     restore.hidden = true
     restore.textContent = t('libraryRestore')
     preview.textContent = ''
+  }
+  function showDelta({ slots, days, duplicates }) {
+    const max = Math.max(...slots)
+    const hour = (i) => String(i * 2).padStart(2, '0') + ':00'
+    const times = slots.map((n, i) => hour(i) + '–' + hour(i + 1) + ' +' + n)
+    const bars = el('deltaBars')
+    bars.setAttribute('aria-label', times.join(', '))
+    bars.replaceChildren(
+      ...slots.map((n, i) => {
+        const bar = document.createElement('i')
+        bar.title = times[i]
+        bar.classList.toggle('empty', !n)
+        bar.style.height = (100 * n) / (max || 1) + '%'
+        return bar
+      }),
+    )
+    el('deltaPeak').textContent = max ? times[slots.indexOf(max)] : ''
+    el('deltaDetail').textContent =
+      lang === 'zh'
+        ? '涉及 ' + days + ' 天 · 已跳过重复 ID ' + duplicates + ' 条'
+        : 'Days affected · ' + days + '   /   Duplicate IDs skipped · ' + duplicates
+    el('delta').hidden = false
   }
   function describe(rows) {
     const keys = [...rows.keys()].sort()
@@ -234,6 +260,7 @@ function installLibrary() {
       pending = { months: rows, days, log, source, update }
       preview.textContent = t('logAdded') + ' +' + log.added + '\n' + describe(rows)
       restore.textContent = t(base ? 'logApply' : 'logNew')
+      if (base) showDelta(log.delta)
       restore.hidden = false
       restore.scrollIntoView({ block: 'nearest' })
     } catch (err) {

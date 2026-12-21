@@ -120,6 +120,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.8 · Source build** | Preview same-month additions to a selected JSONL log. |
 | **v0.9 · Source build** | Spin your mix and explore six illustrated destinations. |
 | **v1.0 · Source build** | Windows app window, optional live checks and a remembered log. |
+| **v1.1 · Source build** | See what changed before applying a log update and keep the active mix. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
