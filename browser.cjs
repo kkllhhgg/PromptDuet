@@ -336,6 +336,7 @@ async function inspect() {
     )
     assert.equal(await p.innerText('#total'), '4')
     await p.keyboard.press('Escape')
+    await require('./test/deepseek-browser.cjs')(p)
     assert.deepEqual(errors, [])
     console.log(
       'PASS offline Chrome playback, downloads, locales, mobile, share, comparison, synthetic import',

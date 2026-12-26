@@ -173,6 +173,7 @@
 | 来源 | 识别的记录 | 局限 |
 |---|---|---|
 | ChatGPT | 含 mapping 和 current_node 的 JSON，按 create_time 统计用户消息 | 只沿当前分支回溯 |
+| DeepSeek | 含会话 ID 与消息树的 `conversations.json` 或其 ZIP 压缩包 | 按 inserted_at 统计所有分支中含非空 REQUEST 文本的节点，每节点一次。忽略回答、思考内容和附件。已用合成样例测试。 |
 | Claude | chat_messages 中 sender 为 human 且有 created_at 的记录 | 不推断分支 |
 | Codex | JSONL 的 event_msg 中 payload.type 为 user_message 的记录 | 不重复统计 response_item |
 | Claude Code | JSONL 的 user 文本事件 | 跳过带有工具结果、旁支、压缩摘要或元数据标记的记录 |
