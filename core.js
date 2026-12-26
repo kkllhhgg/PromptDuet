@@ -54,6 +54,36 @@ const Duet = (() => {
         return
       }
       if (r.mapping && typeof r.mapping === 'object') {
+        // DeepSeek exports a tree without a selected leaf. IDs restart in each chat.
+        if (
+          !Object.hasOwn(r, 'current_node') &&
+          !Array.isArray(r.mapping) &&
+          typeof r.id === 'string' &&
+          r.id.trim()
+        ) {
+          let recognized = false
+          for (const [node, item] of Object.entries(r.mapping)) {
+            const msg = item?.message
+            if (!Array.isArray(msg?.fragments)) continue
+            recognized = true
+            const requests = msg.fragments.filter(
+              (f) => f?.type === 'REQUEST' && typeof f.content === 'string' && f.content.trim(),
+            )
+            if (!requests.length) continue
+            const stamp = msg.inserted_at
+            if (typeof stamp !== 'string' || !/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/.test(stamp)) {
+              skipped++
+              continue
+            }
+            add(
+              'deepseek',
+              JSON.stringify([r.id, node]),
+              stamp,
+              onPrompt ? { content: requests.map((f) => f.content) } : null,
+            )
+          }
+          if (recognized) return
+        }
         // Only count the visible branch when current_node is present.
         const nodes = r.mapping,
           visited = new Set()
@@ -120,7 +150,12 @@ const Duet = (() => {
     }
     function ingestLine(line) {
       const event = JSON.parse(line)
-      if (!event || typeof event !== 'object' || Array.isArray(event) || typeof event.type !== 'string')
+      if (
+        !event ||
+        typeof event !== 'object' ||
+        Array.isArray(event) ||
+        typeof event.type !== 'string'
+      )
         throw Error('event')
       record(event)
     }
@@ -129,11 +164,16 @@ const Duet = (() => {
   const sum = (a) => a.reduce((n, x) => n + x, 0)
   function aggregate(months, prefix = '') {
     const counts = Array(12).fill(0)
-    for (const [key, row] of months) if (key.startsWith(prefix)) row.forEach((v, i) => (counts[i] += v))
+    for (const [key, row] of months)
+      if (key.startsWith(prefix)) row.forEach((v, i) => (counts[i] += v))
     return counts
   }
   function quantize(counts) {
-    if (counts.length !== 12 || !sum(counts) || counts.some((x) => !Number.isSafeInteger(x) || x < 0))
+    if (
+      counts.length !== 12 ||
+      !sum(counts) ||
+      counts.some((x) => !Number.isSafeInteger(x) || x < 0)
+    )
       throw Error('empty')
     const peak = Math.max(...counts)
     return counts.map((x) => Math.round((x * 15) / peak))
