@@ -7,6 +7,7 @@ module.exports = async (p) => {
   await p.locator('#pressRoom').screenshot({ path: 'artifacts/draw-en.png' })
   await click('pressClear')
   assert.ok(await p.isDisabled('#pressPlay'))
+  assert.equal(await p.locator('#pressExports button:disabled').count(), 3)
   const r = await pad.boundingBox()
   await p.mouse.move(r.x + 2, r.y + 5)
   await p.mouse.down()
@@ -17,6 +18,30 @@ module.exports = async (p) => {
   await p.waitForFunction(() => !document.querySelector('#pressAudio').paused)
   await pad.locator('input').last().press('ArrowUp')
   assert.ok(await p.locator('#pressAudio').evaluate((a) => a.paused))
+  for (const [id, ext] of [
+    ['pressPNG', 'png'],
+    ['pressWAV', 'wav'],
+  ]) {
+    const pending = p.waitForEvent('download')
+    await click(id)
+    const file = await pending
+    assert.equal(file.suggestedFilename(), 'PromptDuet.draw.' + ext)
+    const dest = 'artifacts/draw.' + ext
+    await file.saveAs(dest)
+    const bytes = require('node:fs').readFileSync(dest)
+    if (ext === 'png')
+      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1350, 1350])
+    else assert.equal(bytes.toString('ascii', 0, 4), 'RIFF')
+  }
+  await click('pressPair')
+  const core = require('../core.js')
+  assert.deepEqual(
+    core.decode(await p.inputValue('#pressCode')),
+    core.quantize(await pad.locator('input').evaluateAll((xs) => xs.map((x) => Number(x.value)))),
+  )
+  await click('pressClear')
+  assert.equal(await p.inputValue('#pressCode'), '')
+  await p.locator('#pressStyles button').first().click()
   await click('pressClose')
   assert.equal(await p.innerText('#total'), total)
   await click('lang')

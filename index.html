@@ -3221,6 +3221,32 @@
       font: 13px monospace;
       margin: 8px 0 18px;
     }
+    #pressExports {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #pressExports button {
+      flex: auto;
+      border: 1px solid #66567e;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #241e39;
+      padding: 9px 6px;
+    }
+    #pressCode {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      font: 16px monospace;
+      background: #120e22;
+      color: var(--lime);
+      border-radius: 10px;
+    }
+    #pressRoom #pressNote {
+      font-size: 13px;
+      color: #e4dbff;
+    }
     #pressTools #pressPlay {
       color: #151429;
       background: var(--lime);
@@ -3822,6 +3848,13 @@
           <button id="pressPlay"></button><button id="pressClear" data-i="pressClear"></button>
         </div>
         <p data-i="pressPrivacy"></p>
+        <div id="pressExports">
+          <button id="pressPNG" data-i="png"></button>
+          <button id="pressWAV" data-i="wav"></button>
+          <button id="pressPair" data-i="drawPair"></button>
+        </div>
+        <p id="pressNote" role="status" hidden></p>
+        <input id="pressCode" readonly hidden />
       </div>
     </div>
     <canvas id="pressArt" width="1350" height="1350" hidden></canvas>
