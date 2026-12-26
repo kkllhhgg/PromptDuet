@@ -1,10 +1,14 @@
 # PromptDuet
 
-**如果你和 AI 聊天的节奏变成乐队成员，你会是谁？** 揭晓自己的角色，用朋友的角色名做一张双人巡演海报。还能听 12 秒合奏、播放年度音乐故事。一个 HTML 文件就能离线体验。
+[![PromptDuet · 把 AI 对话变成唱片，点击进入 12 秒试听](docs/sleeve.png)](https://kkllhhgg.github.io/PromptDuet/)
+
+**[▶ 进入在线工作室](https://kkllhhgg.github.io/PromptDuet/)** · [测测 AI 人格](https://kkllhhgg.github.io/PromptDuet/#persona) · [挑战两真一假](https://kkllhhgg.github.io/PromptDuet/#challenge) · [年度榜单](https://kkllhhgg.github.io/PromptDuet/#awards)
+
+**你和 AI 聊天的节奏，听起来是什么样？** 唱片上的每一秒对应一天中的两个小时。点一下唱片试听，再导入自己的对话记录，听听你的版本。无需注册，文件只在浏览器本地处理。
 
 [**下载 Windows 客户端 (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**下载离线网页版 (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [English](README.md) · [试听示例](docs/duet.wav) · [参与贡献](CONTRIBUTING.md)
 
-![使用演示数据的互动唱片机和六个插画入口](docs/studio9-zh.png)
+喜欢这张唱片，可以点 Star 收藏工作室。想收到新版提醒，选择 **Watch → Custom → Releases**。
 
 ### 哪句话是假的？· v1.3
 
@@ -19,7 +23,7 @@
 
 </details>
 
-打开 `PromptDuet.exe` 或 `PromptDuet.html`，点击「两真一假 · 好友挑战」，选择至少有 12 条提问记录的年份。复制题面或把题面图发给朋友，等对方回复再揭晓并保存答案图。题目仅依据已有记录，缺失数据可能改变答案。线索可能透露作息，请先预览再分享。
+打开[两真一假 · 好友挑战](https://kkllhhgg.github.io/PromptDuet/#challenge)，选择至少有 12 条提问记录的年份。复制题面或把题面图发给朋友，等对方回复再揭晓并保存答案图。题目仅依据已有记录，缺失数据可能改变答案。线索可能透露作息，请先预览再分享。
 
 ### 我的年度榜单 · v1.2
 
@@ -43,7 +47,7 @@
 
 ![桌面伙伴舞台](docs/buddy-zh.png)
 
-打开源码中的 `index.html` 或离线单文件，选择统计周期，点「桌面伙伴」。乐手由该周期的提问时段决定，换周期后重新打开即可切换。点「桌面小窗」优先尝试画中画，其次使用普通弹窗。请保持工作区页面打开。浏览器拦截小窗时仍能在工作区内互动。
+打开在线或离线工作室，选择统计周期，点「桌面伙伴」。乐手由该周期的提问时段决定，换周期后重新打开即可切换。点「桌面小窗」优先尝试画中画，其次使用普通弹窗。请保持工作区页面打开。浏览器拦截小窗时仍能在工作区内互动。
 
 点乐手计入今天的陪伴。「每日回声」会依次亮起四个音符，在数字键盘上按顺序回应，每个本地自然日可获得一颗星。默认关闭音效。安静模式暂停待机动作并静音。八位乐手共享进度，演示模式也计入。累计互动 1、3、7、14、30 天会改变舞台，休息几天不会掉级。
 
@@ -53,7 +57,7 @@
 
 ![霓虹狐唱片演示](docs/fm.svg)
 
-打开源码目录中的 `index.html`，导入自己的记录，选好统计周期，再点「GitHub 主页卡片」。挑选封套，保存 **PromptDuet.fm.svg**。将图片与个人主页 README.md 放在同一目录，点「复制 Markdown」并粘贴到 README。复制前可以先点「抽一位乐手来合奏」添加组队邀请。访客点击卡片即可查看找搭档的玩法。
+导入自己的记录，选好统计周期，再点「GitHub 主页卡片」。挑选封套，保存 **PromptDuet.fm.svg**。将图片与个人主页 README.md 放在同一目录，点「复制 Markdown」并粘贴到 README。复制前可以先点「抽一位乐手来合奏」添加组队邀请。访客点击卡片即可查看找搭档的玩法。
 
 支持 SVG 动画时唱片会旋转。波形仅作装饰，作息横条默认关闭。[了解本地刷新和隐私设置](docs/profile.md)。
 
@@ -107,7 +111,7 @@
 
 ![模拟数据中的人工智能主题及其关联星图](docs/galaxy.png)
 
-在源码目录运行 `node build.cjs`，打开 `dist/PromptDuet.html`。点「知识宇宙」先体验一整年的模拟数据。拖动或用方向键旋转，选一颗星查看哪些主题常在同一条提问中出现。点「回放」按有记录的月份逐月累加。
+点「知识宇宙」先体验一整年的模拟数据。拖动或用方向键旋转，选一颗星查看哪些主题常在同一条提问中出现。点「回放」按有记录的月份逐月累加。
 
 点「选择对话文件并分析…」单独导入对话。星图在本机用中英文关键词匹配 24 个主题。每条提问对同一主题、同一对主题各计一次，多义词可能误匹配。工作区的统计文件无法还原星图。关闭窗口后清空星图数据。
 
@@ -146,8 +150,9 @@
 | **v1.1 · 已上线** | 预览新增时段和重复记录，更新时保留当前合奏。 |
 | **v1.2 · 已上线** | 查看个人年度榜单，分享乐手称号与唱片封面。 |
 | **v1.3 · 已上线** | 用自己的 AI 提问习惯出一道两真一假挑战题。 |
+| **v1.4 · 网页版已上线** | 直接在线试听，用链接邀请朋友体验指定玩法。 |
 
-后续计划会根据反馈调整。欢迎[告诉我们什么功能会让你再回来](https://github.com/kkllhhgg/PromptDuet/issues)，请勿附上私人记录。可以用 Star 收藏项目，或选择 **Watch → Custom → Releases** 订阅[新版本](https://github.com/kkllhhgg/PromptDuet/releases)。
+后续计划会根据反馈调整。欢迎[告诉我们什么功能会让你再回来](https://github.com/kkllhhgg/PromptDuet/issues)，请勿附上私人记录。
 
 ## 制作 12 秒合奏
 
