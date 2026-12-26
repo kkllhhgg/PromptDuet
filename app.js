@@ -1,5 +1,9 @@
 const dict = {
   en: {
+    drawMix: 'Draw a record · No files needed',
+    pressTitle: 'Draw your day',
+    pressClear: 'Clear',
+    pressPrivacy: 'A hand-drawn mix stays separate from your stats and awards.',
     awards: 'My annual awards',
     bluff: 'Two truths, one lie',
     monthRank: 'Months',
@@ -224,6 +228,10 @@ const dict = {
     reset: 'Clear imported data ↺',
   },
   zh: {
+    drawMix: '没有导出文件？手绘一张唱片',
+    pressTitle: '画出你的 24 小时',
+    pressClear: '清空',
+    pressPrivacy: '手绘唱片独立试听，不计入真实统计或年度榜单。',
     awards: '我的年度榜单',
     bluff: '两真一假 · 好友挑战',
     monthRank: '月份榜',
@@ -873,6 +881,7 @@ function showReport() {
 installViewer()
 installAwards()
 installBluff()
+installPress()
 const updateLogBadge = installLibrary()
 installMonthView()
 installTrends()
@@ -899,6 +908,7 @@ localize()
 // Only public, fixed demo destinations. Never interpret an invite as data or a selector.
 const entry = new Map([
   ['#challenge', 'bluffOpen'],
+  ['#draw', 'pressOpen'],
   ['#persona', 'meet'],
   ['#awards', 'awardOpen'],
 ]).get(location.hash)

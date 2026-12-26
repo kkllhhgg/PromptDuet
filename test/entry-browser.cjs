@@ -3,6 +3,7 @@ module.exports = async (p) => {
   const base = p.url().split('#')[0]
   for (const [hash, room] of [
     ['challenge', 'bluffRoom'],
+    ['draw', 'pressRoom'],
     ['persona', 'passRoom'],
     ['awards', 'awardRoom'],
     ['import', null],
