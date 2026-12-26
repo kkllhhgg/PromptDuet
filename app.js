@@ -1,6 +1,7 @@
 const dict = {
   en: {
     awards: 'My annual awards',
+    bluff: 'Two truths, one lie',
     monthRank: 'Months',
     hourRank: 'Hours',
     dayRank: 'Days',
@@ -221,6 +222,7 @@ const dict = {
   },
   zh: {
     awards: '我的年度榜单',
+    bluff: '两真一假 · 好友挑战',
     monthRank: '月份榜',
     hourRank: '时段榜',
     dayRank: '单日榜',
@@ -863,6 +865,7 @@ function showReport() {
 }
 installViewer()
 installAwards()
+installBluff()
 const updateLogBadge = installLibrary()
 installMonthView()
 installTrends()
