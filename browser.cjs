@@ -23,6 +23,7 @@ async function inspect() {
     await p.screenshot({ path: 'artifacts/studio.png', fullPage: true })
     await require('./test/desk-browser.cjs')(p)
     await require('./test/entry-browser.cjs')(p)
+    await require('./test/press-browser.cjs')(p)
     await require('./test/award-browser.cjs')(p)
     await require('./test/bluff-browser.cjs')(p)
     await require('./test/pass-browser.cjs')(p)

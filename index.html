@@ -3067,6 +3067,199 @@
         font-size: clamp(26px, 9vw, 45px);
       }
     }
+    #pressOpen {
+      margin: 16px 0 0;
+      width: 100%;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(108deg, #decfff, #ad93ff);
+      color: #221736;
+      font-size: 15px;
+    }
+    #pressOpen:before {
+      content: '✎';
+      font-size: 22px;
+      line-height: 1;
+    }
+    #pressOpen:after {
+      content: '↗';
+    }
+    #pressOpen:hover {
+      filter: brightness(1.1);
+    }
+    #pressRoom {
+      width: 960px;
+      max-width: 96vw;
+      max-height: 94dvh;
+      padding: clamp(14px, 3.2vw, 36px);
+      background: radial-gradient(ellipse at 8% 20%, #483778, transparent 66%), #171423;
+      color: #fff8ed;
+      border: 1px solid #746296;
+      border-radius: 26px;
+    }
+    #pressRoom h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      letter-spacing: -1px;
+    }
+    #pressLayout {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      align-items: center;
+      gap: 32px;
+      margin: 24px 0 12px;
+    }
+    #pressSleeve {
+      background:
+        repeating-radial-gradient(ellipse at bottom right, #ffffff16 0 1px, transparent 1px 12px),
+        linear-gradient(130deg, #e5d6ff, #9570f3);
+      border-radius: 21px;
+      padding: 5%;
+      box-shadow: 0 10px 0 #675194;
+      color: #201538;
+    }
+    #pressDisc {
+      display: block;
+      border-radius: 50%;
+      width: 94%;
+      margin: 6% auto;
+      box-shadow: 0 8px 14px #26174970;
+    }
+    #pressSleeve .row {
+      font: 700 14px monospace;
+    }
+    #pressName {
+      font: bold 22px system-ui;
+    }
+    #pressRoom.rolling #pressDisc {
+      animation: turnDisc 12s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pressRoom.rolling #pressDisc {
+        animation: none;
+      }
+    }
+    #pressStyles,
+    #pressTools {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    #pressStyles button,
+    #pressTools button,
+    #pressClose {
+      border-radius: 14px;
+      background: #342c48;
+      padding: 10px 12px;
+      color: #f1e6ff;
+      flex: auto;
+      font-size: 14px;
+    }
+    #pressClose {
+      flex: none;
+    }
+    #pressStyles button[aria-pressed='true'] {
+      background: #ceafff;
+      color: #221635;
+    }
+    #pressRoom button:hover {
+      filter: brightness(1.17);
+    }
+    #pressPad {
+      display: flex;
+      gap: 5px;
+      height: clamp(120px, 21vh, 195px);
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+    }
+    #pressPad div {
+      position: relative;
+      flex: 1;
+      background: #ffffff0e;
+      border-radius: 9px;
+    }
+    #pressPad div:before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: var(--level);
+      min-height: 4px;
+      border-radius: 9px;
+      background: linear-gradient(#dac4ff, #7f64c9);
+    }
+    #pressPad div:nth-child(n + 4):before {
+      background: linear-gradient(#ffdd98, #f3887b);
+    }
+    #pressPad div:nth-child(n + 7):before {
+      background: linear-gradient(#a6ffdd, #469db4);
+    }
+    #pressPad div:nth-child(n + 10):before {
+      background: linear-gradient(#ffbdd7, #ea6499);
+    }
+    #pressPad input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #pressPad div:focus-within,
+    #pressPad div.on {
+      outline: 2px solid var(--lime);
+    }
+    #pressRoom p {
+      font-size: 14px;
+      color: #d6c8e8;
+      margin: 14px 0;
+    }
+    #pressTimes {
+      color: #c6b4de;
+      font: 13px monospace;
+      margin: 8px 0 18px;
+    }
+    #pressTools #pressPlay {
+      color: #151429;
+      background: var(--lime);
+      font-size: 16px;
+    }
+    @media (max-width: 700px) {
+      #pressLayout {
+        grid-template-columns: 100%;
+        gap: 21px;
+        margin-top: 12px;
+      }
+      #pressSleeve {
+        width: min(65%, 26vh);
+        margin: auto;
+        padding: 10px;
+      }
+      #pressSleeve .row {
+        font-size: 10px;
+      }
+      #pressName {
+        font-size: 14px;
+      }
+      #pressDisc {
+        width: 81%;
+        margin: 3% auto;
+      }
+      #pressStyles button,
+      #pressTools button {
+        font-size: 12px;
+        padding: 9px 6px;
+      }
+      #pressPad {
+        height: 120px;
+      }
+      #pressRoom p {
+        font-size: 13px;
+        margin: 10px 0;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -3162,6 +3355,7 @@
           >0:00 / 0:12</time
         >
       </div>
+      <button id="pressOpen" data-i="drawMix"></button>
       <div id="studioCredit">
         <span class="private" data-i="localOnly"></span>
         <span class="liked" data-i="likeMix"></span>
@@ -3606,6 +3800,33 @@
       </div>
     </div>
   </dialog>
+  <dialog id="pressRoom" aria-labelledby="pressTitle">
+    <div class="row">
+      <h2 id="pressTitle" data-i="pressTitle"></h2>
+      <button id="pressClose">×</button>
+    </div>
+    <div id="pressLayout">
+      <div id="pressSleeve">
+        <div class="row"><span>PromptDuet</span><span>PD / 02</span></div>
+        <canvas id="pressDisc" width="1200" height="1200" aria-hidden="true"></canvas>
+        <div class="row"><strong id="pressName"></strong><span>12 SEC ✦</span></div>
+      </div>
+      <div>
+        <div id="pressStyles"></div>
+        <p id="pressHint" role="status"></p>
+        <div id="pressPad"></div>
+        <div id="pressTimes" class="row">
+          <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+        </div>
+        <div id="pressTools">
+          <button id="pressPlay"></button><button id="pressClear" data-i="pressClear"></button>
+        </div>
+        <p data-i="pressPrivacy"></p>
+      </div>
+    </div>
+    <canvas id="pressArt" width="1350" height="1350" hidden></canvas>
+    <audio id="pressAudio"></audio>
+  </dialog>
   <dialog id="bluffRoom" aria-labelledby="bluffTitle">
     <header>
       <h2 id="bluffTitle" data-i="bluff"></h2>
@@ -3738,5 +3959,7 @@
   <script src="honors.js"></script>
   <script src="awardart.js"></script>
   <script src="awards.js"></script>
+  <script src="groove.js"></script>
+  <script src="press.js"></script>
   <script src="app.js"></script>
 </html>
