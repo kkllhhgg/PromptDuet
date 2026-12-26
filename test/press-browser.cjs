@@ -15,7 +15,7 @@ module.exports = async (p) => {
   await p.mouse.up()
   assert.ok(await pad.locator('input').evaluateAll((xs) => xs.every((x) => Number(x.value) > 0)))
   await click('pressPlay')
-  await p.waitForFunction(() => !document.querySelector('#pressAudio').paused)
+  await p.waitForFunction(() => document.querySelector('#pressAudio').currentTime > 0.1)
   await pad.locator('input').last().press('ArrowUp')
   assert.ok(await p.locator('#pressAudio').evaluate((a) => a.paused))
   for (const [id, ext] of [

@@ -115,7 +115,7 @@ async function inspect() {
     await p.click('#storyClose')
     await p.waitForFunction(() => !document.querySelector('#score').hasAttribute('src'))
     await p.click('#play')
-    await p.waitForFunction(() => document.querySelector('audio').currentTime > 0.2)
+    await p.waitForFunction(() => document.querySelector('#music').currentTime > 0.2)
     await p.click('#play')
     for (const type of ['wav', 'png']) {
       const dl = p.waitForEvent('download')
