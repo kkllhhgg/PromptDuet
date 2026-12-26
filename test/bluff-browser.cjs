@@ -37,6 +37,7 @@ module.exports = async (p) => {
     await click('bluffCopy')
     const text = await p.inputValue('#bluffText')
     assert.ok(text.startsWith('[DEMO]'))
+    assert.ok(text.endsWith('https://kkllhhgg.github.io/PromptDuet/#challenge'))
     assert.deepEqual(
       text.split('\n').slice(1, 4),
       await picks.evaluateAll((list) => list.map((b) => b.getAttribute('aria-label'))),

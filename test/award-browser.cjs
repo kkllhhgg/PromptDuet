@@ -29,6 +29,7 @@ module.exports = async (p) => {
   await click('awardCopy')
   const invite = await p.inputValue('#awardFallback')
   assert.match(invite, /Demo.*2026/)
+  assert.ok(invite.endsWith('https://kkllhhgg.github.io/PromptDuet/#awards'))
   assert.ok(invite.includes(await p.locator('#awardChoices button').nth(1).textContent()))
   assert.doesNotMatch(invite, /5,?882|PD1/)
   await p.evaluate(() => delete navigator.clipboard)

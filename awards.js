@@ -32,7 +32,7 @@ function installAwards() {
           line +
           ' 晒出你的称号，看看我们能组一支什么乐队！',
       ) +
-      '\n#PromptDuet https://github.com/kkllhhgg/PromptDuet'
+      '\n#PromptDuet https://kkllhhgg.github.io/PromptDuet/#awards'
     )
   }
   el('awardCopy').onclick = async () => {

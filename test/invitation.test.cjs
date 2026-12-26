@@ -14,7 +14,7 @@ test('all captions are short, localized and exclude private details', () => {
         assert.match(text, lang === 'zh' ? /^【演示】/ : /^\[Demo\]/)
         assert.ok(text.includes(artist.name))
         if (pair) assert.ok(text.includes(pair.name))
-        assert.match(text, /#PromptDuet https:\/\/github.com\/kkllhhgg\/PromptDuet$/)
+        assert.ok(text.endsWith('#PromptDuet https://kkllhhgg.github.io/PromptDuet/#persona'))
         assert.ok(text.length < 240)
         assert.doesNotMatch(text, /PD1-|2026|18:00|145/)
         assert.doesNotMatch(invitation(artist, pair, lang, false), /Demo|演示/)

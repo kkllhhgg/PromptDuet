@@ -896,3 +896,10 @@ el('yearDialog').onclose = () => {
 el('yearSave').onclick = () => saveCanvas(el('poster'), el('year').value + '.png')
 el('wav').onclick = () => download(audio(), 'wav')
 localize()
+// Only public, fixed demo destinations. Never interpret an invite as data or a selector.
+const entry = new Map([
+  ['#challenge', 'bluffOpen'],
+  ['#persona', 'meet'],
+  ['#awards', 'awardOpen'],
+]).get(location.hash)
+if (entry) el(entry).click()
