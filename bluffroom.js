@@ -1,0 +1,79 @@
+function installBluff() {
+  const room = el('bluffRoom'),
+    year = el('bluffYear'),
+    card = el('bluffCard'),
+    picks = el('bluffPicks'),
+    status = el('bluffStatus')
+  const tr = (en, zh) => (lang === 'zh' ? zh : en)
+  let round
+  function paint(reveal) {
+    bluffCard(card, round, year.value, lang === 'zh', months === sample, reveal)
+    card.setAttribute(
+      'aria-label',
+      (months === sample ? 'DEMO · ' : '') +
+        year.value +
+        ' · ' +
+        round.lines.map((s, i) => 'ABC'[i] + ' ' + s).join(' · ') +
+        (reveal ? ' · ' + status.textContent : ''),
+    )
+  }
+  function guess(i) {
+    const win = i === round.lie
+    status.textContent =
+      (win ? tr('You caught me! ', '猜中了！') : tr('That one was true. ', '这句是真的。')) +
+      'ABC'[round.lie] +
+      tr(' was the lie. ', ' 才是假话。') +
+      round.correction
+    Array.from(picks.children).forEach((b, j) => {
+      b.disabled = true
+      b.classList.toggle('hit', j === round.lie)
+    })
+    paint(true)
+  }
+  function deal() {
+    round = Bluff.deal(YearCharts.build(months, days, year.value), lang)
+    card.width = 1080
+    card.hidden = !round
+    card.removeAttribute('aria-label')
+    picks.replaceChildren()
+    el('bluffAgain').disabled = !round
+    status.textContent = round
+      ? tr('Which clue is false? Pick A, B or C.', '哪句话是假的？选择 A、B 或 C。')
+      : tr('Choose a year with at least 12 recorded prompts.', '请选择至少有 12 条提问记录的年份。')
+    if (!round) return
+    round.lines.forEach((line, i) => {
+      const b = document.createElement('button')
+      b.textContent = 'ABC'[i]
+      b.setAttribute('aria-label', b.textContent + ' · ' + line)
+      b.onclick = () => guess(i)
+      picks.append(b)
+    })
+    paint(false)
+  }
+  el('bluffOpen').onclick = () => {
+    music.pause()
+    year.replaceChildren(...Array.from(el('year').options, (o) => o.cloneNode(true)))
+    if (key) year.value = key.slice(0, 4)
+    year.setAttribute('aria-label', tr('Year', '年份'))
+    el('bluffClose').setAttribute('aria-label', tr('Close', '关闭'))
+    el('bluffAgain').textContent = tr('Shuffle clues', '换一轮')
+    el('bluffHint').textContent = tr(
+      'Based on recorded prompts only. Clues can reveal habits.',
+      '仅根据已有记录出题，题面可能透露作息。',
+    )
+    deal()
+    room.showModal()
+    room.scrollTop = 0
+  }
+  year.onchange = el('bluffAgain').onclick = deal
+  el('bluffClose').onclick = () => room.close()
+  room.onclose = () => {
+    if (room.open) return
+    round = null
+    card.width = 1080
+    card.removeAttribute('aria-label')
+    picks.replaceChildren()
+    year.replaceChildren()
+    status.textContent = ''
+  }
+}

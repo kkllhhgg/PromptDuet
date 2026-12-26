@@ -2599,6 +2599,127 @@
       color: #cec4e3;
       margin: 8px 0 0;
     }
+    #bluffOpen {
+      width: 100%;
+      border-radius: 14px;
+      background: #dfef83;
+      color: #1a173d;
+      padding: 12px 16px;
+      margin: 0 0 10px;
+      font-size: 16px;
+      gap: 12px;
+    }
+    #bluffOpen:before {
+      content: '?';
+      background: #4d39d8;
+      color: white;
+      border-radius: 50%;
+      width: 26px;
+      line-height: 26px;
+      transform: rotate(-14deg);
+    }
+    #bluffOpen:after {
+      content: '↗';
+      margin-left: auto;
+    }
+    #bluffRoom {
+      width: 830px;
+      max-width: 96vw;
+      max-height: 94dvh;
+      padding: clamp(14px, 3vw, 30px);
+      background: radial-gradient(circle at 18% 10%, #403280, transparent 65%), #151329;
+      border: 1px solid #655e99;
+      border-radius: 26px;
+      color: #faf6ff;
+    }
+    #bluffBody {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    #bluffCard {
+      width: 100%;
+      border-radius: 18px;
+    }
+    #bluffRoom header,
+    #bluffPicks {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    #bluffRoom header {
+      position: static;
+      background: none;
+      padding: 0;
+    }
+    #bluffRoom h2 {
+      margin: 0 auto 0 0;
+      font-size: clamp(16px, 3vw, 26px);
+    }
+    #bluffRoom button,
+    #bluffYear {
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #312d51;
+      color: white;
+      border: 1px solid #756f95;
+      font-weight: 700;
+    }
+    #bluffRoom #bluffPicks button {
+      flex: 1;
+      justify-content: center;
+      font-size: 24px;
+      background: #dfef83;
+      color: #17132c;
+    }
+    #bluffRoom #bluffPicks button:disabled {
+      opacity: 0.48;
+    }
+    #bluffRoom #bluffPicks button.hit {
+      opacity: 1;
+      background: #ff9fc5;
+    }
+    #bluffRoom button:hover:not(:disabled) {
+      border-color: white;
+      filter: brightness(1.12);
+    }
+    #bluffRoom #bluffStatus {
+      font-size: 17px;
+      color: #fff7df;
+      line-height: 1.5;
+    }
+    #bluffRoom #bluffHint {
+      font-size: 13px;
+      color: #bfb7df;
+      margin: 14px 0;
+    }
+    @media (max-width: 650px) {
+      #bluffBody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      #bluffCard {
+        max-width: min(100%, 41vh);
+      }
+      #bluffRoom header {
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      #bluffRoom button,
+      #bluffYear {
+        padding: 8px;
+      }
+      #bluffPicks {
+        margin-bottom: 8px;
+      }
+      #bluffRoom #bluffStatus {
+        font-size: 15px;
+        margin: 6px 0;
+      }
+    }
     #awardOpen {
       color: #ffdda1;
       background: linear-gradient(115deg, #422a36, #272038);
@@ -2886,6 +3007,7 @@
     </section>
     <section id="mixer">
       <button id="awardOpen" data-i="awards"></button>
+      <button id="bluffOpen" data-i="bluff"></button>
       <button id="meet">
         <canvas id="teaser" width="156" height="156" aria-hidden="true"></canvas>
         <span data-i="meet"></span>
@@ -3314,6 +3436,22 @@
       </div>
     </div>
   </dialog>
+  <dialog id="bluffRoom" aria-labelledby="bluffTitle">
+    <header>
+      <h2 id="bluffTitle" data-i="bluff"></h2>
+      <select id="bluffYear"></select
+      ><button id="bluffClose">×</button>
+    </header>
+    <div id="bluffBody">
+      <canvas id="bluffCard" role="img" width="1080" height="1350"></canvas>
+      <div>
+        <div id="bluffPicks"></div>
+        <p id="bluffStatus" role="status"></p>
+        <button id="bluffAgain"></button>
+        <p id="bluffHint"></p>
+      </div>
+    </div>
+  </dialog>
   <dialog id="awardRoom" aria-labelledby="awardHeading">
     <div id="awardHead">
       <h2 id="awardHeading" data-i="awards"></h2>
@@ -3416,6 +3554,9 @@
   <script src="echo.js"></script>
   <script src="dock.js"></script>
   <script src="charts.js"></script>
+  <script src="bluff.js"></script>
+  <script src="bluffart.js"></script>
+  <script src="bluffroom.js"></script>
   <script src="honors.js"></script>
   <script src="awardart.js"></script>
   <script src="awards.js"></script>
