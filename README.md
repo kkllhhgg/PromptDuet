@@ -6,7 +6,7 @@
 
 ![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
 
-### Can you spot the lie? · v1.3 source preview
+### Can you spot the lie? · v1.3
 
 Pick A, B or C from this demo round before opening the answer.
 
@@ -19,7 +19,7 @@ Pick A, B or C from this demo round before opening the answer.
 
 </details>
 
-Open `index.html` from the current source and choose **Two truths, one lie**. Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
+Open `PromptDuet.exe` or `PromptDuet.html` and choose **Two truths, one lie**. Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
 
 ### My annual awards · v1.2
 
@@ -145,7 +145,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v1.0 · Available** | Windows app window, optional live checks and a remembered log. |
 | **v1.1 · Available** | See what changed before applying a log update and keep the active mix. |
 | **v1.2 · Available** | Explore personal annual charts and share illustrated music titles. |
-| **v1.3 · Source preview** | Challenge friends with two truths and one lie about your AI activity. |
+| **v1.3 · Available** | Challenge friends with two truths and one lie about your AI activity. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
