@@ -2,11 +2,11 @@
 
 **Which musician are you when you talk to AI?** Discover your character, swap role names and make a tour poster with a friend. Turn the same activity into a 12-second duet or an animated annual recap. One offline HTML file.
 
-[**Download PromptDuet.html**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
+[**Download for Windows (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**Offline web app (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
 ![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
 
-### My annual awards · v1.2 source build
+### My annual awards · v1.2
 
 Open **My annual awards** and pick a year. Which month took the stage? Compare your own prompt counts by month, two-hour slot or day. Ties share a rank (1, 1, 3). Missing months are omitted. Daily charts need daily totals.
 
@@ -16,11 +16,11 @@ Choose an unlocked title to see why it fits. The ten designs include **Midnight 
 
 ### Windows desktop
 
-Double-click `PromptDuet.exe` in the desktop package. The launcher opens the embedded studio in Edge or Chrome app mode with a separate profile. No server, account or runtime installation on a typical Windows 10/11 PC. The portable HTML remains available. [Desktop guide and local builds](docs/desktop.md).
+Download and double-click `PromptDuet.exe`. The launcher is unsigned. The launcher opens the embedded studio in Edge or Chrome app mode with a separate profile. No server, account or runtime installation on a typical Windows 10/11 PC. The portable HTML remains available. [Desktop guide and local builds](docs/desktop.md).
 
 ### Your first 12 seconds
 
-1. Open the source build and click the record or **Play demo**. The two colors represent your part and a second voice. Try **Solo** to hear the difference.
+1. Open PromptDuet and click the record or **Play demo**. The two colors represent your part and a second voice. Try **Solo** to hear the difference.
 2. Select **Import history** to choose your export or open a saved library. The record changes with the selected period. **Cover PNG** saves the full square artwork.
 3. Use **Explore** (the four shapes on mobile) to find the annual film, topic galaxy, desk buddy, monthly mix, trends and profile card.
 
@@ -56,7 +56,7 @@ The collection is rebuilt from the open import and disappears on reload. [See ch
 
 ### Compare monthly mixes
 
-In the local development build, choose **Monthly mix**. The report opens on the studio month or the latest recorded month of the selected period. The two bars per slot show counts on the same scale. Change is the difference in recorded totals. Overlap compares relative activity, so two months with very different totals can sound alike. If the previous calendar month is missing, the report shows just one month.
+Choose **Monthly mix**. The report opens on the studio month or the latest recorded month of the selected period. The two bars per slot show counts on the same scale. Change is the difference in recorded totals. Overlap compares relative activity, so two months with very different totals can sound alike. If the previous calendar month is missing, the report shows just one month.
 
 **Compare in studio** loads the selected pair for playback. Closing the report preserves the studio selection. **Save monthly mix** exports the displayed 1080 × 1350 PNG. Review its dates, counts and time patterns before sharing. Partial imports can skew comparisons.
 
@@ -66,7 +66,7 @@ In the local build, open **Rhythm trends** under **Explore**. Weeks run Monday t
 
 ### Keep your collection locally
 
-In this source build, open **Local library** in the footer after importing your own records. **Save all months** downloads `PromptDuet.library.json`, even if you are listening to just one month. The file contains month labels and 12 counts per month in the original local time slots. It omits messages, IDs, selected filters and friend codes. Keep it private. It is unencrypted and reveals activity patterns.
+Open **Local library** in the footer after importing your own records. **Save all months** downloads `PromptDuet.library.json`, even if you are listening to just one month. The file contains month labels and 12 counts per month in the original local time slots. It omits messages, IDs, selected filters and friend codes. Keep it private. It is unencrypted and reveals activity patterns.
 
 For weekly reports after a reload, explicitly include daily totals when saving. This adds exact calendar dates and daily counts to your private file. The default and older monthly files support monthly trends only. To recover weekly detail from a monthly file, import the original conversation export again.
 
@@ -121,15 +121,15 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v0.1 · Available** | Hear your AI activity, trade duet codes and save an annual poster. |
 | **v0.2 · Available** | Play your year as an animated story with a personal soundtrack and vertical cards. |
 | **v0.3 · Available** | Meet your persona, collect badges and design a two-artist tour poster. |
-| **v0.4 · Source build** | Keep local summaries and compare weekly and monthly rhythms. |
-| **v0.5 · Source build** | Explore a topic galaxy, replay its growth and export a poster. |
-| **v0.6 · Source build** | Give your GitHub profile a spinning record and invite a bandmate. |
-| **v0.7 · Source build** | Adopt a desk buddy and play the daily echo. |
-| **v0.8 · Source build** | Preview same-month additions to a selected JSONL log. |
-| **v0.9 · Source build** | Spin your mix and explore six illustrated destinations. |
-| **v1.0 · Source build** | Windows app window, optional live checks and a remembered log. |
-| **v1.1 · Source build** | See what changed before applying a log update and keep the active mix. |
-| **v1.2 · Source build** | Explore personal annual charts and share illustrated music titles. |
+| **v0.4 · Available** | Keep local summaries and compare weekly and monthly rhythms. |
+| **v0.5 · Available** | Explore a topic galaxy, replay its growth and export a poster. |
+| **v0.6 · Available** | Give your GitHub profile a spinning record and invite a bandmate. |
+| **v0.7 · Available** | Adopt a desk buddy and play the daily echo. |
+| **v0.8 · Available** | Preview same-month additions to a selected JSONL log. |
+| **v0.9 · Available** | Spin your mix and explore six illustrated destinations. |
+| **v1.0 · Available** | Windows app window, optional live checks and a remembered log. |
+| **v1.1 · Available** | See what changed before applying a log update and keep the active mix. |
+| **v1.2 · Available** | Explore personal annual charts and share illustrated music titles. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
 
