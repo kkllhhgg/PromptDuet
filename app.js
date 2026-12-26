@@ -23,7 +23,10 @@ const dict = {
     changed: 'Source changed',
     idle: 'Manual checks',
     demoLead:
-      'Press play to hear 12 seconds of sample data. Import your own chats to hear your rhythm.',
+      'Play a 12-second demo, then turn your own chat history into music. Your files stay on this device.',
+    repoStar: 'Star on GitHub',
+    likeMix: 'Enjoying the mix?',
+    localOnly: 'Local playback · No uploads',
     tryDemo: 'No files yet? Play the demo →',
     fromLibrary: 'Open local library',
     limit: 'Up to 32 MiB of decoded conversations. Attachments are skipped.',
@@ -165,8 +168,8 @@ const dict = {
     libraryRestore: 'Replace current session',
     libraryError: 'Unable to open this summary. Choose a PromptDuet library file.',
     libraryNote: 'Offline · Original time slots · No uploads',
-    headline: 'Your AI',
-    accent: 'rhythm.',
+    headline: 'Your AI,',
+    accent: 'on vinyl.',
     lede: 'Hear a day of AI conversations in 12 seconds. Every note comes from when you prompt.',
     total: 'Your prompts',
     peak: 'Peak hours',
@@ -243,7 +246,10 @@ const dict = {
     retry: '日志尚未写完，稍后重试',
     changed: '原始内容已改变',
     idle: '手动检查',
-    demoLead: '先听一段 12 秒的示范合奏。导入自己的对话记录，就能听见你的提问节奏。',
+    demoLead: '试听 12 秒示例，或导入对话，听见自己的提问节奏。文件只在本机处理。',
+    repoStar: '在 GitHub 点 Star',
+    likeMix: '喜欢这段合奏？',
+    localOnly: '本地播放 · 文件不上传',
     tryDemo: '还没有文件？先听示例 →',
     fromLibrary: '打开本地资料库',
     limit: '解压后对话总量不超过 32 MiB，自动跳过附件。',
@@ -379,8 +385,8 @@ const dict = {
     libraryRestore: '确认替换当前记录',
     libraryError: '无法打开这份统计，请选择由 PromptDuet 保存的资料库文件。',
     libraryNote: '离线运行 · 沿用原始时段 · 无上传',
-    headline: '听见你的',
-    accent: 'AI 节奏',
+    headline: '把 AI 对话',
+    accent: '变成唱片',
     lede: '把一天的提问时段谱成 12 秒音乐。每个音符，都来自你与 AI 对话的时间。',
     total: '你的提问数',
     peak: '活跃高峰',
@@ -605,6 +611,7 @@ function audio() {
   return blobURL
 }
 function update(time) {
+  if (!music.paused && time >= 6) el('studioCredit').classList.add('heard')
   el('seek').value = time
   el('seek').style.background = `linear-gradient(90deg,#d4fb70 ${(time / 12) * 100}%,#38383f 0)`
   el('clock').textContent = '0:' + String(Math.floor(time)).padStart(2, '0') + ' / 0:12'
