@@ -2599,6 +2599,33 @@
       color: #cec4e3;
       margin: 8px 0 0;
     }
+    #bluffTools:not([hidden]) {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    #bluffTools button {
+      flex: 1 0 auto;
+      font-size: 14px;
+      justify-content: center;
+    }
+    #bluffTools #bluffSave {
+      background: #ff9fc5;
+      color: #151339;
+    }
+    #bluffTools #bluffReveal {
+      color: #e0fc64;
+    }
+    #bluffBody > div {
+      width: 100%;
+      min-width: 0;
+    }
+    #bluffText {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+    }
     #bluffOpen {
       width: 100%;
       border-radius: 14px;
@@ -3447,7 +3474,14 @@
       <div>
         <div id="bluffPicks"></div>
         <p id="bluffStatus" role="status"></p>
-        <button id="bluffAgain"></button>
+        <div id="bluffTools">
+          <button id="bluffSave"></button>
+          <button id="bluffCopy"></button>
+          <button id="bluffReveal"></button>
+          <button id="bluffAgain"></button>
+        </div>
+        <div id="bluffFeedback" role="status"></div>
+        <textarea id="bluffText" hidden readonly rows="5"></textarea>
         <p id="bluffHint"></p>
       </div>
     </div>
