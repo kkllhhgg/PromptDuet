@@ -3072,6 +3072,225 @@
         font-size: clamp(26px, 9vw, 45px);
       }
     }
+    #pressOpen {
+      margin: 16px 0 0;
+      width: 100%;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(108deg, #decfff, #ad93ff);
+      color: #221736;
+      font-size: 15px;
+    }
+    #pressOpen:before {
+      content: '✎';
+      font-size: 22px;
+      line-height: 1;
+    }
+    #pressOpen:after {
+      content: '↗';
+    }
+    #pressOpen:hover {
+      filter: brightness(1.1);
+    }
+    #pressRoom {
+      width: 960px;
+      max-width: 96vw;
+      max-height: 94dvh;
+      padding: clamp(14px, 3.2vw, 36px);
+      background: radial-gradient(ellipse at 8% 20%, #483778, transparent 66%), #171423;
+      color: #fff8ed;
+      border: 1px solid #746296;
+      border-radius: 26px;
+    }
+    #pressRoom h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      letter-spacing: -1px;
+    }
+    #pressLayout {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      align-items: center;
+      gap: 32px;
+      margin: 24px 0 12px;
+    }
+    #pressSleeve {
+      background:
+        repeating-radial-gradient(ellipse at bottom right, #ffffff16 0 1px, transparent 1px 12px),
+        linear-gradient(130deg, #e5d6ff, #9570f3);
+      border-radius: 21px;
+      padding: 5%;
+      box-shadow: 0 10px 0 #675194;
+      color: #201538;
+    }
+    #pressDisc {
+      display: block;
+      border-radius: 50%;
+      width: 94%;
+      margin: 6% auto;
+      box-shadow: 0 8px 14px #26174970;
+    }
+    #pressSleeve .row {
+      font: 700 14px monospace;
+    }
+    #pressName {
+      font: bold 22px system-ui;
+    }
+    #pressRoom.rolling #pressDisc {
+      animation: turnDisc 12s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pressRoom.rolling #pressDisc {
+        animation: none;
+      }
+    }
+    #pressStyles,
+    #pressTools {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    #pressStyles button,
+    #pressTools button,
+    #pressClose {
+      border-radius: 14px;
+      background: #342c48;
+      padding: 10px 12px;
+      color: #f1e6ff;
+      flex: auto;
+      font-size: 14px;
+    }
+    #pressClose {
+      flex: none;
+    }
+    #pressStyles button[aria-pressed='true'] {
+      background: #ceafff;
+      color: #221635;
+    }
+    #pressRoom button:hover {
+      filter: brightness(1.17);
+    }
+    #pressPad {
+      display: flex;
+      gap: 5px;
+      height: clamp(120px, 21vh, 195px);
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+    }
+    #pressPad div {
+      position: relative;
+      flex: 1;
+      background: #ffffff0e;
+      border-radius: 9px;
+    }
+    #pressPad div:before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: var(--level);
+      min-height: 4px;
+      border-radius: 9px;
+      background: linear-gradient(#dac4ff, #7f64c9);
+    }
+    #pressPad div:nth-child(n + 4):before {
+      background: linear-gradient(#ffdd98, #f3887b);
+    }
+    #pressPad div:nth-child(n + 7):before {
+      background: linear-gradient(#a6ffdd, #469db4);
+    }
+    #pressPad div:nth-child(n + 10):before {
+      background: linear-gradient(#ffbdd7, #ea6499);
+    }
+    #pressPad input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #pressPad div:focus-within,
+    #pressPad div.on {
+      outline: 2px solid var(--lime);
+    }
+    #pressRoom p {
+      font-size: 14px;
+      color: #d6c8e8;
+      margin: 14px 0;
+    }
+    #pressTimes {
+      color: #c6b4de;
+      font: 13px monospace;
+      margin: 8px 0 18px;
+    }
+    #pressExports {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #pressExports button {
+      flex: auto;
+      border: 1px solid #66567e;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #241e39;
+      padding: 9px 6px;
+    }
+    #pressCode {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      font: 16px monospace;
+      background: #120e22;
+      color: var(--lime);
+      border-radius: 10px;
+    }
+    #pressRoom #pressNote {
+      font-size: 13px;
+      color: #e4dbff;
+    }
+    #pressTools #pressPlay {
+      color: #151429;
+      background: var(--lime);
+      font-size: 16px;
+    }
+    @media (max-width: 700px) {
+      #pressLayout {
+        grid-template-columns: 100%;
+        gap: 21px;
+        margin-top: 12px;
+      }
+      #pressSleeve {
+        width: min(65%, 26vh);
+        margin: auto;
+        padding: 10px;
+      }
+      #pressSleeve .row {
+        font-size: 10px;
+      }
+      #pressName {
+        font-size: 14px;
+      }
+      #pressDisc {
+        width: 81%;
+        margin: 3% auto;
+      }
+      #pressStyles button,
+      #pressTools button {
+        font-size: 12px;
+        padding: 9px 6px;
+      }
+      #pressPad {
+        height: 120px;
+      }
+      #pressRoom p {
+        font-size: 13px;
+        margin: 10px 0;
+      }
+    }
   </style>
   <header>
     <div class="brand">
@@ -3167,6 +3386,7 @@
           >0:00 / 0:12</time
         >
       </div>
+      <button id="pressOpen" data-i="drawMix"></button>
       <div id="studioCredit">
         <span class="private" data-i="localOnly"></span>
         <span class="liked" data-i="likeMix"></span>
@@ -3611,6 +3831,40 @@
       </div>
     </div>
   </dialog>
+  <dialog id="pressRoom" aria-labelledby="pressTitle">
+    <div class="row">
+      <h2 id="pressTitle" data-i="pressTitle"></h2>
+      <button id="pressClose">×</button>
+    </div>
+    <div id="pressLayout">
+      <div id="pressSleeve">
+        <div class="row"><span>PromptDuet</span><span>PD / 02</span></div>
+        <canvas id="pressDisc" width="1200" height="1200" aria-hidden="true"></canvas>
+        <div class="row"><strong id="pressName"></strong><span>12 SEC ✦</span></div>
+      </div>
+      <div>
+        <div id="pressStyles"></div>
+        <p id="pressHint" role="status"></p>
+        <div id="pressPad"></div>
+        <div id="pressTimes" class="row">
+          <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+        </div>
+        <div id="pressTools">
+          <button id="pressPlay"></button><button id="pressClear" data-i="pressClear"></button>
+        </div>
+        <p data-i="pressPrivacy"></p>
+        <div id="pressExports">
+          <button id="pressPNG" data-i="png"></button>
+          <button id="pressWAV" data-i="wav"></button>
+          <button id="pressPair" data-i="drawPair"></button>
+        </div>
+        <p id="pressNote" role="status" hidden></p>
+        <input id="pressCode" readonly hidden />
+      </div>
+    </div>
+    <canvas id="pressArt" width="1350" height="1350" hidden></canvas>
+    <audio id="pressAudio"></audio>
+  </dialog>
   <dialog id="bluffRoom" aria-labelledby="bluffTitle">
     <header>
       <h2 id="bluffTitle" data-i="bluff"></h2>
@@ -3683,6 +3937,7 @@
     <p id="desc"></p>
     <div id="importGuide" hidden>
       <div><b>ChatGPT · Claude</b><span>ZIP / JSON</span></div>
+      <div><b>DeepSeek</b><span>ZIP / conversations.json</span></div>
       <div><b>Claude Code · Codex</b><span>JSONL</span></div>
       <small data-i="limit"></small>
     </div>
@@ -3752,6 +4007,36 @@
         return
       }
       if (r.mapping && typeof r.mapping === 'object') {
+        // DeepSeek exports a tree without a selected leaf. IDs restart in each chat.
+        if (
+          !Object.hasOwn(r, 'current_node') &&
+          !Array.isArray(r.mapping) &&
+          typeof r.id === 'string' &&
+          r.id.trim()
+        ) {
+          let recognized = false
+          for (const [node, item] of Object.entries(r.mapping)) {
+            const msg = item?.message
+            if (!Array.isArray(msg?.fragments)) continue
+            recognized = true
+            const requests = msg.fragments.filter(
+              (f) => f?.type === 'REQUEST' && typeof f.content === 'string' && f.content.trim(),
+            )
+            if (!requests.length) continue
+            const stamp = msg.inserted_at
+            if (typeof stamp !== 'string' || !/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/.test(stamp)) {
+              skipped++
+              continue
+            }
+            add(
+              'deepseek',
+              JSON.stringify([r.id, node]),
+              stamp,
+              onPrompt ? { content: requests.map((f) => f.content) } : null,
+            )
+          }
+          if (recognized) return
+        }
         // Only count the visible branch when current_node is present.
         const nodes = r.mapping,
           visited = new Set()
@@ -3818,7 +4103,12 @@
     }
     function ingestLine(line) {
       const event = JSON.parse(line)
-      if (!event || typeof event !== 'object' || Array.isArray(event) || typeof event.type !== 'string')
+      if (
+        !event ||
+        typeof event !== 'object' ||
+        Array.isArray(event) ||
+        typeof event.type !== 'string'
+      )
         throw Error('event')
       record(event)
     }
@@ -3827,11 +4117,16 @@
   const sum = (a) => a.reduce((n, x) => n + x, 0)
   function aggregate(months, prefix = '') {
     const counts = Array(12).fill(0)
-    for (const [key, row] of months) if (key.startsWith(prefix)) row.forEach((v, i) => (counts[i] += v))
+    for (const [key, row] of months)
+      if (key.startsWith(prefix)) row.forEach((v, i) => (counts[i] += v))
     return counts
   }
   function quantize(counts) {
-    if (counts.length !== 12 || !sum(counts) || counts.some((x) => !Number.isSafeInteger(x) || x < 0))
+    if (
+      counts.length !== 12 ||
+      !sum(counts) ||
+      counts.some((x) => !Number.isSafeInteger(x) || x < 0)
+    )
       throw Error('empty')
     const peak = Math.max(...counts)
     return counts.map((x) => Math.round((x * 15) / peak))
@@ -5451,7 +5746,7 @@ if (typeof module !== 'undefined') module.exports = ChatArchive
 if (typeof module !== 'undefined') module.exports = Score
 </script>
   <script>// A pair of interpolated radial traces. One revolution represents 24 local hours.
-function album(canvas, a, b, caption, tag, example, vinyl) {
+function album(canvas, a, b, caption, tag, example, vinyl, drawing = false, preview = false) {
   const ctx = canvas.getContext('2d')
   const pi = Math.PI,
     turn = pi * 2
@@ -5523,7 +5818,7 @@ function album(canvas, a, b, caption, tag, example, vinyl) {
   ctx.fillStyle = '#20192d'
   ctx.textAlign = 'center'
   ctx.font = 'bold 23px Arial'
-  ctx.fillText('PD—01', 0, -43)
+  ctx.fillText(drawing ? 'PD—02' : 'PD—01', 0, -43)
   ctx.font = 'bold 15px monospace'
   ctx.fillText(b ? 'S T E R E O' : 'S O L O', 0, 58)
   circle(14, '#121025')
@@ -5532,7 +5827,8 @@ function album(canvas, a, b, caption, tag, example, vinyl) {
   let seed = 486
   const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   ctx.fillStyle = '#ffffff27'
-  for (let i = 0; i < 40000; i++) ctx.fillRect(rand() * 1000, rand() * 1000, 1.2, 1.2)
+  if (!preview)
+    for (let i = 0; i < 40000; i++) ctx.fillRect(rand() * 1000, rand() * 1000, 1.2, 1.2)
   if (vinyl) vinyl.getContext('2d').drawImage(canvas, 75, 80, 1200, 1200, 0, 0, 1200, 1200)
   ctx.fillStyle = '#faf4e8'
   ctx.textAlign = 'left'
@@ -8687,8 +8983,251 @@ if (typeof module !== 'undefined') module.exports = Honors
   }
 }
 </script>
+  <script>const Groove = (() => {
+  const presets = [
+    [1, 0, 0, 7, 15, 11, 4, 5, 3, 1, 1, 0],
+    [0, 0, 0, 2, 5, 4, 10, 15, 13, 4, 2, 1],
+    [5, 2, 0, 1, 1, 3, 4, 6, 7, 10, 15, 12],
+    [13, 15, 8, 1, 0, 1, 1, 2, 4, 3, 5, 9],
+  ]
+  function point(x, y) {
+    const clamp = (v) => Math.max(0, Math.min(1, v))
+    return { i: Math.min(11, Math.floor(clamp(x) * 12)), level: Math.round((1 - clamp(y)) * 15) }
+  }
+  function draw(bins, start, end) {
+    const result = bins.slice()
+    const distance = Math.abs(end.i - start.i)
+    for (let n = 0; n < distance; n++) {
+      result[start.i + n * Math.sign(end.i - start.i)] = Math.round(
+        start.level + ((end.level - start.level) * n) / distance,
+      )
+    }
+    result[end.i] = end.level
+    return result
+  }
+  return { preset: (i) => presets[i].slice(), point, draw }
+})()
+if (typeof module !== 'undefined') module.exports = Groove
+</script>
+  <script>function installPress() {
+  const room = el('pressRoom'),
+    pad = el('pressPad'),
+    player = el('pressAudio'),
+    vinyl = el('pressDisc'),
+    art = el('pressArt')
+  const tr = (en, cn) => (lang === 'zh' ? cn : en)
+  const hour = (i) => String(i * 2).padStart(2, '0')
+  const code = el('pressCode'),
+    note = el('pressNote')
+  function hideCode() {
+    code.hidden = note.hidden = true
+    code.value = note.textContent = ''
+  }
+  let bins = Groove.preset(2),
+    preset = 2,
+    stroke,
+    url,
+    wav,
+    frame
+  function stop() {
+    wav = null
+    player.pause()
+    if (url) {
+      player.removeAttribute('src')
+      player.load()
+      URL.revokeObjectURL(url)
+      url = null
+    }
+  }
+  function labels() {
+    const names = tr(
+      ['Sunrise', 'Daylight', 'Sunset', 'Midnight'],
+      ['晨光', '午后', '日落', '深夜'],
+    )
+    Array.from(el('pressStyles').children).forEach((btn, i) => {
+      btn.textContent = names[i]
+      btn.setAttribute('aria-pressed', preset === i)
+    })
+    el('pressName').textContent = preset === null ? tr('Freestyle', '自由绘制') : names[preset]
+  }
+  function paint() {
+    if (!room.open) return
+    const empty = !bins.some(Boolean)
+    vinyl.style.opacity = empty ? '.25' : '1'
+    if (empty) {
+      vinyl.width = 1200
+      art.width = 1350
+      return
+    }
+    album(
+      art,
+      Duet.quantize(bins),
+      null,
+      preset === null ? 'Freestyle' : ['Sunrise', 'Daylight', 'Sunset', 'Midnight'][preset],
+      'HAND DRAWN',
+      false,
+      vinyl,
+      true,
+      Boolean(stroke),
+    )
+  }
+  function update() {
+    hideCode()
+    stop()
+    labels()
+    const empty = !bins.some(Boolean)
+    el('pressPlay').disabled = empty
+    for (const button of el('pressExports').children) button.disabled = empty
+    el('pressHint').textContent = empty
+      ? tr('Draw a line to begin.', '画一条线，开始制作。')
+      : tr(
+          'Drag across the bars. Higher means more active.',
+          '左右划出一天的节奏，越高代表越活跃。',
+        )
+    Array.from(pad.children).forEach((slot, i) => {
+      slot.style.setProperty('--level', (bins[i] / 15) * 100 + '%')
+      const input = slot.firstElementChild
+      input.value = bins[i]
+      input.setAttribute('aria-label', hour(i) + ':00–' + hour(i + 1) + ':00')
+    })
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(paint)
+  }
+  function edit(e) {
+    const r = pad.getBoundingClientRect()
+    const point = Groove.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+    preset = null
+    bins = Groove.draw(bins, stroke.last || point, point)
+    stroke.last = point
+    update()
+  }
+  pad.onpointerdown = (e) => {
+    if (stroke || e.button !== 0) return
+    e.preventDefault()
+    pad.setPointerCapture(e.pointerId)
+    stroke = { id: e.pointerId }
+    edit(e)
+  }
+  pad.onpointermove = (e) => {
+    if (e.pointerId === stroke?.id) edit(e)
+  }
+  pad.onlostpointercapture = (e) => {
+    if (e.pointerId === stroke?.id) {
+      stroke = null
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(paint)
+    }
+  }
+  for (let i = 0; i < 12; i++) {
+    const slot = document.createElement('div'),
+      input = document.createElement('input')
+    input.type = 'range'
+    input.min = 0
+    input.max = 15
+    input.oninput = () => {
+      preset = null
+      bins[i] = Number(input.value)
+      update()
+    }
+    slot.append(input)
+    pad.append(slot)
+  }
+  for (let i = 0; i < 4; i++) {
+    const btn = document.createElement('button')
+    btn.onclick = () => {
+      preset = i
+      bins = Groove.preset(i)
+      update()
+    }
+    el('pressStyles').append(btn)
+  }
+  function state() {
+    room.classList.toggle('rolling', !player.paused)
+    el('pressPlay').textContent = player.paused
+      ? tr('▶  Play 12s', '▶  试听 12 秒')
+      : tr('Ⅱ  Pause', 'Ⅱ  暂停')
+  }
+  player.onplay = state
+  player.ontimeupdate = () => {
+    Array.from(pad.children).forEach((slot, i) =>
+      slot.classList.toggle('on', !player.paused && i === Math.floor(player.currentTime)),
+    )
+  }
+  player.onpause = () => {
+    state()
+    player.ontimeupdate()
+  }
+  function recording() {
+    if (!wav)
+      wav = new Blob([Score.wav(Score.mix(Duet.quantize(bins), null))], { type: 'audio/wav' })
+    return wav
+  }
+  function prepareAudio() {
+    if (!url) {
+      url = URL.createObjectURL(recording())
+      player.src = url
+    }
+  }
+  el('pressWAV').onclick = () => {
+    const copy = URL.createObjectURL(recording())
+    download(copy, 'draw.wav')
+    setTimeout(() => URL.revokeObjectURL(copy), 30000)
+  }
+  el('pressPNG').onclick = () => {
+    paint()
+    saveCanvas(art, 'draw.png')
+  }
+  el('pressPair').onclick = () => {
+    code.hidden = note.hidden = false
+    code.value = Duet.encode(Duet.quantize(bins))
+    code.setAttribute('aria-label', t('drawPair'))
+    note.textContent = tr(
+      'Copy this pattern to a friend. Paste it in Add a friend. Your drawing is visible in the code.',
+      '复制给朋友，在「与朋友合奏」里粘贴。短码会透露你画的节奏。',
+    )
+    code.focus()
+    code.select()
+  }
+  el('pressPlay').onclick = async () => {
+    if (!player.paused) return player.pause()
+    prepareAudio()
+    try {
+      await player.play()
+    } catch (e) {
+      if (e.name !== 'AbortError') el('pressHint').textContent = t('audioFail')
+    }
+  }
+  el('pressClear').onclick = () => {
+    preset = null
+    bins = Array(12).fill(0)
+    update()
+  }
+  el('pressOpen').onclick = () => {
+    music.pause()
+    el('pressClose').setAttribute('aria-label', tr('Close', '关闭'))
+    room.showModal()
+    room.scrollTop = 0
+    update()
+    state()
+  }
+  el('pressClose').onclick = () => room.close()
+  room.onclose = () => {
+    if (!room.open) {
+      stroke = null
+      stop()
+      hideCode()
+      cancelAnimationFrame(frame)
+    }
+  }
+}
+</script>
   <script>const dict = {
   en: {
+    drawMix: 'Draw a record · No files needed',
+    pressTitle: 'Draw your day',
+    pressClear: 'Clear',
+    drawPair: 'Duet code',
+    pressPrivacy: 'A hand-drawn mix stays separate from your stats and awards.',
     awards: 'My annual awards',
     bluff: 'Two truths, one lie',
     monthRank: 'Months',
@@ -8913,6 +9452,11 @@ if (typeof module !== 'undefined') module.exports = Honors
     reset: 'Clear imported data ↺',
   },
   zh: {
+    drawMix: '没有导出文件？手绘一张唱片',
+    pressTitle: '画出你的 24 小时',
+    pressClear: '清空',
+    drawPair: '合奏短码',
+    pressPrivacy: '手绘唱片独立试听，不计入真实统计或年度榜单。',
     awards: '我的年度榜单',
     bluff: '两真一假 · 好友挑战',
     monthRank: '月份榜',
@@ -9562,6 +10106,7 @@ function showReport() {
 installViewer()
 installAwards()
 installBluff()
+installPress()
 const updateLogBadge = installLibrary()
 installMonthView()
 installTrends()
@@ -9588,6 +10133,7 @@ localize()
 // Only public, fixed demo destinations. Never interpret an invite as data or a selector.
 const entry = new Map([
   ['#challenge', 'bluffOpen'],
+  ['#draw', 'pressOpen'],
   ['#persona', 'meet'],
   ['#awards', 'awardOpen'],
 ]).get(location.hash)
