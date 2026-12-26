@@ -6,12 +6,20 @@ function installPress() {
     art = el('pressArt')
   const tr = (en, cn) => (lang === 'zh' ? cn : en)
   const hour = (i) => String(i * 2).padStart(2, '0')
+  const code = el('pressCode'),
+    note = el('pressNote')
+  function hideCode() {
+    code.hidden = note.hidden = true
+    code.value = note.textContent = ''
+  }
   let bins = Groove.preset(2),
     preset = 2,
     stroke,
     url,
+    wav,
     frame
   function stop() {
+    wav = null
     player.pause()
     if (url) {
       player.removeAttribute('src')
@@ -53,10 +61,12 @@ function installPress() {
     )
   }
   function update() {
+    hideCode()
     stop()
     labels()
     const empty = !bins.some(Boolean)
     el('pressPlay').disabled = empty
+    for (const button of el('pressExports').children) button.disabled = empty
     el('pressHint').textContent = empty
       ? tr('Draw a line to begin.', '画一条线，开始制作。')
       : tr(
@@ -136,14 +146,40 @@ function installPress() {
     state()
     player.ontimeupdate()
   }
-  el('pressPlay').onclick = async () => {
-    if (!player.paused) return player.pause()
+  function recording() {
+    if (!wav)
+      wav = new Blob([Score.wav(Score.mix(Duet.quantize(bins), null))], { type: 'audio/wav' })
+    return wav
+  }
+  function prepareAudio() {
     if (!url) {
-      url = URL.createObjectURL(
-        new Blob([Score.wav(Score.mix(Duet.quantize(bins), null))], { type: 'audio/wav' }),
-      )
+      url = URL.createObjectURL(recording())
       player.src = url
     }
+  }
+  el('pressWAV').onclick = () => {
+    const copy = URL.createObjectURL(recording())
+    download(copy, 'draw.wav')
+    setTimeout(() => URL.revokeObjectURL(copy), 30000)
+  }
+  el('pressPNG').onclick = () => {
+    paint()
+    saveCanvas(art, 'draw.png')
+  }
+  el('pressPair').onclick = () => {
+    code.hidden = note.hidden = false
+    code.value = Duet.encode(Duet.quantize(bins))
+    code.setAttribute('aria-label', t('drawPair'))
+    note.textContent = tr(
+      'Copy this pattern to a friend. Paste it in Add a friend. Your drawing is visible in the code.',
+      '复制给朋友，在「与朋友合奏」里粘贴。短码会透露你画的节奏。',
+    )
+    code.focus()
+    code.select()
+  }
+  el('pressPlay').onclick = async () => {
+    if (!player.paused) return player.pause()
+    prepareAudio()
     try {
       await player.play()
     } catch (e) {
@@ -168,6 +204,7 @@ function installPress() {
     if (!room.open) {
       stroke = null
       stop()
+      hideCode()
       cancelAnimationFrame(frame)
     }
   }
