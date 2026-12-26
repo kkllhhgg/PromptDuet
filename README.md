@@ -10,11 +10,11 @@
 
 Star the repo to find the studio again. For release alerts, choose **Watch → Custom → Releases**.
 
-### Draw your day · v1.5 web preview
+### Draw your day · v1.5
 
 [No export? Draw your own record.](https://kkllhhgg.github.io/PromptDuet/#draw) Start with a preset or clear the canvas. Drag across the 12 bars or tab to a bar and adjust it with the arrow keys. Taller bars represent more activity. Listen, download the cover or WAV, or copy the duet code for a friend to paste under **Add a friend**. The code reveals the shape of the drawing.
 
-The drawing lasts until you reload. It never changes your library or awards. The link opens the editor without your drawing. To try your real history, choose **Import history** in the main studio. This web preview also reads DeepSeek conversation trees. The download buttons above track the latest published release.
+The drawing lasts until you reload. It never changes your library or awards. The link opens the editor without your drawing. To try your real history, choose **Import history** in the main studio. The Windows and offline HTML downloads also support drawing and DeepSeek imports.
 
 ![Drawing an evening mix with the Sunset preset](docs/draw-en.png)
 
@@ -159,7 +159,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v1.2 · Available** | Explore personal annual charts and share illustrated music titles. |
 | **v1.3 · Available** | Challenge friends with two truths and one lie about your AI activity. |
 | **v1.4 · Live web** | Play in the browser and link friends directly to a demo. |
-| **v1.5 · Web preview** | Draw a record from scratch or import DeepSeek conversation trees. |
+| **v1.5 · Available** | Draw a record from scratch or import DeepSeek conversation trees. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data.
 
