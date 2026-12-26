@@ -1,5 +1,9 @@
 const assert = require('node:assert/strict')
 module.exports = async (p) => {
+  const repo = p.locator('#studioCredit a')
+  assert.equal(await repo.getAttribute('href'), 'https://github.com/kkllhhgg/PromptDuet')
+  assert.equal(await repo.getAttribute('rel'), 'noopener noreferrer')
+  assert.ok(await p.isVisible('#studioCredit .private'))
   await p.click('#import')
   await p.click('#openSaved')
   await p.click('#libraryClose')
@@ -7,6 +11,11 @@ module.exports = async (p) => {
   await p.locator('#dialog').screenshot({ path: 'artifacts/import9.png' })
   await p.click('#tryDemo')
   await p.waitForSelector('#deck.spinning')
+  await p.locator('#music').evaluate((audio) => {
+    audio.currentTime = 7
+  })
+  await p.waitForSelector('#studioCredit .liked')
+  assert.equal(await repo.textContent(), 'Star on GitHub')
   await p.click('#play')
   await p.waitForSelector('#deck:not(.spinning)')
   await p.click('#spin')
