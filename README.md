@@ -2,13 +2,21 @@
 
 [![PromptDuet — Your AI, on vinyl. Open the 12-second demo](docs/sleeve.png)](https://kkllhhgg.github.io/PromptDuet/)
 
-**[▶ Try the live studio](https://kkllhhgg.github.io/PromptDuet/)** · [Find your persona](https://kkllhhgg.github.io/PromptDuet/#persona) · [Play two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge) · [Annual awards](https://kkllhhgg.github.io/PromptDuet/#awards)
+**[▶ Try the live studio](https://kkllhhgg.github.io/PromptDuet/)** · [Draw a record](https://kkllhhgg.github.io/PromptDuet/#draw) · [Find your persona](https://kkllhhgg.github.io/PromptDuet/#persona) · [Play two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge) · [Annual awards](https://kkllhhgg.github.io/PromptDuet/#awards)
 
 **Hear when you talk to AI.** Each second plays two hours of your day. Click the record to hear the demo, then import your own chat history for a personal mix. No sign-up. Your files stay in your browser.
 
 [**Download for Windows (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**Offline web app (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
 Star the repo to find the studio again. For release alerts, choose **Watch → Custom → Releases**.
+
+### Draw your day · v1.5 web preview
+
+[No export? Draw your own record.](https://kkllhhgg.github.io/PromptDuet/#draw) Start with a preset or clear the canvas. Drag across the 12 bars or tab to a bar and adjust it with the arrow keys. Taller bars represent more activity. Listen, download the cover or WAV, or copy the duet code for a friend to paste under **Add a friend**. The code reveals the shape of the drawing.
+
+The drawing lasts until you reload. It never changes your library or awards. The link opens the editor without your drawing. To try your real history, choose **Import history** in the main studio. This web preview also reads DeepSeek conversation trees. The download buttons above track the latest published release.
+
+![Drawing an evening mix with the Sunset preset](docs/draw-en.png)
 
 ### Can you spot the lie? · v1.3
 
@@ -151,6 +159,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v1.2 · Available** | Explore personal annual charts and share illustrated music titles. |
 | **v1.3 · Available** | Challenge friends with two truths and one lie about your AI activity. |
 | **v1.4 · Live web** | Play in the browser and link friends directly to a demo. |
+| **v1.5 · Web preview** | Draw a record from scratch or import DeepSeek conversation trees. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data.
 
