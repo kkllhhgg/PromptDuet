@@ -6,6 +6,49 @@ function installBluff() {
     status = el('bluffStatus')
   const tr = (en, zh) => (lang === 'zh' ? zh : en)
   let round
+  const fallback = el('bluffText'),
+    feedback = el('bluffFeedback'),
+    reveal = el('bluffReveal')
+  let revealed = false
+  function clearText() {
+    feedback.textContent = fallback.value = ''
+    fallback.hidden = true
+  }
+  el('bluffCopy').onclick = async () => {
+    const current = round
+    if (!current) return
+    clearText()
+    const text = [
+      (months === sample ? '[DEMO] ' : '') +
+        year.value +
+        tr(' · My AI prompts: two truths, one lie', ' · 我的 AI 提问，两真一假'),
+      ...current.lines.map((s, i) => 'ABC'[i] + ' · ' + s),
+      tr('Reply A, B or C. Then challenge me!', '回复 A、B 或 C。猜完换你出题！'),
+      '#PromptDuet https://github.com/kkllhhgg/PromptDuet',
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      if (current === round)
+        feedback.textContent = tr('Clues copied without the answer.', '题面已复制，不含答案。')
+    } catch {
+      if (current !== round || !room.open) return
+      feedback.textContent = tr('Copy these clues manually.', '请手动复制题面。')
+      fallback.value = text
+      fallback.hidden = false
+      fallback.focus()
+      fallback.select()
+    }
+  }
+  function save(answer) {
+    if (!round) return
+    const out = document.createElement('canvas')
+    out.width = 1080
+    out.height = 1350
+    bluffCard(out, round, year.value, lang === 'zh', months === sample, answer)
+    saveCanvas(out, 'bluff.' + year.value + (answer ? '.answer.png' : '.question.png'))
+  }
+  el('bluffSave').onclick = () => save(false)
+  reveal.onclick = () => (revealed ? save(true) : guess(-1))
   function paint(reveal) {
     bluffCard(card, round, year.value, lang === 'zh', months === sample, reveal)
     card.setAttribute(
@@ -18,9 +61,16 @@ function installBluff() {
     )
   }
   function guess(i) {
+    clearText()
+    revealed = true
+    reveal.textContent = tr('Save answer PNG', '保存答案图')
     const win = i === round.lie
     status.textContent =
-      (win ? tr('You caught me! ', '猜中了！') : tr('That one was true. ', '这句是真的。')) +
+      (i < 0
+        ? ''
+        : win
+          ? tr('You caught me! ', '猜中了！')
+          : tr('That one was true. ', '这句是真的。')) +
       'ABC'[round.lie] +
       tr(' was the lie. ', ' 才是假话。') +
       round.correction
@@ -31,9 +81,13 @@ function installBluff() {
     paint(true)
   }
   function deal() {
+    clearText()
+    revealed = false
+    reveal.textContent = tr('Reveal answer', '揭晓答案')
     round = Bluff.deal(YearCharts.build(months, days, year.value), lang)
     card.width = 1080
     card.hidden = !round
+    el('bluffTools').hidden = !round
     card.removeAttribute('aria-label')
     picks.replaceChildren()
     el('bluffAgain').disabled = !round
@@ -57,6 +111,9 @@ function installBluff() {
     year.setAttribute('aria-label', tr('Year', '年份'))
     el('bluffClose').setAttribute('aria-label', tr('Close', '关闭'))
     el('bluffAgain').textContent = tr('Shuffle clues', '换一轮')
+    el('bluffSave').textContent = tr('Save quiz PNG', '保存题面图')
+    el('bluffCopy').textContent = tr('Copy quiz', '复制题面')
+    fallback.setAttribute('aria-label', el('bluffCopy').textContent)
     el('bluffHint').textContent = tr(
       'Based on recorded prompts only. Clues can reveal habits.',
       '仅根据已有记录出题，题面可能透露作息。',
@@ -70,6 +127,7 @@ function installBluff() {
   room.onclose = () => {
     if (room.open) return
     round = null
+    clearText()
     card.width = 1080
     card.removeAttribute('aria-label')
     picks.replaceChildren()
