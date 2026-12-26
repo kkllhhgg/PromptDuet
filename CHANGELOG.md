@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.3.0 · Two truths, one lie / 两真一假
+
+- Pick a year with at least 12 recorded prompts. Play on one device, copy three clues, or send a quiz PNG and a separate answer card. Review the clues before sharing because they can reveal habits.
+- 选择至少有 12 条提问的年份，当面猜题或复制题面。题面和答案可以分别保存为 PNG。分享前请检查题目，线索可能透露作息。
+
 ## 1.2.0 · Annual awards / 年度榜单
 
 - Rank your own months, two-hour slots and days. Pick an earned title, save an illustrated sleeve and invite a friend to name their bandmate.
