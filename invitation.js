@@ -21,6 +21,6 @@ function invitation(artist, duo, lang, demo) {
         artist.line +
         ' Reply with your role and I’ll make our tour poster.'
   }
-  return prefix + text + '\n#PromptDuet https://github.com/kkllhhgg/PromptDuet'
+  return prefix + text + '\n#PromptDuet https://kkllhhgg.github.io/PromptDuet/#persona'
 }
 if (typeof module !== 'undefined') module.exports = invitation

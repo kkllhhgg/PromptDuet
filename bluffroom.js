@@ -24,7 +24,7 @@ function installBluff() {
         tr(' · My AI prompts: two truths, one lie', ' · 我的 AI 提问，两真一假'),
       ...current.lines.map((s, i) => 'ABC'[i] + ' · ' + s),
       tr('Reply A, B or C. Then challenge me!', '回复 A、B 或 C。猜完换你出题！'),
-      '#PromptDuet https://github.com/kkllhhgg/PromptDuet',
+      '#PromptDuet https://kkllhhgg.github.io/PromptDuet/#challenge',
     ].join('\n')
     try {
       await navigator.clipboard.writeText(text)
