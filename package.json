@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test test.cjs test/*.test.cjs",
     "build": "node build.cjs",
+    "pages": "node pages.cjs",
     "desktop": "node desktop/build.cjs",
     "smoke": "node browser.cjs"
   }
