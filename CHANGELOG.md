@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.5.0 · Draw your day / 手绘唱片
+
+- [Draw a record](https://kkllhhgg.github.io/PromptDuet/#draw) with four presets and twelve editable time slots. Save PNG, WAV or a duet code without importing chats. The importer now recognizes timestamped DeepSeek REQUEST fragments in conversations.json and ZIP exports.
+- [手绘唱片](https://kkllhhgg.github.io/PromptDuet/#draw)提供四款预设和十二个可调时段，无需聊天记录即可保存 PNG、WAV 或合奏短码。导入器新增对 DeepSeek 消息树的支持，读取 conversations.json 或 ZIP 里带时间戳的 REQUEST 提问。
+
 ## 1.4.0 · Live studio / 在线唱片工作室
 
 - Open the [live studio](https://kkllhhgg.github.io/PromptDuet/), play a demo or follow an invitation to the persona, challenge or awards screen. Links open a demo without carrying personal records.
