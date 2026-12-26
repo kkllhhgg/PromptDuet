@@ -1,10 +1,14 @@
 # PromptDuet
 
-**Which musician are you when you talk to AI?** Discover your character, swap role names and make a tour poster with a friend. Turn the same activity into a 12-second duet or an animated annual recap. One offline HTML file.
+[![PromptDuet — Your AI, on vinyl. Open the 12-second demo](docs/sleeve.png)](https://kkllhhgg.github.io/PromptDuet/)
+
+**[▶ Try the live studio](https://kkllhhgg.github.io/PromptDuet/)** · [Find your persona](https://kkllhhgg.github.io/PromptDuet/#persona) · [Play two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge) · [Annual awards](https://kkllhhgg.github.io/PromptDuet/#awards)
+
+**Hear when you talk to AI.** Each second plays two hours of your day. Click the record to hear the demo, then import your own chat history for a personal mix. No sign-up. Your files stay in your browser.
 
 [**Download for Windows (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**Offline web app (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
 
-![The interactive turntable and six illustrated destinations using demo data](docs/studio9.png)
+Star the repo to find the studio again. For release alerts, choose **Watch → Custom → Releases**.
 
 ### Can you spot the lie? · v1.3
 
@@ -19,7 +23,7 @@ Pick A, B or C from this demo round before opening the answer.
 
 </details>
 
-Open `PromptDuet.exe` or `PromptDuet.html` and choose **Two truths, one lie**. Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
+Open [Two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge). Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
 
 ### My annual awards · v1.2
 
@@ -43,7 +47,7 @@ Download and double-click `PromptDuet.exe`. The launcher is unsigned. The launch
 
 ![The rooftop stage](docs/buddy.png)
 
-Open `index.html` or the offline build. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
+Open the studio online or offline. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
 
 Tap the performer to count today. **Daily echo** flashes four notes. Repeat them on the numbered pads for one star per local day. Sound is optional. Quiet mode pauses idle movement and mutes the notes. All eight performers share progress, including demo play. The stage changes after 1, 3, 7, 14 and 30 active days. Taking time off costs nothing.
 
@@ -53,7 +57,7 @@ Tap the performer to count today. **Daily echo** flashes four notes. Repeat them
 
 ![Demo vinyl card for Neon Fox](docs/fm.svg)
 
-Open `index.html` from the source checkout. Select your own data and period, then **GitHub profile card**. Choose a sleeve and save **PromptDuet.fm.svg**. Place it beside your profile README.md and paste **Copy Markdown** there. Click **Invite a surprise role** first to add a band challenge. Visitors can click the card to find their own role.
+Select your own data and period, then **GitHub profile card**. Choose a sleeve and save **PromptDuet.fm.svg**. Place it beside your profile README.md and paste **Copy Markdown** there. Click **Invite a surprise role** first to add a band challenge. Visitors can click the card to find their own role.
 
 The disc spins where SVG animation is supported. The waveform is decorative. Time bands are off by default. [Refresh the image locally and review privacy settings](docs/profile.md).
 
@@ -107,7 +111,7 @@ Reloading or switching datasets stops monitoring. **Remember this file on device
 
 ![Synthetic topic galaxy showing connections to AI](docs/galaxy.png)
 
-Build the source with `node build.cjs` and open `dist/PromptDuet.html`. Choose **Topic galaxy** to explore a synthetic year. Drag or use the arrow keys to rotate. Pick a star to see how often its topic appeared alongside others. Press Play to accumulate months with recorded prompts.
+Choose **Topic galaxy** to explore a synthetic year. Drag or use the arrow keys to rotate. Pick a star to see how often its topic appeared alongside others. Press Play to accumulate months with recorded prompts.
 
 **Analyze chat files…** reads a separate selection locally. The galaxy uses fixed English and Chinese keywords for 24 topics. Each prompt counts at most once per topic and once per pair. Ambiguous words can give false matches. The studio summary cannot reconstruct a galaxy. Closing the viewer clears its data.
 
@@ -146,8 +150,9 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v1.1 · Available** | See what changed before applying a log update and keep the active mix. |
 | **v1.2 · Available** | Explore personal annual charts and share illustrated music titles. |
 | **v1.3 · Available** | Challenge friends with two truths and one lie about your AI activity. |
+| **v1.4 · Live web** | Play in the browser and link friends directly to a demo. |
 
-Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data. Star the repo to bookmark it or choose **Watch → Custom → Releases** for [new versions](https://github.com/kkllhhgg/PromptDuet/releases).
+Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data.
 
 ## Make a 12-second studio mix
 

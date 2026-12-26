@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.4.0 · Live studio / 在线唱片工作室
+
+- Open the [live studio](https://kkllhhgg.github.io/PromptDuet/), play a demo or follow an invitation to the persona, challenge or awards screen. Links open a demo without carrying personal records.
+- 打开[在线工作室](https://kkllhhgg.github.io/PromptDuet/)试听，或通过邀请链接直接体验人格、好友挑战和年度榜单。链接只打开演示，不携带个人记录。
+
 ## 1.3.0 · Two truths, one lie / 两真一假
 
 - Pick a year with at least 12 recorded prompts. Play on one device, copy three clues, or send a quiz PNG and a separate answer card. Review the clues before sharing because they can reveal habits.
