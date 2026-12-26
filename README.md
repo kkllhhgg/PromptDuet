@@ -173,6 +173,7 @@ From a source checkout, open `index.html` directly or run `node build.cjs` with 
 | Example source | Accepted shape | Limits |
 |---|---|---|
 | ChatGPT | JSON array with `mapping`, `current_node`, user messages with Unix `create_time` | Counts visible branch only |
+| DeepSeek | ZIP or JSON with a conversation ID and a message tree in `conversations.json` | Counts each node with nonempty REQUEST text once across all branches using its inserted_at time. Ignores replies, reasoning and attachments. Tested on synthetic examples. |
 | Claude | JSON conversations with `chat_messages`, `sender: human` and `created_at` | No inferred branch selection |
 | Codex | JSONL `event_msg` with `payload.type=user_message` and ISO timestamp | Ignores alternate response items |
 | Claude Code | JSONL `user` with user text and timestamp | Skips tool results, sidechains, compact summaries and meta flags |
