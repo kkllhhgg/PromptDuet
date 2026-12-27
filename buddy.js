@@ -168,6 +168,10 @@ function installBuddy() {
     artist = Lineup.member(id,lang)
     el('buddyName').textContent = state.name.trim() || (state.kind==='custom' ? tr('My buddy','我的伙伴') : artist.name)
     stage.style.setProperty('--tint', artist.light)
+    el('petRoam').textContent = tr('Windows pet ↓','桌面漫游 ↓')
+    el('roamHelp').textContent = tr(
+      'Windows · Drag the .pet file onto PromptDuet.exe v1.6+. Right-click the pet to pause or exit.',
+      'Windows · 把 .pet 文件拖到 v1.6 以上的 PromptDuet.exe 图标上。右键宠物可暂停或退出。')
     refresh(reset,artist.light)
     image = art(reset)
   }
@@ -175,6 +179,12 @@ function installBuddy() {
     if ((state.name || state.line || image) &&
         !confirm(tr('Save a PNG including your buddy, name and greeting?', '保存含伙伴形象、昵称与口头禅的 PNG 卡片？'))) return
     saveCanvas(portrait(artist,state,image,el('buddyName').textContent),'buddy.png')
+  }
+  el('petRoam').onclick = () => {
+    const url = URL.createObjectURL(walkingSkin(artist,state,image))
+    download(url,'pet')
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+    say(tr('Drag the .pet file onto PromptDuet.exe','把 .pet 文件拖到 PromptDuet.exe 图标上'))
   }
   let timer, sequence, attempt, day, context
   const start = el('echoStart'),
