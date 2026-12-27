@@ -9,7 +9,7 @@ function installBuddy() {
     if (mini) mini.message.textContent = s
   }
   const tr = (en, cn) => (lang === 'zh' ? cn : en)
-  let state = Bond.fresh(),
+  let state = PetLife.fresh(),
     artist,
     frame,
     last = 0,
@@ -94,8 +94,8 @@ function installBuddy() {
     file.value = ''
     if (!item) return
     try {
-      if (item.size > 512) throw Error('size')
-      const loaded = BuddySave.parse(await item.text())
+      if (item.size > BuddySave.limit) throw Error('size')
+      const loaded = BuddySave.upgrade(BuddySave.parse(await item.text()))
       if (
         !room.open ||
         !confirm(
@@ -119,7 +119,7 @@ function installBuddy() {
   }
   function play(won = false) {
     const previous = state
-    state = Bond.visit(state, Bond.day(), won)
+    state = PetLife.interact(state, won ? 'echo' : 'pat')
     if (remember.checked) persist()
     hit = performance.now()
     stats()
@@ -274,7 +274,7 @@ function installBuddy() {
       try {
         const saved = BuddySave.load(localStorage)
         remember.checked = !!saved
-        if (saved) state = saved
+        if (saved) state = BuddySave.upgrade(saved)
       } catch {
         storageError()
       }
