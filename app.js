@@ -57,7 +57,7 @@ const dict = {
     buddySave: 'Export save',
     buddyLoad: 'Restore save',
     buddyPrivacy:
-      'Only totals and last visit and win dates. Uncheck to erase the browser copy. Export before moving this HTML.',
+        'Saves progress, care, settings, name, greeting and custom artwork locally. Uncheck to erase the browser copy. Keep exported saves private.',
     fmTitle: 'GitHub profile card',
     fmColor: 'Sleeve',
     fmNight: 'Midnight',
@@ -285,7 +285,7 @@ const dict = {
     buddySave: '导出存档',
     buddyLoad: '恢复存档',
     buddyPrivacy:
-      '只记录总天数、星星数及最近互动与获胜日期。取消勾选会删除浏览器存档。移动网页文件前请先导出。',
+        '在本机记录进度、互动、设置、昵称、口头禅和自定义图片。取消勾选会删除浏览器存档。请妥善保管导出文件。',
     fmTitle: 'GitHub 主页卡片',
     fmColor: '唱片封套',
     fmNight: '午夜',

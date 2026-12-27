@@ -1,10 +1,12 @@
-const BuddySave = ((bond) => {
+const BuddySave = ((bond, pet) => {
   const key = 'PromptDuet.buddy.v1'
+  const limit = 92000
   function parse(text) {
-    if (typeof text !== 'string' || text.length > 512) throw Error('size')
+    if (typeof text !== 'string' || text.length > limit) throw Error('size')
     const data = JSON.parse(text),
       blank = bond.fresh()
-    if (data?.format !== blank.format || Object.keys(data).length !== Object.keys(blank).length)
+    if (data?.format !== pet.format &&
+        (data?.format !== blank.format || Object.keys(data).length !== Object.keys(blank).length))
       throw Error('format')
     const { days, last, stars, win } = data
     for (const n of [days, last, stars, win])
@@ -16,6 +18,7 @@ const BuddySave = ((bond) => {
     }
     if (days > 3000000 || stars > days || win > last || !!days !== !!last || !!stars !== !!win)
       throw Error('totals')
+    if (data.format === pet.format) return pet.validate(data)
     return { format: blank.format, days, last, stars, win }
   }
   function load(store) {
@@ -26,6 +29,8 @@ const BuddySave = ((bond) => {
     if (state === null) store.removeItem(key)
     else store.setItem(key, JSON.stringify(parse(JSON.stringify(state))))
   }
-  return { parse, load, save }
-})(typeof module === 'undefined' ? Bond : require('./bond.js'))
+  const upgrade = state => state.format === pet.format ? state : pet.fresh(state)
+  return { parse, load, save, upgrade, limit }
+})(typeof module === 'undefined' ? Bond : require('./bond.js'),
+   typeof module === 'undefined' ? PetLife : require('./petlife.js'))
 if (typeof module !== 'undefined') module.exports = BuddySave
