@@ -1,13 +1,30 @@
-// Build a self-contained site. Only the files listed here belong on gh-pages.
 const fs = require('node:fs')
-require('./build.cjs')
-fs.mkdirSync('dist/pages', { recursive: true })
-const page = fs.readFileSync('dist/PromptDuet.html', 'utf8')
-const preview = `<meta property="og:title" content="PromptDuet — Your AI, on vinyl" />
-  <meta property="og:description" content="Play 12 seconds of demo music, then turn your own AI chat activity into a record. No uploads." />
-  <meta property="og:image" content="https://kkllhhgg.github.io/PromptDuet/sleeve.png" />
-  <meta property="og:image:alt" content="A lavender PromptDuet sleeve and a black record with a pink label" />
-  <meta name="twitter:card" content="summary_large_image" />`
-fs.writeFileSync('dist/pages/index.html', page.replace('<title>', preview + '\n  <title>'))
-fs.copyFileSync('docs/sleeve.png', 'dist/pages/sleeve.png')
-fs.writeFileSync('dist/pages/.nojekyll', '')
+const path = require('node:path')
+const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/\r\n?/g, '\n')
+
+// Keep the sampler independent of the downloadable app. Share the actual drawing
+// room, including its responsive styling, without modifying the offline artifact.
+function sampler() {
+  const studio = read('index.html')
+  const room = studio.match(/<dialog id="pressRoom"[\s\S]*?<\/dialog>/)?.[0]
+  const css = studio.match(/^    #pressRoom \{[\s\S]*?(?=  <\/style>)/m)?.[0]
+  if (!room || !css || !css.includes('#pressPad') || css.includes('<')) {
+    throw Error('Drawing room structure changed. Check the Pages sampler.')
+  }
+  const modules = ['core', 'archive', 'sound', 'cover', 'groove', 'press', 'web/player']
+  const scripts = modules.map(name => '<script>\n' + read(name + '.js') + '\n</script>').join('\n')
+  const icon = require('./desktop/icon.cjs').toString('base64')
+  return read('web/index.html')
+    .replace('<!-- style -->', () => '<link rel="icon" href="data:image/x-icon;base64,' +
+      icon + '">\n<style>\n' + read('web/style.css') + '\n' + css + '</style>')
+    .replace('<!-- drawing -->', () => room)
+    .replace('<!-- scripts -->', () => scripts)
+}
+
+if (require.main === module) {
+  fs.mkdirSync('dist/pages', { recursive: true })
+  fs.writeFileSync('dist/pages/index.html', sampler())
+  fs.copyFileSync('docs/sleeve.png', 'dist/pages/sleeve.png')
+  fs.writeFileSync('dist/pages/.nojekyll', '')
+}
+module.exports = sampler

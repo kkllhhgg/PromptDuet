@@ -1,0 +1,70 @@
+// Run after node pages.cjs with Playwright and CHROME_PATH, as for browser.cjs.
+const { chromium } = require('playwright')
+const { pathToFileURL } = require('node:url')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const url = pathToFileURL('dist/pages/index.html').href
+const repo = 'https://github.com/kkllhhgg/PromptDuet'
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH })
+  try {
+    const issues = []
+    fs.mkdirSync('artifacts', { recursive: true })
+    for (const [locale, width] of [['en-US', 1280], ['zh-CN', 390]]) {
+      const page = await browser.newPage({locale, viewport: {width, height: 850}, offline: true})
+      page.setDefaultTimeout(5000)
+      page.on('pageerror', e => issues.push(e.message))
+      page.on('request', r => { if (/^https?:/.test(r.url())) issues.push(r.url()) })
+      await page.goto(url)
+      assert.equal(await page.getAttribute('html', 'lang'), locale.slice(0, 2) === 'zh' ? locale : 'en')
+      assert.equal(await page.getAttribute('nav a', 'href'), repo)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.screenshot({path: 'artifacts/pages-' + locale + '.png', fullPage: true})
+      await page.click('#record')
+      await page.waitForFunction(() => document.querySelector('#music').currentTime > 0)
+      await page.click('#play')
+      await page.click('#choose')
+      await page.setInputFiles('#files', {name:'invalid.json', mimeType:'application/json', buffer:Buffer.from('[]')})
+      await page.waitForSelector('#feedback:not(:empty)')
+      await page.setInputFiles('#files', 'docs/log-before.jsonl')
+      await page.waitForSelector('#importRoom', {state: 'hidden'})
+      assert.match(await page.textContent('#status'), /\d/)
+      await page.click('#pair')
+      const code = await page.inputValue('#code')
+      await page.fill('#other', 'not valid')
+      await page.click('#mix .primary')
+      await page.waitForSelector('#error:not(:empty)')
+      await page.fill('#other', code)
+      await page.click('#mix .primary')
+      assert.match(await page.textContent('#status'), /100%/)
+      for (const type of ['png','wav']) {
+        const [file] = await Promise.all([page.waitForEvent('download'), page.click('#' + type)])
+        assert.ok(file.suggestedFilename().endsWith('.' + type))
+        assert.ok(fs.statSync(await file.path()).size > 1000)
+      }
+      await page.click('#reset')
+      assert.equal(await page.textContent('#status'), '')
+      await page.click('#language')
+      assert.equal(await page.getAttribute('html', 'lang'), locale === 'en-US' ? 'zh-CN' : 'en')
+      await page.goto(url + '#draw')
+      await page.waitForSelector('#pressRoom[open]')
+      await page.click('#pressClear')
+      assert.ok(await page.isDisabled('#pressPlay'))
+      await page.click('#pressPad')
+      await page.click('#pressPlay')
+      await page.waitForFunction(() => document.querySelector('#pressAudio').currentTime > 0)
+      await page.click('#pressPair')
+      assert.match(await page.inputValue('#pressCode'), /^PD1-/)
+      await page.click('#pressClose')
+      await page.close()
+    }
+    assert.deepEqual(issues, [])
+    console.log('Pages sampler passed offline in English and Chinese.')
+  } finally {
+    await browser.close()
+  }
+}
+run().catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})
