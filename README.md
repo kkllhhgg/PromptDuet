@@ -2,11 +2,13 @@
 
 [![PromptDuet — Your AI, on vinyl. Open the 12-second demo](docs/sleeve.png)](https://kkllhhgg.github.io/PromptDuet/)
 
-**[▶ Try the live studio](https://kkllhhgg.github.io/PromptDuet/)** · [Draw a record](https://kkllhhgg.github.io/PromptDuet/#draw) · [Find your persona](https://kkllhhgg.github.io/PromptDuet/#persona) · [Play two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge) · [Annual awards](https://kkllhhgg.github.io/PromptDuet/#awards)
+**[▶ Try the web sampler](https://kkllhhgg.github.io/PromptDuet/)** · [Draw a record](https://kkllhhgg.github.io/PromptDuet/#draw) · Preview [AI persona](https://kkllhhgg.github.io/PromptDuet/#persona) / [Two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge) / [Annual awards](https://kkllhhgg.github.io/PromptDuet/#awards)
 
 **Hear when you talk to AI.** Each second plays two hours of your day. Click the record to hear the demo, then import your own chat history for a personal mix. No sign-up. Your files stay in your browser.
 
-[**Download for Windows (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**Offline web app (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
+**Free full studio** · [**Download for Windows (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**Offline web app (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [中文说明](README.zh-CN.md) · [Sample WAV](docs/duet.wav) · [Contribute](CONTRIBUTING.md)
+
+Play, import locally, draw, duet by code and save a cover or WAV in the web sampler. For your AI persona, topic galaxy, year in review and desk buddy, open either download above. Both include the full studio. Choose your files again to use them there. The sampler never transfers them.
 
 Star the repo to find the studio again. For release alerts, choose **Watch → Custom → Releases**.
 
@@ -31,7 +33,7 @@ Pick A, B or C from this demo round before opening the answer.
 
 </details>
 
-Open [Two truths, one lie](https://kkllhhgg.github.io/PromptDuet/#challenge). Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
+In either download, open **Two truths, one lie**. Pick a year with at least 12 recorded prompts. Copy the quiz or send the question PNG to friends. When they reply, reveal the correction and save the answer PNG. The quiz uses only recorded activity. Missing history can change the result. Clues can reveal habits, so check them before sharing.
 
 ### My annual awards · v1.2
 
@@ -45,7 +47,7 @@ Choose an unlocked title to see why it fits. The ten designs include **Midnight 
 
 Download and double-click `PromptDuet.exe`. The launcher is unsigned. The launcher opens the embedded studio in Edge or Chrome app mode with a separate profile. No server, account or runtime installation on a typical Windows 10/11 PC. The portable HTML remains available. [Desktop guide and local builds](docs/desktop.md).
 
-### Your first 12 seconds
+### Your first 12 seconds in the full studio
 
 1. Open PromptDuet and click the record or **Play demo**. The two colors represent your part and a second voice. Try **Solo** to hear the difference.
 2. Select **Import history** to choose your export or open a saved library. The record changes with the selected period. **Cover PNG** saves the full square artwork.
@@ -55,7 +57,7 @@ Download and double-click `PromptDuet.exe`. The launcher is unsigned. The launch
 
 ![The rooftop stage](docs/buddy.png)
 
-Open the studio online or offline. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
+Open the offline HTML or Windows app. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
 
 Tap the performer to count today. **Daily echo** flashes four notes. Repeat them on the numbered pads for one star per local day. Sound is optional. Quiet mode pauses idle movement and mutes the notes. All eight performers share progress, including demo play. The stage changes after 1, 3, 7, 14 and 30 active days. Taking time off costs nothing.
 
@@ -200,5 +202,7 @@ A `PD1` code contains 12 hex digits of relative activity and a two-digit typo ch
 ## Verify and contribute
 
 Run `npm test` and `node build.cjs`. Optional browser tests require Playwright and Chromium. Install with `npm install --no-save playwright` and `npx playwright install chromium` or point `CHROME_PATH` to a local Chrome executable. Run `node browser.cjs`. Test outputs live in `artifacts/`.
+
+Run `node pages.cjs` to build the web sampler separately. Open `dist/pages/index.html` to try it. Run `node test/pages-browser.cjs` for bilingual browser checks covering previews, links and local exports.
 
 The parsing and exchange format live in `core.js`. `sound.js` renders PCM, `cover.js` draws the sleeve, and `app.js` connects the controls. Useful first contributions include synthetic format fixtures, more accessible playback controls and original instrument presets. Never attach personal chat logs. Please describe the expected result and how you verified it. AI-assisted prototype, MIT license.
