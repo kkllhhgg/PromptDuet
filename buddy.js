@@ -49,6 +49,7 @@ function installBuddy() {
   function stats() {
     const level = PetLife.level(state), next = PetLife.thresholds[level], xp = PetLife.xp(state)
     const done = PetLife.today(state)
+    tourBook(state,done,tr)
     el('buddyRank').textContent = 'Lv.' + level + ' · ' + state.days +
       tr(state.days === 1 ? ' day' : ' days',' 天') + ' · ★ ' + state.stars
     el('petXP').textContent = xp + (next ? ' / ' + next : '') + ' XP'
@@ -303,6 +304,7 @@ function installBuddy() {
       : tr(['That tickles!', 'I saved you a seat.', 'Tiny paws. Big sound.'],
            ['好痒呀！','前排给你留了座。','爪子很小，音量很大。'])[Math.floor(Math.random()*3)]
     say(message + (gain ? '  +' + gain + ' XP' : '') +
+      (state.shows > before.shows ? tr('  ✦ Stamp!', '  ✦ 新印章！') : '') +
       (PetLife.level(state) > PetLife.level(before) ? '  ✦ Lv.' + PetLife.level(state) : ''))
   }
   el('petPat').onclick = () => care('pat')

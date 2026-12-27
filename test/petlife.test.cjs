@@ -29,3 +29,16 @@ test('legacy stars and visits count toward unlocks with no loss on a break', () 
   assert.equal(pet.validate(s),s)
   assert.equal(pet.validate(pet.interact(s, 'echo', d+1)).stars,6)
 })
+test('a tour stop needs all three actions, survives gaps and cannot repeat in a day',()=>{
+  let v=pet.fresh()
+  for (let i=1;i<=8;i++) {
+    const day=d+i*2
+    v=pet.interact(v,'feed',day)
+    v=pet.interact(v,'ball',day)
+    assert.equal(v.shows,i-1)
+    for(const a of ['pat','ball','feed','echo']) v=pet.interact(v,a,day)
+    assert.equal(pet.validate(v).shows,i)
+  }
+  assert.throws(()=>pet.validate({...v,shows:0}))
+  assert.throws(()=>pet.validate({...v,shows:9}))
+})
