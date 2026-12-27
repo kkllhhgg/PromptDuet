@@ -11,13 +11,14 @@ function sampler() {
   if (!room || !css || !css.includes('#pressPad') || css.includes('<')) {
     throw Error('Drawing room structure changed. Check the Pages sampler.')
   }
-  const modules = ['core', 'archive', 'sound', 'cover', 'groove', 'press', 'web/player']
+  const modules = ['core', 'archive', 'sound', 'cover', 'groove', 'press', 'web/sleeves', 'web/player']
   const scripts = modules.map(name => '<script>\n' + read(name + '.js') + '\n</script>').join('\n')
   const icon = require('./desktop/icon.cjs').toString('base64')
   return read('web/index.html')
     .replace('<!-- style -->', () => '<link rel="icon" href="data:image/x-icon;base64,' +
       icon + '">\n<style>\n' + read('web/style.css') + '\n' + css + '</style>')
-    .replace('<!-- drawing -->', () => room)
+    .replace('<!-- drawing -->', () => room.replace('<canvas id="pressArt"',
+      '<a class="repo nudge" data-i="next" hidden></a>\n    <canvas id="pressArt"'))
     .replace('<!-- scripts -->', () => scripts)
 }
 

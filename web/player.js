@@ -5,9 +5,16 @@ let lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 const labels = {
   edition: ['WEB SAMPLER', '在线体验版'],
   header: ['Full studio on GitHub ↗', 'GitHub 完整版 ↗'],
+  next: ['Meet your AI persona · Free on GitHub ↗', '测测 AI 人格 · 去 GitHub 获取完整版 ↗'],
+  collection: ['Flip the record.', '翻到 B 面，听见更多。'],
+  preview: ['Preview six tracks from the free full studio. Once downloaded, import your chats again to make them yours.', '点开下方封套，预览完整版的六种玩法。下载后重新导入记录，就能生成你自己的结果。'],
+  peek: ['FULL STUDIO · PREVIEW', '完整版 · 玩法预览'],
+  download: ['Get the free studio on GitHub ↗', '去 GitHub 免费下载完整版 ↗'],
+  formats: ['Choose the offline HTML or Windows app in the README.', '在仓库首页选择离线 HTML 或 Windows 客户端，双击打开。'],
+  star: ['Enjoyed the record? Give PromptDuet a Star to find it again.', '喜欢这张唱片？欢迎点个 Star 收藏 PromptDuet。'],
   title: ['Your AI chats,', '把 AI 对话'],
   vinyl: ['on vinyl.', '变成唱片。'],
-  intro: ['A day in 12 seconds. Each beat follows two hours of your chat activity. Try the demo, then make your own.', '把一天浓缩成 12 秒，每秒对应两小时的提问节奏。先听听示例，再做一张自己的。'],
+  intro: ['Each second plays two hours of your chat activity. Hear the demo, then make your own 12-second mix.', '把一天浓缩成 12 秒，每秒对应两小时的提问节奏。先听听示例，再做一张自己的。'],
   import: ['Import chats', '导入记录'],
   draw: ['✎ Draw a record', '✎ 手绘唱片'],
   privacy: ['Processed on this device · No uploads or account', '仅在本机处理 · 无需上传或注册'],
@@ -181,10 +188,14 @@ function translate() {
   el('language').textContent = lang === 'zh' ? 'EN' : '中文'
   document.querySelectorAll('[data-i]').forEach(node => node.textContent = t(node.dataset.i))
   document.querySelectorAll('.close').forEach(btn => btn.setAttribute('aria-label', t('close')))
+  showSleeves()
   describe()
 }
 function route() {
+  document.querySelector('dialog[open]')?.close()
   if (location.hash === '#draw') el('pressOpen').click()
+  const sleeve = sleeves.find(item => '#' + item.id === location.hash)
+  if (sleeve) preview(sleeve)
 }
 document.querySelectorAll('.repo').forEach(link => {
   link.href = repo
@@ -197,6 +208,13 @@ el('language').onclick = () => {
   translate()
 }
 installPress()
+for (const room of ['studio', 'pressRoom']) {
+  const section = el(room)
+  const reveal = () => { section.querySelector('.nudge').hidden = false }
+  section.querySelector('audio').addEventListener('ended', reveal)
+  section.querySelectorAll(room === 'studio' ? '#png, #wav' : '#pressPNG, #pressWAV')
+    .forEach(button => button.addEventListener('click', reveal))
+}
 render()
 translate()
 window.onhashchange = route

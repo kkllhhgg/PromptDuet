@@ -103,3 +103,48 @@ dialog p:empty { margin:0 }
   nav > * { font-size:11px; padding:6px }
   #language { padding:3px }
 }
+
+.nudge { display:inline-block; margin-top:12px; padding:0; border:0; font-size:14px; text-wrap:balance }
+.nudge:hover { text-decoration:underline }
+.collection { border-top:1px solid #ffffff25; padding:42px 0 0 }
+.collection h2 { margin:12px 0 0; font-size:clamp(26px,3.4vw,46px); line-height:1.2; letter-spacing:-.045em }
+.collection p { max-width:none; margin:12px 0 24px }
+#sleeves { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+#sleeves button {
+  display:flex; align-items:center; gap:18px; text-align:left; padding:14px;
+  font-size:18px; background:#ffffff06; border-radius:17px; border-color:#ffffff25;
+}
+#sleeves button:hover { background:#ffffff0c; border-color:var(--lav); color:var(--cream) }
+#sleeves button:after { content:'›'; font:24px Arial; color:var(--lav); margin-left:auto }
+#sleeves svg, #illustration svg {
+  width:clamp(62px,6.3vw,86px); flex:none; border-radius:9px; fill:#241c38;
+  background-image:repeating-radial-gradient(circle at 0% 0%,transparent 0 6px,#fffbff49 7px 8px);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #sleeves svg { transition:transform .25s }
+  #sleeves button:hover svg { transform:rotate(-6deg) }
+}
+#sleeves small, .cta small { display:block; font-weight:400; margin-top:4px }
+.cta { display:flex; align-items:center; gap:4%; margin-top:28px; padding:28px; border-radius:20px; background:#30264a }
+.cta > div:first-child { text-align:center }
+.cta .primary, #detail .primary { display:inline-block }
+.cta small { margin-top:10px; font-family:monospace }
+.cta p { margin:3px 0 0; font-size:14px }
+#detail { text-align:center }
+#illustration svg { width:142px; transform:rotate(-6deg); margin:12px 0 20px; box-shadow:6px 6px 0 #110d21 }
+#detail small { display:block; margin:20px 0 10px }
+@media(max-width:1040px) {
+  #sleeves { grid-template-columns:repeat(2,1fr) }
+  .cta { flex-direction:column; gap:15px; text-align:center }
+}
+@media(max-width:600px) {
+  #sleeves { gap:10px }
+  #sleeves button { display:block; font-size:15px; padding:12px }
+  #sleeves button:after { display:none }
+  #sleeves svg { display:block; width:100%; margin-bottom:8px }
+  #sleeves small { font-size:12px }
+  .collection { padding-top:28px }
+  .collection p { font-size:14px }
+  .cta { padding:18px 12px; font-size:14px }
+  .cta .primary, #detail .primary { padding:10px 14px }
+}

@@ -53,10 +53,31 @@
         <button id="reset" data-i="reset" hidden></button>
       </div>
       <div id="status" role="status"></div>
+      <a class="repo nudge" data-i="next" hidden></a>
     </div>
   </section>
-  <!-- collection -->
+  <section class="collection" aria-labelledby="collectionTitle">
+    <div class="kicker"><span>SIDE B</span> / FULL STUDIO</div>
+    <h2 id="collectionTitle" data-i="collection"></h2>
+    <p data-i="preview"></p>
+    <div id="sleeves"></div>
+    <div class="cta">
+      <div>
+        <a class="repo primary" data-i="download"></a>
+        <small>github.com/kkllhhgg/PromptDuet</small>
+      </div>
+      <div><strong data-i="formats"></strong><p data-i="star"></p></div>
+    </div>
+  </section>
 </main>
+<dialog id="detail" aria-labelledby="featureName">
+  <div class="row"><strong class="kicker" data-i="peek"></strong><button class="close">×</button></div>
+  <div id="illustration"></div>
+  <h2 id="featureName"></h2>
+  <p id="featureDescription"></p>
+  <small data-i="formats"></small>
+  <a class="repo primary" data-i="download"></a>
+</dialog>
 <dialog id="importRoom" aria-labelledby="importTitle">
   <div class="row"><h2 id="importTitle" data-i="import"></h2><button class="close">×</button></div>
   <p data-i="sources"></p><p data-i="local"></p>
