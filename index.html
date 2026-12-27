@@ -1741,6 +1741,19 @@
     #buddyStage #resetColor { font-size:13px; padding:8px }
     #petScene .keepsakes { display:flex; justify-content:center; gap:10px; margin:12px 0 }
     #buddyStage .keepsakes button { color:var(--tint); flex:1; background:transparent; border:1px dashed #78638e }
+    #petArt label { font-size:13px }
+    #petArt input { margin:0; width:56px; height:36px; padding:2px; cursor:pointer }
+    #petArt p { font-size:14px; margin:10px 0; line-height:1.5 }
+    #artTools { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin:9px 0 }
+    #buddyStage #artTools button { padding:8px 10px; font-size:13px }
+    #artBoard {
+      display:block; width:min(232px,100%); height:auto; margin:auto; border-radius:12px;
+      touch-action:none; cursor:crosshair; image-rendering:pixelated;
+      background:repeating-conic-gradient(#382c50 0% 25%,#48385c 25% 50%) 0 0/22px 22px
+    }
+    #buddyStage #artApply { background:var(--tint); color:#171326 }
+    #buddyStage #artStatus { display:block; margin:6px 0; color:#ffe597 }
+    #buddyStage #artLock { padding:24px 15px; border:1px dashed #9278ac; border-radius:16px; background:#29213e }
     #buddyOpen {
       color: #fdd6ac;
       border: 1px solid #895e48;
@@ -3617,6 +3630,7 @@
         </div>
         <div id="petTabs">
           <button data-panel="petCare"></button><button data-panel="petCloset"></button>
+          <button data-panel="petArt"></button>
         </div>
         <div id="petCare">
           <div id="petActions"><button id="petPat"></button><button id="petBall"></button></div>
@@ -3639,6 +3653,22 @@
           <div class="swatches"><label><span></span><input type="color" id="petColor"></label><button id="resetColor"></button></div>
           <button id="petShuffle" class="wide"></button>
           <small id="petHelp" class="wide"></small>
+        </div>
+        <div id="petArt" hidden>
+          <p id="artLock"></p>
+          <div id="artEditor" hidden>
+            <canvas id="artBoard" width="128" height="128" tabindex="0"></canvas>
+            <div id="artTools">
+              <input type="color" id="artInk" value="#ffbe79">
+              <button id="artErase" aria-pressed="false"></button>
+              <button id="artUndo"></button><button id="artClear"></button>
+              <button id="artPick"></button><button id="artApply"></button>
+              <button id="artForget"></button>
+            </div>
+            <input type="file" id="artFile" accept="image/png,image/jpeg,image/webp" hidden>
+            <small id="artHint"></small>
+            <small role="status" id="artStatus"></small>
+          </div>
         </div>
         <details id="buddyMemory">
           <summary data-i="buddyMemory"></summary>
@@ -4073,6 +4103,7 @@
   <script src="plush.js"></script>
   <script src="snacks.js"></script>
   <script src="closet.js"></script>
+  <script src="petart.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
   <script src="echo.js"></script>
