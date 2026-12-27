@@ -1564,8 +1564,12 @@
     }
     #buddyRoom {
       padding: 0;
-      width: 382px;
+      width: 960px;
       max-width: 96vw;
+      max-height: 94dvh;
+      background: #171326;
+      border: 1px solid #78688a;
+      border-radius: 26px;
     }
     #buddyStage {
       background: #171326;
@@ -1679,6 +1683,46 @@
     }
     #buddyStage .nestTools {
       margin-top: 12px;
+    }
+    #petPanels { display:grid; grid-template-columns:1.12fr 1fr; align-items:start; }
+    #buddyStage { background:radial-gradient(ellipse at 12% 0,#362855,transparent 55%),#191429; }
+    #buddyStage .petIntro { padding:18px 22px; flex-wrap:nowrap }
+    #buddySource { margin-left:auto; text-align:right }
+    #buddyName { overflow-wrap:anywhere; text-align:left; font-size:24px }
+    #buddyStage #buddyClose { border-radius:50%; width:36px; height:36px; flex:none; font-size:23px }
+    #buddyStage button:not(:disabled):hover { box-shadow:0 0 0 1px var(--tint) inset }
+    #petScene { padding:0 0 12px 20px; min-width:0 }
+    #buddyPet, #buddyCanvas { border-radius:20px; overflow:hidden }
+    #buddyStage #buddyPet { display:block; background:#211936 }
+    #buddyLine { margin:12px auto 2px; font-size:16px; overflow-wrap:anywhere; color:var(--tint) }
+    #petScene .nestTools { margin:15px 0 0 }
+    #petScene small[data-i] { text-align:center }
+    #buddyStage .petDesk { padding:0 22px 18px; min-width:0; text-align:left }
+    .petStats { padding:15px 16px; background:#302742; border-radius:18px }
+    #buddyRank { color:var(--tint); font-size:15px }
+    #buddyBar { display:block; margin:9px 0; height:7px }
+    #petActions, #petSnacks, #petTabs { display:flex; gap:8px; margin:12px 0 }
+    #buddyStage #petActions button, #buddyStage #petSnacks button { flex:1; padding:9px 4px }
+    #buddyStage #petSnacks button { flex-direction:column; background:#29213d; gap:3px; border:1px solid #ffffff17 }
+    #buddyStage button[data-done=true] { color:#c9f99b }
+    #buddyStage .petCaption { display:block; margin-top:15px; font-weight:600 }
+    #buddyStage #petSnacks button[data-fave=true] { border-color:#ffd98b; color:#ffd98b }
+    #petSnacks canvas { width:58px; height:48px; display:block }
+    #buddyStage #echoStart { background:var(--tint); color:#171326 }
+    #buddyMemory { border-top:1px solid #ffffff20; padding-top:11px }
+    #buddyResult { display:block; margin-top:6px }
+    #buddyStage .petStatus { color:#eedb9a; font-size:12px }
+    @media(max-width:780px) {
+      #buddyRoom { width:480px }
+      #petPanels { display:block }
+      #petScene { padding:0 14px 14px }
+      #buddyStage .petDesk, #buddyStage .petIntro { padding:12px 14px }
+      #buddyStage .petDesk { padding-top:0 }
+      #buddyName { font-size:20px }
+      #buddyStage .nestRow { gap:6px }
+      #buddyStage button:not(#buddyPet) { font-size:13px; padding:10px }
+      #buddyStage #buddyPin, #buddyStage #buddyQuiet { padding:9px 5px }
+      #buddyStage #buddyRank { font-size:13px }
     }
     #buddyOpen {
       color: #fdd6ac;
@@ -3533,15 +3577,31 @@
   </footer>
   <dialog id="buddyRoom" aria-labelledby="buddyName">
     <div id="buddyStage">
-      <div class="nestRow nestPad">
+      <div class="nestRow nestPad petIntro">
         <h2 id="buddyName"></h2>
         <small id="buddySource"></small><button id="buddyClose">×</button>
       </div>
-      <button id="buddyPet"><canvas id="buddyCanvas" width="760" height="480"></canvas></button>
-      <div class="nestPad">
+      <div id="petPanels">
+      <div id="petScene">
+        <button id="buddyPet"><canvas id="buddyCanvas" width="1140" height="720"></canvas></button>
         <p id="buddyLine" role="status"></p>
-        <div class="nestRow"><b id="buddyRank"></b><span id="buddyNext"></span></div>
-        <progress id="buddyBar" aria-labelledby="buddyNext"></progress>
+        <small data-i="buddyHint"></small>
+        <div class="nestRow nestTools">
+          <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
+          <button id="buddyPin" data-i="buddyPin"></button>
+        </div>
+      </div>
+      <div class="nestPad petDesk">
+        <div class="petStats">
+          <div class="nestRow"><b id="buddyRank"></b><small id="petXP"></small></div>
+          <progress id="buddyBar" aria-labelledby="buddyNext"></progress>
+          <span id="buddyNext"></span>
+        </div>
+        <div id="petCare">
+          <div id="petActions"><button id="petPat"></button><button id="petBall"></button></div>
+          <small class="petCaption" id="petMenu"></small>
+          <div id="petSnacks"></div>
+          <small id="petTip"></small>
         <div class="nestRow nestTools">
           <button id="echoStart"></button>
           <label><input type="checkbox" id="echoAudio" /> <span data-i="echoSound"></span></label>
@@ -3550,10 +3610,6 @@
           <button disabled>1</button><button disabled>2</button><button disabled>3</button
           ><button disabled>4</button>
         </div>
-        <div class="nestRow nestTools">
-          <small data-i="buddyHint"></small>
-          <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
-          <button id="buddyPin" data-i="buddyPin"></button>
         </div>
         <details id="buddyMemory">
           <summary data-i="buddyMemory"></summary>
@@ -3568,6 +3624,8 @@
           </div>
         </details>
         <small id="buddyResult" role="status"></small>
+        <small id="petNotice" class="petStatus"></small>
+      </div>
       </div>
     </div>
   </dialog>
@@ -3984,6 +4042,7 @@
   <script src="memory.js"></script>
   <script src="stroll.js"></script>
   <script src="plush.js"></script>
+  <script src="snacks.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
   <script src="echo.js"></script>
