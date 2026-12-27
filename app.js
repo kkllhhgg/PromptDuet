@@ -911,6 +911,7 @@ localize()
 const entry = new Map([
   ['#challenge', 'bluffOpen'],
   ['#draw', 'pressOpen'],
+  ['#buddy', 'buddyOpen'],
   ['#persona', 'meet'],
   ['#awards', 'awardOpen'],
 ]).get(location.hash)

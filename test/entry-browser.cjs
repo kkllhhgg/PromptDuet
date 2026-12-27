@@ -4,6 +4,7 @@ module.exports = async (p) => {
   for (const [hash, room] of [
     ['challenge', 'bluffRoom'],
     ['draw', 'pressRoom'],
+    ['buddy', 'buddyRoom'],
     ['persona', 'passRoom'],
     ['awards', 'awardRoom'],
     ['import', null],
