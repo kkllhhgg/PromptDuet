@@ -17,7 +17,7 @@ function installBuddy() {
     quiet = false
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const walk = Stroll.start()
-  let image, motion = 0
+  let image, motion = 0, action
   function tick() {
     if (!room.open && !mini) return
     const now = performance.now()
@@ -33,7 +33,7 @@ function installBuddy() {
         Bond.level(state),
         still ? 0 : motion,
         still || phase === 1 ? 0 : Math.sin(phase * Math.PI) ** 2,
-        state, {walk, image},
+        state, {walk, image, action, phase},
       )
       last = now
     }
@@ -47,25 +47,30 @@ function installBuddy() {
   }
   reduced.addEventListener('change', draw)
   function stats() {
-    const rank = Bond.level(state),
-      next = Bond.milestones[rank + 1]
-    const titles = tr(
-      ['First sound', 'Busker', 'Opening act', 'Club star', 'Headliner', 'Legend'],
-      ['初次见面', '街头歌手', '暖场嘉宾', '驻场明星', '领衔主唱', '传奇乐手'],
-    )
-    el('buddyRank').textContent =
-      titles[rank] +
-      ' · ' +
-      state.days +
-      tr(state.days === 1 ? ' day' : ' days', ' 天') +
-      ' · ★ ' +
-      state.stars
-    const left = next - state.days
+    const level = PetLife.level(state), next = PetLife.thresholds[level], xp = PetLife.xp(state)
+    const done = PetLife.today(state)
+    el('buddyRank').textContent = 'Lv.' + level + ' · ' + state.days +
+      tr(state.days === 1 ? ' day' : ' days',' 天') + ' · ★ ' + state.stars
+    el('petXP').textContent = xp + (next ? ' / ' + next : '') + ' XP'
     el('buddyNext').textContent = next
-      ? tr(left + (left === 1 ? ' day' : ' days') + ' to level up', '再陪伴 ' + left + ' 天升级')
-      : tr('Top stage reached', '已登上最高舞台')
-    el('buddyBar').max = next || 30
-    el('buddyBar').value = Math.min(state.days, next || 30)
+      ? tr('Next level in ' + (next-xp) + ' XP', '还差 ' + (next-xp) + ' XP 升级')
+      : tr('Legendary duo', '传奇搭档')
+    el('buddyBar').max = next || xp
+    el('buddyBar').value = xp
+    for(const [i,id,en,cn] of [[1,'petPat','Pet','摸摸头'],[4,'petBall','Play ball','玩球']]) {
+      el(id).textContent = tr(en,cn) + (done&i ? '  ✓' : '  +3')
+      el(id).dataset.done = !!(done&i)
+    }
+    el('petMenu').textContent = tr('Snack bar · ♥ Today’s pick','投喂小铺 · ♥ 今日最爱') + (done&2?'  ✓':'  +3')
+    Array.from(el('petSnacks').children).forEach((btn,i)=>{
+      btn.dataset.fave = favorite() === i
+      btn.lastChild.textContent = (favorite() === i ? '♥ ' : '') +
+        tr(['Donut','Onigiri','Mint jelly'],['甜甜圈','小饭团','薄荷冻'])[i]
+    })
+    el('petTip').textContent = tr('Daily visit +5 · Each activity +3 · Echo win +4',
+      '每日首次陪伴 +5 · 三项互动各 +3 · 回声获胜 +4')
+    el('petNotice').textContent = remember.checked ? '' :
+      tr('Session only. Enable saving to keep your levels.', '当前只在本次保留，展开陪伴存档可记住进度。')
   }
   const remember = el('rememberBuddy'),
     result = el('buddyResult'),
@@ -88,7 +93,7 @@ function installBuddy() {
       storageError()
     }
   }
-  remember.onchange = persist
+  remember.onchange = () => { persist(true); stats() }
   el('buddySave').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' }))
     download(url, 'buddy.json')
@@ -123,9 +128,10 @@ function installBuddy() {
       result.textContent = tr('Invalid buddy save', '无效的伙伴存档')
     }
   }
-  function play(won = false) {
+  function play(kind = 'pat', food = 0) {
     const previous = state
-    state = PetLife.interact(state, won ? 'echo' : 'pat')
+    action = kind
+    state = PetLife.interact(state, kind, Bond.day(), food)
     if (remember.checked) persist()
     hit = performance.now()
     stats()
@@ -205,7 +211,7 @@ function installBuddy() {
           say(tr('A new tune is ready.', '新一天的曲子已更新。'))
           return
         }
-        const before = play(true)
+        const before = play('echo')
         say(
           before.stars === state.stars
             ? tr('Encore! Another star tomorrow.', '返场成功，明天再拿星星！')
@@ -225,16 +231,28 @@ function installBuddy() {
       }
     }
     if (sequence) finish()
-    const before = play()
-    say(
-      before.days !== state.days
-        ? tr('A new day together! ✦', '今天的陪伴星亮了！✦')
-        : tr(
-            ['One more song?', 'I saved you a seat.', 'Tiny paws. Big sound.'],
-            ['要不要再来一首？', '前排给你留了座。', '爪子很小，音量很大。'],
-          )[Math.floor(Math.random() * 3)],
-    )
+    care('pat')
   }
+  function favorite() {
+    return (Bond.day() + Cast.ids.indexOf(artist.id)) % 3
+  }
+  function care(kind, i) {
+    finish()
+    const before = play(kind, i)
+    const gain = PetLife.xp(state) - PetLife.xp(before)
+    const message = kind === 'feed'
+      ? (i === favorite() ? tr('You remembered my favorite!', '你居然记得我最爱吃这个！') :
+          tr(['Pink frosting on my nose!', 'Rice ball encore!', 'Minty little clouds.'],
+             ['鼻尖沾了粉色糖霜！','饭团也能安可吗？','薄荷味的小云朵。'])[i])
+      : kind === 'ball' ? tr('Catch it on the downbeat!', '看我踩着拍子接住它！')
+      : tr(['That tickles!', 'I saved you a seat.', 'Tiny paws. Big sound.'],
+           ['好痒呀！','前排给你留了座。','爪子很小，音量很大。'])[Math.floor(Math.random()*3)]
+    say(message + (gain ? '  +' + gain + ' XP' : '') +
+      (PetLife.level(state) > PetLife.level(before) ? '  ✦ Lv.' + PetLife.level(state) : ''))
+  }
+  el('petPat').onclick = () => care('pat')
+  el('petBall').onclick = () => care('ball')
+  setupSnacks(i => care('feed',i))
   el('buddyQuiet').onclick = () => {
     quiet = !quiet
     el('buddyQuiet').setAttribute('aria-pressed', String(quiet))

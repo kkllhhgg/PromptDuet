@@ -91,6 +91,17 @@ function paintNest(canvas, artist, rank, time, jump, pet, pose) {
     line('M-66 83C-87 72 -68 60 -66 70C-59 60 -47 72 -66 83','#ff88a8',cream,1.4)
     sparkle(64,97-22*jump,10,'#ffec92')
     sparkle(-50,50-16*jump,7,cream)
+    if (pose.action === 'feed' || pose.action === 'ball') {
+      const ball = pose.action === 'ball'
+      const t = pose.phase
+      const side = x > 190 ? -1 : 1
+      g.translate(side * (ball ? 72 + 26*Math.sin(t*Math.PI) : 94*(1-t)),
+        ball ? 184 - 78*Math.abs(Math.sin(t*Math.PI*2)) : 185-66*t-58*Math.sin(t*Math.PI))
+      const size = ball ? .78 : Math.min(1, (1-t)*3)
+      g.scale(size,size)
+      g.rotate(ball ? side*t*7 : .3-t*.6)
+      paintSnack(g,ball ? 3 : pet.snack)
+    }
   }
   g.restore()
 }
