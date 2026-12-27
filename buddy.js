@@ -52,8 +52,10 @@ function installBuddy() {
     el('buddyRank').textContent = 'Lv.' + level + ' · ' + state.days +
       tr(state.days === 1 ? ' day' : ' days',' 天') + ' · ★ ' + state.stars
     el('petXP').textContent = xp + (next ? ' / ' + next : '') + ' XP'
+    const unlock = tr(['','Outfits','Colors & scenery','Custom artwork','Crown & aurora','Velvet','Halo'],
+      ['','换装与表情','毛色与场景','自定义画室','皇冠与极光','丝绒礼服','星环'])[level]
     el('buddyNext').textContent = next
-      ? tr('Next level in ' + (next-xp) + ' XP', '还差 ' + (next-xp) + ' XP 升级')
+      ? tr((next-xp) + ' XP to ' + unlock, '再得 ' + (next-xp) + ' XP 解锁' + unlock)
       : tr('Legendary duo', '传奇搭档')
     el('buddyBar').max = next || xp
     el('buddyBar').value = xp
@@ -118,7 +120,7 @@ function installBuddy() {
       )
         return
       state = loaded
-      finish()
+      dress(true)
       stats()
       draw()
       hello()
@@ -132,13 +134,43 @@ function installBuddy() {
     const previous = state
     action = kind
     state = PetLife.interact(state, kind, Bond.day(), food)
+    if (PetLife.level(state) !== PetLife.level(previous)) refresh(false,artist.light)
     if (remember.checked) persist()
     hit = performance.now()
     stats()
     draw()
     return previous
   }
-  const hello = () => say(artist.line)
+  const hello = () => say(state.line.trim() || artist.line)
+  const refresh = installCloset(tr, () => state, customize, () => {
+    if (sequence) { finish(); hello() }
+  })
+  function customize(patch) {
+    state = PetLife.validate({...state, ...patch})
+    dress()
+    if (remember.checked) persist()
+    hello()
+    stats()
+    draw()
+  }
+  function dress(reset=false) {
+    if (reset) {
+      finish()
+      Object.assign(walk, Stroll.start())
+      hit = -Infinity
+    }
+    const id = ['auto','custom'].includes(state.kind) ?
+      Cast.identify(Duet.aggregate(months,key)).id : state.kind
+    artist = Lineup.member(id,lang)
+    el('buddyName').textContent = state.name.trim() || (state.kind==='custom' ? tr('My buddy','我的伙伴') : artist.name)
+    stage.style.setProperty('--tint', artist.light)
+    refresh(reset,artist.light)
+  }
+  el('petCard').onclick = () => {
+    if ((state.name || state.line || image) &&
+        !confirm(tr('Save a PNG including your buddy, name and greeting?', '保存含伙伴形象、昵称与口头禅的 PNG 卡片？'))) return
+    saveCanvas(portrait(artist,state,image,el('buddyName').textContent),'buddy.png')
+  }
   let timer, sequence, attempt, day, context
   const start = el('echoStart'),
     pads = Array.from(el('echoPads').children)
@@ -256,7 +288,7 @@ function installBuddy() {
   el('buddyQuiet').onclick = () => {
     quiet = !quiet
     el('buddyQuiet').setAttribute('aria-pressed', String(quiet))
-    if (!sequence) say(quiet ? tr('I’ll wait here.', '我在这里安静等你。') : artist.line)
+    if (!sequence) quiet ? say(tr('I’ll wait here.', '我在这里安静等你。')) : hello()
     draw()
   }
   function unpin() {
@@ -275,7 +307,7 @@ function installBuddy() {
     pin.disabled = true
     try {
       const result = await buddyWindow(
-        artist.name,
+        el('buddyName').textContent,
         t('buddyHint'),
         tr('Studio', '回工作区'),
         event => el('buddyPet').onclick(event),
@@ -313,10 +345,8 @@ function installBuddy() {
         storageError()
       }
     }
-    artist = Lineup.member(Cast.identify(Duet.aggregate(months, key)).id, lang)
-    el('buddyName').textContent = artist.name
+    dress(true)
     el('buddySource').textContent = t(months === sample ? 'sample' : 'local') + ' · ' + (key || t('all'))
-    stage.style.setProperty('--tint', artist.light)
     room.showModal()
     finish()
     room.scrollTop = 0

@@ -1724,6 +1724,23 @@
       #buddyStage #buddyPin, #buddyStage #buddyQuiet { padding:9px 5px }
       #buddyStage #buddyRank { font-size:13px }
     }
+    #petTabs { padding:4px; background:#100e1e; border-radius:14px }
+    #buddyStage #petTabs button { flex:1; background:transparent; padding:8px 4px; color:#c8bfdf; border:0 }
+    #buddyStage #petTabs button[aria-pressed=true] { background:var(--tint); color:#19142b; outline:none }
+    #petCloset { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+    #petCloset label { min-width:0; display:grid; gap:4px; font-size:12px; color:#cfc6dc }
+    #petCloset input, #petCloset select {
+      width:100%; padding:8px; margin:0; min-width:0; height:38px;
+      font:14px system-ui; color:#fff9ec; background:#302841; border-radius:9px; border:1px solid #ffffff20;
+    }
+    #petCloset input[type=color] { padding:3px; cursor:pointer }
+    #petCloset .wide { grid-column:1/-1 }
+    #petCloset option:disabled { color:#978aaa }
+    #petCloset .swatches { display:flex; align-items:end; gap:6px }
+    #petCloset .swatches label { flex:1 }
+    #buddyStage #resetColor { font-size:13px; padding:8px }
+    #petScene .keepsakes { display:flex; justify-content:center; gap:10px; margin:12px 0 }
+    #buddyStage .keepsakes button { color:var(--tint); flex:1; background:transparent; border:1px dashed #78638e }
     #buddyOpen {
       color: #fdd6ac;
       border: 1px solid #895e48;
@@ -3590,12 +3607,16 @@
           <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
           <button id="buddyPin" data-i="buddyPin"></button>
         </div>
+        <div class="keepsakes"><button id="petCard"></button></div>
       </div>
       <div class="nestPad petDesk">
         <div class="petStats">
           <div class="nestRow"><b id="buddyRank"></b><small id="petXP"></small></div>
           <progress id="buddyBar" aria-labelledby="buddyNext"></progress>
           <span id="buddyNext"></span>
+        </div>
+        <div id="petTabs">
+          <button data-panel="petCare"></button><button data-panel="petCloset"></button>
         </div>
         <div id="petCare">
           <div id="petActions"><button id="petPat"></button><button id="petBall"></button></div>
@@ -3610,6 +3631,14 @@
           <button disabled>1</button><button disabled>2</button><button disabled>3</button
           ><button disabled>4</button>
         </div>
+        </div>
+        <div id="petCloset" hidden>
+          <label><span></span><input id="petName" maxlength="16" autocomplete="off"></label>
+          <label><span></span><input id="petLine" maxlength="48" autocomplete="off"></label>
+          <div id="petSelectors" style="display:contents"></div>
+          <div class="swatches"><label><span></span><input type="color" id="petColor"></label><button id="resetColor"></button></div>
+          <button id="petShuffle" class="wide"></button>
+          <small id="petHelp" class="wide"></small>
         </div>
         <details id="buddyMemory">
           <summary data-i="buddyMemory"></summary>
@@ -4043,6 +4072,7 @@
   <script src="stroll.js"></script>
   <script src="plush.js"></script>
   <script src="snacks.js"></script>
+  <script src="closet.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
   <script src="echo.js"></script>
