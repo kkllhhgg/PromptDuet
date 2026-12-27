@@ -1714,15 +1714,26 @@
     #buddyStage .petStatus { color:#eedb9a; font-size:12px }
     @media(max-width:780px) {
       #buddyRoom { width:480px }
-      #petPanels { display:block }
-      #petScene { padding:0 14px 14px }
+      #petPanels { display:flex; flex-direction:column; align-items:stretch; padding:0 14px 12px }
+      #petScene { display:contents }
+      #petScene .keepsakes, #roamHelp { order:3 }
+      #petScene .nestTools { margin:8px 0 12px }
+      #petScene small[data-i] { font-size:12px }
+      #petScene #buddyPet { background:#191429 }
+      #buddyLine { margin-top:6px; font-size:14px }
+      #buddyCanvas { max-height:30dvh; object-fit:contain }
       #buddyStage .petDesk, #buddyStage .petIntro { padding:12px 14px }
-      #buddyStage .petDesk { padding-top:0 }
+      #buddyStage .petDesk { padding:0 }
+      #buddyStage .petStats { padding:10px 12px }
       #buddyName { font-size:20px }
       #buddyStage .nestRow { gap:6px }
       #buddyStage button:not(#buddyPet) { font-size:13px; padding:10px }
       #buddyStage #buddyPin, #buddyStage #buddyQuiet { padding:9px 5px }
       #buddyStage #buddyRank { font-size:13px }
+    }
+    @media(max-width:780px) and (min-height:660px) {
+      #petScene #buddyPet { position:sticky; top:0; z-index:2 }
+      #buddyRoom { scroll-padding-top:31dvh }
     }
     #petTabs { padding:4px; background:#100e1e; border-radius:14px }
     #buddyStage #petTabs button { flex:1; background:transparent; padding:8px 4px; color:#c8bfdf; border:0 }

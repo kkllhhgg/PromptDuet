@@ -32,8 +32,9 @@ function installPetArt(tr,get,apply) {
   function edit(e) {
     if (stroke?.id !== e.pointerId) return
     const r=board.getBoundingClientRect()
-    const x=Math.floor((e.clientX-r.left)*16/r.width)
-    const y=Math.floor((e.clientY-r.top)*16/r.height)
+    const cell = v => Math.max(0,Math.min(15,Math.floor(v*16)))
+    const x=cell((e.clientX-r.left)/r.width)
+    const y=cell((e.clientY-r.top)/r.height)
     const from=stroke.last || {x,y}
     const steps=Math.max(1,Math.abs(x-from.x),Math.abs(y-from.y))
     for(let i=1;i<=steps;i++) {
