@@ -13,21 +13,27 @@ function installBuddy() {
     artist,
     frame,
     last = 0,
-    hit = -1000,
+    hit = -Infinity,
     quiet = false
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const walk = Stroll.start()
+  let image, motion = 0
   function tick() {
     if (!room.open && !mini) return
     const now = performance.now()
     const still = quiet || reduced.matches
     if (still || now - last >= 50) {
-      const phase = Math.min(1, (now - hit) / 640)
+      const phase = Math.min(1, (now - hit) / 900)
+      if (!still && phase === 1) Stroll.advance(walk, (now - last) / 1000, state.pace)
+      else walk.walking = false
+      if (!still) motion += Math.min(.1, (now - last) / 1000)
       paintNest(
         mini?.canvas ?? canvas,
         artist,
         Bond.level(state),
-        still ? 0 : now / 1000,
-        still ? 0 : Math.sin(phase * Math.PI) ** 2,
+        still ? 0 : motion,
+        still || phase === 1 ? 0 : Math.sin(phase * Math.PI) ** 2,
+        state, {walk, image},
       )
       last = now
     }
@@ -207,7 +213,17 @@ function installBuddy() {
         )
       }),
   )
-  el('buddyPet').onclick = () => {
+  el('buddyPet').onclick = e => {
+    if (e.detail && !quiet && !reduced.matches) {
+      const rect = (mini?.canvas ?? canvas).getBoundingClientRect()
+      const width = Math.min(rect.width, rect.height * 380 / 240)
+      const x = 190 + 380 * (e.clientX - rect.left - rect.width / 2) / width
+      if (Math.abs(x - walk.x) > 62) {
+        Stroll.call(walk, x)
+        if (!sequence) say(tr('Coming over!', '等我跑过来！'))
+        return
+      }
+    }
     if (sequence) finish()
     const before = play()
     say(
@@ -244,7 +260,7 @@ function installBuddy() {
         artist.name,
         t('buddyHint'),
         tr('Studio', '回工作区'),
-        () => el('buddyPet').click(),
+        event => el('buddyPet').onclick(event),
         () => el('buddyOpen').click(),
         (child) => {
           if (mini?.child === child) {
