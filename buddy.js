@@ -134,7 +134,10 @@ function installBuddy() {
     const previous = state
     action = kind
     state = PetLife.interact(state, kind, Bond.day(), food)
-    if (PetLife.level(state) !== PetLife.level(previous)) refresh(false,artist.light)
+    if (PetLife.level(state) !== PetLife.level(previous)) {
+      refresh(false,artist.light)
+      art()
+    }
     if (remember.checked) persist()
     hit = performance.now()
     stats()
@@ -145,6 +148,7 @@ function installBuddy() {
   const refresh = installCloset(tr, () => state, customize, () => {
     if (sequence) { finish(); hello() }
   })
+  const art = installPetArt(tr, () => state, customize)
   function customize(patch) {
     state = PetLife.validate({...state, ...patch})
     dress()
@@ -165,6 +169,7 @@ function installBuddy() {
     el('buddyName').textContent = state.name.trim() || (state.kind==='custom' ? tr('My buddy','我的伙伴') : artist.name)
     stage.style.setProperty('--tint', artist.light)
     refresh(reset,artist.light)
+    image = art(reset)
   }
   el('petCard').onclick = () => {
     if ((state.name || state.line || image) &&
