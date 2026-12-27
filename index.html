@@ -1736,6 +1736,10 @@
       #buddyRoom { scroll-padding-top:31dvh }
     }
     #petTabs { padding:4px; background:#100e1e; border-radius:14px }
+    #petTour { padding:12px 0; margin-top:12px; border-top:1px dashed #76678b }
+    #petTour canvas { width:min(100%,360px); display:block; margin:6px auto }
+    #petTour strong { font-size:14px; color:var(--tint) }
+    @media(max-width:780px) { #petTour { order:2 } }
     #buddyStage #petTabs button { flex:1; background:transparent; padding:8px 4px; color:#c8bfdf; border:0 }
     #buddyStage #petTabs button[aria-pressed=true] { background:var(--tint); color:#19142b; outline:none }
     #petCloset { display:grid; grid-template-columns:1fr 1fr; gap:10px }
@@ -3631,6 +3635,7 @@
           <button id="buddyQuiet" aria-pressed="false" data-i="buddyQuiet"></button>
           <button id="buddyPin" data-i="buddyPin"></button>
         </div>
+        <div id="petTour"><strong></strong><canvas width="840" height="114" aria-hidden="true"></canvas><small></small></div>
         <div class="keepsakes"><button id="petCard"></button><button id="petRoam"></button></div>
         <small id="roamHelp"></small>
       </div>
@@ -4117,6 +4122,7 @@
   <script src="closet.js"></script>
   <script src="petart.js"></script>
   <script src="roam.js"></script>
+  <script src="tour.js"></script>
   <script src="nest.js"></script>
   <script src="buddy.js"></script>
   <script src="echo.js"></script>

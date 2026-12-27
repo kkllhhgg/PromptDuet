@@ -20,7 +20,7 @@ const PetLife = ((bond) => {
     crown: 5, aurora: 5, velvet: 6, halo: 7,
   }
   function fresh(legacy = bond.fresh()) {
-    return { ...legacy, format, care: 0, done: 0, snack: 0, name: '', line: '', image: '',
+    return { ...legacy, format, care: 0, done: 0, shows: 0, snack: 0, name: '', line: '', image: '',
       color: '', ...Object.fromEntries(Object.entries(options).map(([k, values]) => [k, values[0]])) }
   }
   function today(s, date = bond.day()) {
@@ -37,8 +37,11 @@ const PetLife = ((bond) => {
       if (![0, 1, 2].includes(food)) throw Error('snack')
       next.snack = food
     }
-    if (!(next.done & (1 << i))) next.care++
-    next.done |= 1 << i
+    if (!(next.done & (1 << i))) {
+      next.care++
+      next.done |= 1 << i
+      if (next.done === 7) next.shows++
+    }
     return next
   }
   // Only fixed-size raw RGBA samples, never a path, arbitrary image file or URL.
@@ -48,6 +51,9 @@ const PetLife = ((bond) => {
     if (![care, done, snack].every(Number.isSafeInteger) || done < 0 || done > 7 ||
         snack < 0 || snack > 2 || (snack && !(done & 2))) throw Error('activity')
     const count = actions.filter((_, i) => done & (1 << i)).length
+    if (!Number.isSafeInteger(data.shows) || data.shows < (done === 7 ? 1 : 0) ||
+        data.shows * 3 > care || data.shows > days || care > days*2 + data.shows)
+      throw Error('shows')
     if (care < count || care > count + Math.max(0, days - 1) * 3 || (!days && done)) throw Error('care')
     const rank = level(data)
     for (const [k, values] of Object.entries(options)) {
