@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PromptDuet — Your AI, on vinyl</title>
+  <meta property="og:title" content="PromptDuet — Your AI, on vinyl">
+  <meta property="og:description" content="Turn your daily AI chat rhythm into a 12-second record. Draw or import locally. No uploads.">
+  <meta property="og:image" content="https://kkllhhgg.github.io/PromptDuet/sleeve.png">
+  <meta property="og:image:alt" content="A lavender PromptDuet sleeve and a black record with a pink label">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- style -->
+</head>
+<body>
+<header class="row">
+  <strong class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true">
+    <circle cx="18" cy="18" r="17" fill="#d4fb70"/>
+    <path d="M6 18h5m3-8v16m4-13v10m4-15v20m4-14v8m3-4h2" stroke="#17142d" stroke-width="2.5" stroke-linecap="round" transform="rotate(20 18 18)"/>
+  </svg>PromptDuet</strong>
+  <nav><button id="language"></button><a class="repo" data-i="header"></a></nav>
+</header>
+<main>
+  <section id="studio">
+    <div class="copy">
+      <div class="kicker"><span data-i="edition"></span> / PD—01</div>
+      <h1><span data-i="title"></span><br><em data-i="vinyl"></em></h1>
+      <p data-i="intro"></p>
+    </div>
+    <div class="deck">
+      <div class="row"><b id="track"></b><span>STEREO ✳ 12″</span></div>
+      <button id="record"><canvas id="disc" width="1200" height="1200"></canvas></button>
+      <svg class="arm" viewBox="0 0 100 235" aria-hidden="true">
+        <circle cx="77" cy="25" r="22" fill="#29233b"/><circle cx="77" cy="25" r="17" fill="#71618b"/>
+        <path d="M77 24v136L25 207" fill="none" stroke="#16122b" stroke-width="11"/>
+        <path d="M76 24v135L24 207" fill="none" stroke="#fff9ee" stroke-width="7"/>
+        <circle cx="77" cy="25" r="8" fill="#ded6f2"/>
+        <g transform="rotate(48 24 207)"><rect x="12" y="187" width="24" height="42" rx="4" fill="#19132c"/><rect x="16" y="212" width="16" height="17" rx="2" fill="#ff8f65"/></g>
+      </svg>
+      <div class="transport"><button id="play"></button><div id="meter" aria-hidden="true"></div><output id="time" aria-live="off"></output></div>
+      <audio id="music"></audio><canvas id="art" width="1350" height="1350" hidden></canvas>
+    </div>
+    <div class="controls">
+      <div class="actions">
+        <button class="primary" data-i="import" id="choose"></button>
+        <button data-i="draw" id="pressOpen"></button>
+      </div>
+      <small data-i="privacy"></small>
+      <div class="links">
+        <button id="pair" data-i="pair"></button>
+        <button id="png" data-i="png"></button>
+        <button id="wav" data-i="wav"></button>
+        <button id="reset" data-i="reset" hidden></button>
+      </div>
+      <div id="status" role="status"></div>
+      <a class="repo nudge" data-i="next" hidden></a>
+    </div>
+  </section>
+  <section class="collection" aria-labelledby="collectionTitle">
+    <div class="kicker"><span>SIDE B</span> / FULL STUDIO</div>
+    <h2 id="collectionTitle" data-i="collection"></h2>
+    <p data-i="preview"></p>
+    <div id="sleeves"></div>
+    <div class="cta">
+      <div>
+        <a class="repo primary" data-i="download"></a>
+        <small>github.com/kkllhhgg/PromptDuet</small>
+      </div>
+      <div><strong data-i="formats"></strong><p data-i="star"></p></div>
+    </div>
+  </section>
+</main>
+<dialog id="detail" aria-labelledby="featureName">
+  <div class="row"><strong class="kicker" data-i="peek"></strong><button class="close">×</button></div>
+  <div id="illustration"></div>
+  <h2 id="featureName"></h2>
+  <p id="featureDescription"></p>
+  <small data-i="formats"></small>
+  <a class="repo primary" data-i="download"></a>
+</dialog>
+<dialog id="importRoom" aria-labelledby="importTitle">
+  <div class="row"><h2 id="importTitle" data-i="import"></h2><button class="close">×</button></div>
+  <p data-i="sources"></p><p data-i="local"></p>
+  <input type="file" id="files" accept=".json,.jsonl,.zip" multiple hidden>
+  <button class="primary" id="browse" data-i="browse"></button>
+  <p id="feedback" role="status"></p>
+</dialog>
+<dialog id="friend" aria-labelledby="friendTitle">
+  <div class="row"><h2 id="friendTitle" data-i="pair"></h2><button class="close">×</button></div>
+  <p data-i="caution"></p>
+  <label><span data-i="mine"></span><input id="code" readonly></label>
+  <form id="mix">
+    <label><span data-i="paste"></span><input id="other" required maxlength="40" placeholder="PD1-…"></label>
+    <button class="primary" data-i="combine"></button>
+    <button type="button" id="solo" data-i="solo"></button>
+    <p id="error" role="alert"></p>
+  </form>
+</dialog>
+<!-- drawing -->
+<!-- scripts -->
+</body>
+</html>
