@@ -2,11 +2,13 @@
 
 [![PromptDuet · 把 AI 对话变成唱片，点击进入 12 秒试听](docs/sleeve.png)](https://kkllhhgg.github.io/PromptDuet/)
 
-**[▶ 进入在线工作室](https://kkllhhgg.github.io/PromptDuet/)** · [手绘唱片](https://kkllhhgg.github.io/PromptDuet/#draw) · [测测 AI 人格](https://kkllhhgg.github.io/PromptDuet/#persona) · [挑战两真一假](https://kkllhhgg.github.io/PromptDuet/#challenge) · [年度榜单](https://kkllhhgg.github.io/PromptDuet/#awards)
+**[▶ 在线体验](https://kkllhhgg.github.io/PromptDuet/)** · [手绘唱片](https://kkllhhgg.github.io/PromptDuet/#draw) · 玩法预览 [AI 人格](https://kkllhhgg.github.io/PromptDuet/#persona) / [两真一假](https://kkllhhgg.github.io/PromptDuet/#challenge) / [年度榜单](https://kkllhhgg.github.io/PromptDuet/#awards)
 
 **你和 AI 聊天的节奏，听起来是什么样？** 唱片上的每一秒对应一天中的两个小时。点一下唱片试听，再导入自己的对话记录，听听你的版本。无需注册，文件只在浏览器本地处理。
 
-[**下载 Windows 客户端 (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**下载离线网页版 (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [English](README.md) · [试听示例](docs/duet.wav) · [参与贡献](CONTRIBUTING.md)
+**免费完整版** · [**下载 Windows 客户端 (.exe)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.exe) · [**下载离线网页版 (.html)**](https://github.com/kkllhhgg/PromptDuet/releases/latest/download/PromptDuet.html) · [English](README.md) · [试听示例](docs/duet.wav) · [参与贡献](CONTRIBUTING.md)
+
+在线体验版支持试听、本地导入、手绘、短码合奏和导出封面与 WAV。想测 AI 人格、探索知识宇宙、播放年度故事或领养桌面伙伴？任选上面的离线 HTML 或 Windows 客户端，双击打开即可。在线体验中的记录不会自动转移，需要在完整版重新选择文件。
 
 喜欢这张唱片，可以点 Star 收藏工作室。想收到新版提醒，选择 **Watch → Custom → Releases**。
 
@@ -31,7 +33,7 @@
 
 </details>
 
-打开[两真一假 · 好友挑战](https://kkllhhgg.github.io/PromptDuet/#challenge)，选择至少有 12 条提问记录的年份。复制题面或把题面图发给朋友，等对方回复再揭晓并保存答案图。题目仅依据已有记录，缺失数据可能改变答案。线索可能透露作息，请先预览再分享。
+在下载的完整版中打开「两真一假 · 好友挑战」，选择至少有 12 条提问记录的年份。复制题面或把题面图发给朋友，等对方回复再揭晓并保存答案图。题目仅依据已有记录，缺失数据可能改变答案。线索可能透露作息，请先预览再分享。
 
 ### 我的年度榜单 · v1.2
 
@@ -45,7 +47,7 @@
 
 下载后双击 `PromptDuet.exe`。此启动器未签名。启动器内嵌工作室，使用 Edge 或 Chrome 的独立应用窗口和单独的浏览器配置目录。常规 Windows 10/11 环境无需安装开发工具、运行服务器或登录。也可直接打开离线 HTML。[桌面版指南与构建方法](docs/desktop.md)。
 
-### 第一次试听
+### 在完整版中第一次试听
 
 1. 打开 PromptDuet，点唱片或「试听示例」。两种颜色分别代表你和搭档的声部，切换到「独奏」听听区别。
 2. 点「导入记录」选择导出文件或打开已保存的资料库。切换统计周期，唱片纹路也会更新。「封面 PNG」可保存完整方形封面。
@@ -55,7 +57,7 @@
 
 ![桌面伙伴舞台](docs/buddy-zh.png)
 
-打开在线或离线工作室，选择统计周期，点「桌面伙伴」。乐手由该周期的提问时段决定，换周期后重新打开即可切换。点「桌面小窗」优先尝试画中画，其次使用普通弹窗。请保持工作区页面打开。浏览器拦截小窗时仍能在工作区内互动。
+打开离线 HTML 或 Windows 客户端，选择统计周期，点「桌面伙伴」。乐手由该周期的提问时段决定，换周期后重新打开即可切换。点「桌面小窗」优先尝试画中画，其次使用普通弹窗。请保持工作区页面打开。浏览器拦截小窗时仍能在工作区内互动。
 
 点乐手计入今天的陪伴。「每日回声」会依次亮起四个音符，在数字键盘上按顺序回应，每个本地自然日可获得一颗星。默认关闭音效。安静模式暂停待机动作并静音。八位乐手共享进度，演示模式也计入。累计互动 1、3、7、14、30 天会改变舞台，休息几天不会掉级。
 
@@ -202,5 +204,7 @@ PD1 短码含 12 位十六进制分布和 2 位输入校验值。没有姓名、
 ## 开发与验证
 
 运行 `npm test` 和 `node build.cjs`。浏览器测试可选。用 `npm install --no-save playwright` 安装测试工具，运行 `npx playwright install chromium` 或将 CHROME_PATH 指向本机 Chrome，再运行 `node browser.cjs`。测试输出位于 artifacts 目录。
+
+运行 `node pages.cjs` 单独构建在线体验版，在浏览器打开 `dist/pages/index.html`。运行 `node test/pages-browser.cjs` 检查中英文界面、预览链接和本地导出。
 
 core.js 负责解析和短码，sound.js 生成音频，cover.js 绘制封面，app.js 负责交互。欢迎贡献合成数据测试、无障碍播放改进和原创乐器音色。请附预期结果和验证步骤，请勿上传私人日志。本原型使用 AI 辅助开发，暂选 MIT 许可证。
