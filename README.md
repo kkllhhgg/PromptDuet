@@ -12,6 +12,10 @@ Play, import locally, draw, duet by code and save a cover or WAV in the web samp
 
 Star the repo to find the studio again. For release alerts, choose **Watch → Custom → Releases**.
 
+### Raise a tiny musician · v1.6
+
+Open **Explore → Desk buddy** in the v1.6 offline HTML or Windows build. Share a snack, try a beret and start a seven-stop tour. Reach Lv.4 to draw a companion or bring your own artwork. [Read the care and roaming guide](#a-rooftop-gig-on-your-desk).
+
 ### Draw your day · v1.5
 
 [No export? Draw your own record.](https://kkllhhgg.github.io/PromptDuet/#draw) Start with a preset or clear the canvas. Drag across the 12 bars or tab to a bar and adjust it with the arrow keys. Taller bars represent more activity. Listen, download the cover or WAV, or copy the duet code for a friend to paste under **Add a friend**. The code reveals the shape of the drawing.
@@ -55,13 +59,16 @@ Download and double-click `PromptDuet.exe`. The launcher is unsigned. The launch
 
 ## A rooftop gig on your desk
 
-![The rooftop stage](docs/buddy.png)
+![Laser Bunny in the wardrobe with a tour stamp](docs/pet-en.png)
 
-Open the offline HTML or Windows app. Pick a period and select **Desk buddy**. The performer comes from the timing of your prompts. Reopen after changing periods to meet the new lead. **Mini window** tries picture-in-picture and falls back to a popup. Keep the studio tab open. If the browser blocks the window, you can still play in the studio.
+Open **Explore → Desk buddy** in the v1.6 full studio, or append `#buddy` to the local HTML address. By default, your activity period selects a performer. Pick any of the eight in the wardrobe without changing your AI persona. Set a name, catchphrase, fur, expression, outfit, hat, scenery and pace. **Surprise outfit** mixes unlocked items.
 
-Tap the performer to count today. **Daily echo** flashes four notes. Repeat them on the numbered pads for one star per local day. Sound is optional. Quiet mode pauses idle movement and mutes the notes. All eight performers share progress, including demo play. The stage changes after 1, 3, 7, 14 and 30 active days. Taking time off costs nothing.
-
-**Save progress** lets you opt into browser storage. Only totals and the last interaction and win dates are saved. Uncheck to erase that browser copy. Export `PromptDuet.buddy.json` before moving or replacing the HTML, switching browsers or clearing data. Keep it private. Restoring replaces progress after confirmation.
+- **Day one.** Opt into **Save progress → Remember on this device** or export a save before leaving. Tap your buddy to pet it, or tap the scenery to call it over. Pet, feed and play ball for 14 XP and a tour stamp. Each tour has seven stops. Skipping days costs nothing.
+- **Rewards.** Each local day brings 5 XP for a first interaction, 3 each for petting, feeding and fetch, and 4 plus one star for the first four-note Daily echo win. The maximum is 18 XP per day. All eight characters share progress, including demo play. Quiet mode pauses movement and mutes sound.
+- **Unlocks.** Gain outfits and expressions at 8 XP, colors and scenery at 14, custom art at 22, crown and aurora at 42, velvet at 84 and halo at 168. Do all three care actions on day one and one on day two for Lv.4.
+- **Studio.** Paint on a 16 × 16 grid or open a PNG, JPEG or WebP up to 5 MiB. Transparent backgrounds work best. Choose **Wear art** to replace your one custom design with a 128 × 128 pixel copy. Keep the original artwork. Hats and outfits layer on top while custom eyes and colors stay intact. Unapplied drafts are temporary.
+- **Privacy.** Portraits include level, appearance, nickname and catchphrase. Private saves also contain settings, daily actions, tour progress, stars and last visit and win dates. Earlier saves still load. Confirm before replacing progress. Export `PromptDuet.buddy.json` before moving the app. Uncheck device storage to erase the browser copy.
+- **Desktop.** Keep the studio open for **Mini window**. For [independent roaming on Windows](docs/desktop.md), choose **Windows pet**, then drop the .pet file onto the v1.6 PromptDuet.exe icon. Right-click to pause or exit. Return to the studio to earn XP or export another look.
 
 ## Spin a record on your GitHub profile
 
@@ -162,6 +169,7 @@ Save **Card** for the current chapter (1080 × 1920 PNG), **WAV** for the whole 
 | **v1.3 · Available** | Challenge friends with two truths and one lie about your AI activity. |
 | **v1.4 · Live web** | Play in the browser and link friends directly to a demo. |
 | **v1.5 · Available** | Draw a record from scratch or import DeepSeek conversation trees. |
+| **v1.6 · Local preview** | Pet care, custom characters, seven-stop tours and Windows roaming. |
 
 Plans may change. [Tell us which feature you would come back for](https://github.com/kkllhhgg/PromptDuet/issues) without posting private data.
 
