@@ -1,5 +1,15 @@
 # PromptDuet
 
+## 1.6.0 · Rooftop tour / 屋顶巡演
+
+- Raise a roaming companion through seven levels, collect daily tour stamps, unlock outfits and bring your own artwork. The full studio reads legacy buddy saves. Back up before switching versions. Windows can play exported .pet skins independently.
+- 七级养成、投喂、玩球、巡演集章与换装。Lv.4 起可绘制或导入自定义形象。完整版兼容旧存档，切换版本前请先备份。Windows 客户端支持独立桌面漫游。
+
+## 1.5.1 · Web sampler / 在线体验版
+
+- Keep the core record tools online and preview six more features. Both v1.5.0 downloads remained unchanged.
+- 在线版保留核心唱片玩法，新增六种完整版预览。v1.5.0 的两份离线下载保持不变。
+
 ## 1.5.0 · Draw your day / 手绘唱片
 
 - [Draw a record](https://kkllhhgg.github.io/PromptDuet/#draw) with four presets and twelve editable time slots. Save PNG, WAV or a duet code without importing chats. The importer now recognizes timestamped DeepSeek REQUEST fragments in conversations.json and ZIP exports.
