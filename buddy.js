@@ -77,7 +77,15 @@ function installBuddy() {
   const remember = el('rememberBuddy'),
     result = el('buddyResult'),
     file = el('buddyFile')
-  let initialized = false
+  let initialized = false, dayTimer, lastDate
+  function refreshDay() {
+    const today = Bond.day()
+    if (today !== lastDate && (room.open || mini)) {
+      lastDate = today
+      stats()
+    }
+  }
+  document.addEventListener('visibilitychange',refreshDay)
   function storageError() {
     result.textContent = tr(
       'Storage unavailable. Export a save instead.',
@@ -329,6 +337,7 @@ function installBuddy() {
         () => el('buddyOpen').click(),
         (child) => {
           if (mini?.child === child) {
+            clearInterval(dayTimer)
             mini = null
             clock = window
           }
@@ -350,6 +359,9 @@ function installBuddy() {
   el('buddyOpen').onclick = () => {
     unpin()
     music.pause()
+    clearInterval(dayTimer)
+    lastDate = Bond.day()
+    dayTimer = setInterval(refreshDay,15000)
     if (!initialized) {
       initialized = true
       try {
@@ -372,6 +384,9 @@ function installBuddy() {
   el('buddyClose').onclick = () => room.close()
   room.onclose = () => {
     if (!room.open) finish()
-    if (!room.open && !mini) cancelAnimationFrame(frame)
+    if (!room.open && !mini) {
+      clearInterval(dayTimer)
+      cancelAnimationFrame(frame)
+    }
   }
 }
