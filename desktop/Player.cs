@@ -25,7 +25,17 @@ static class Player {
     [STAThread]
     static int Main(string[] args) {
         bool check = args.Length == 1 && args[0] == "--verify";
+        bool verifyPet = args.Length == 2 && args[0] == "--verify-pet";
         try {
+            if (verifyPet) {
+                Roamer.Verify(args[1]);
+                return 0;
+            }
+            if (args.Length == 1 && args[0].EndsWith(".pet", StringComparison.OrdinalIgnoreCase)) {
+                Application.EnableVisualStyles();
+                using (var companion = new Roamer(args[0])) Application.Run(companion);
+                return 0;
+            }
             string root = check ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "verification")
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PromptDuet");
             Directory.CreateDirectory(root);
@@ -48,8 +58,11 @@ static class Player {
                 Process.Start(new ProcessStartInfo(browser, options) { UseShellExecute = false });
             }
             return 0;
-        } catch (Exception) {
-            if (!check) MessageBox.Show("Could not start the studio. Open PromptDuet.html instead.\n无法启动工作室，请打开离线网页。", "PromptDuet");
+        } catch (Exception error) {
+            if (verifyPet || check) Console.Error.WriteLine(error);
+            if (!check && !verifyPet) MessageBox.Show(args.Length == 1
+                ? "Could not open this pet. Export it again.\n无法打开宠物，请重新导出。"
+                : "Could not start the studio. Open PromptDuet.html instead.\n无法启动工作室，请打开离线网页。", "PromptDuet");
             return 1;
         }
     }

@@ -24,9 +24,11 @@ execFileSync(
     '/codepage:65001',
     '/optimize+',
     '/reference:System.Windows.Forms.dll',
+    '/reference:System.Drawing.dll',
     '/resource:' + path.resolve('dist/PromptDuet.html') + ',Studio',
     '/out:' + exe,
     path.resolve('desktop/Player.cs'),
+    path.resolve('desktop/Roamer.cs'),
   ],
   { stdio: 'inherit' },
 )
@@ -37,3 +39,11 @@ if (!original.equals(fs.readFileSync('dist/verification/Studio.html')))
 const sha = createHash('sha256').update(fs.readFileSync(exe)).digest('hex')
 fs.appendFileSync('dist/SHA256SUMS.txt', sha + '  PromptDuet.exe\n')
 console.log('Embedded offline studio verified', sha)
+if (process.argv.includes('--test-pet')) {
+  const {spawnSync} = require('node:child_process')
+  const args = {windowsHide:true, stdio:'inherit'}
+  execFileSync(exe, ['--verify-pet', path.resolve('artifacts/wardrobe.pet')], args)
+  const invalid = spawnSync(exe, ['--verify-pet', icon], {...args, stdio:'ignore'})
+  if (invalid.status !== 1) throw Error('Unexpected response to malformed pet')
+  console.log('Windows sprite rendering, bounds and invalid file checks passed')
+}
