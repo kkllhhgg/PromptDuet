@@ -5,13 +5,15 @@ let lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 const labels = {
   edition: ['WEB SAMPLER', '在线体验版'],
   header: ['Full studio on GitHub ↗', 'GitHub 完整版 ↗'],
+  starButton: ['Tap ⭐', '点⭐'],
   next: ['Meet your AI persona · Free on GitHub ↗', '测测 AI 人格 · 去 GitHub 获取完整版 ↗'],
   collection: ['Flip the record.', '翻到 B 面，听见更多。'],
   preview: ['Preview six tracks from the free full studio. Once downloaded, import your chats again to make them yours.', '点开下方封套，预览完整版的六种玩法。下载后重新导入记录，就能生成你自己的结果。'],
   peek: ['FULL STUDIO · PREVIEW', '完整版 · 玩法预览'],
   download: ['Get the free studio on GitHub ↗', '去 GitHub 免费下载完整版 ↗'],
   formats: ['Choose the offline HTML or Windows app in the README.', '在仓库首页选择离线 HTML 或 Windows 客户端，双击打开。'],
-  star: ['Enjoyed the record? Give PromptDuet a Star to find it again.', '喜欢这张唱片？欢迎点个 Star 收藏 PromptDuet。'],
+  starHint: ['Give PromptDuet a ⭐ on GitHub (opens a new tab)', '去 GitHub 点⭐收藏 PromptDuet（新标签页打开）'],
+  star: ['Enjoyed the record? Give PromptDuet a ⭐ to find it again.', '喜欢这张唱片？欢迎点⭐收藏 PromptDuet。'],
   title: ['Your AI chats,', '把 AI 对话'],
   vinyl: ['on vinyl.', '变成唱片。'],
   intro: ['Each second plays two hours of your chat activity. Hear the demo, then make your own 12-second mix.', '把一天浓缩成 12 秒，每秒对应两小时的提问节奏。先听听示例，再做一张自己的。'],
@@ -186,6 +188,9 @@ el('files').onchange = async e => {
 function translate() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
   el('language').textContent = lang === 'zh' ? 'EN' : '中文'
+  el('githubStar').title = t('starHint')
+  el('githubStar').setAttribute('aria-label', t('starHint'))
+  el('fullStudio').setAttribute('aria-label', t('header'))
   document.querySelectorAll('[data-i]').forEach(node => node.textContent = t(node.dataset.i))
   document.querySelectorAll('.close').forEach(btn => btn.setAttribute('aria-label', t('close')))
   showSleeves()
