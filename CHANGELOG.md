@@ -1,5 +1,10 @@
 # PromptDuet
 
+## 1.6.1 · GitHub shortcut / GitHub 快捷入口
+
+- The header’s **Tap ⭐** button opens PromptDuet on GitHub in a new tab. Choose whether to add a ⭐ there.
+- 在线体验页、离线 HTML 和 Windows 版新增顶部「点⭐」按钮。点击打开 GitHub 仓库，是否收藏由你决定。
+
 ## 1.6.0 · Rooftop tour / 屋顶巡演
 
 - Raise a roaming companion through seven levels, collect daily tour stamps, unlock outfits and bring your own artwork. The full studio reads legacy buddy saves. Back up before switching versions. Windows can play exported .pet skins independently.

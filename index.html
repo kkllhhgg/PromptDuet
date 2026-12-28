@@ -3058,21 +3058,49 @@
       border-radius: 99px;
       white-space: nowrap;
     }
-    #studioCredit a:before {
-      content: '☆';
-      color: #e1fe89;
-      font-size: 19px;
-      line-height: 1;
+    #githubStar {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      padding: 0 13px;
+      color: #ffe499;
+      white-space: nowrap;
+      height: 38px;
+      border: 1px solid #ffd36b80;
+      border-radius: 99px;
+      background: #ffcd4714;
+      font: 650 15px/1 system-ui, sans-serif;
+      text-decoration: none;
+    }
+    #githubStar:hover, #githubStar:focus-visible {
+      background: #ffcd472b;
+      border-color: #ffd36b;
+      box-shadow: 0 0 16px #ffcd4730;
+    }
+    #githubStar:focus-visible, #studioCredit a:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+    @media (max-width: 545px) {
+      #githubStar { padding: 0 7px; height: 32px; font-size: 13px }
+      header nav { gap: 8px }
+    }
+    @media (max-width: 395px) {
+      header nav { gap: 5px }
+      header .brand svg { display: none }
+      #githubStar { padding: 0 5px; font-size: 12px }
+    }
+    @media (max-width: 350px) {
+      header #import { padding-inline: 5px }
+      header .brand { font-size: 14px }
+      header #lang { font-size: 11px }
+      #githubStar { padding: 0 4px }
     }
     #studioCredit.heard a,
     #studioCredit a:hover {
       background: #e1fe89;
       color: #20172f;
       border-color: transparent;
-    }
-    #studioCredit.heard a:before,
-    #studioCredit a:hover:before {
-      color: #20172f;
     }
     #studioCredit:not(.heard) .liked,
     #studioCredit.heard .private {
@@ -3404,8 +3432,9 @@
           <path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 2v2" /></svg
         ><span data-i="guide"></span>
       </button>
-      <button id="lang" data-i="lang"></button
-      ><button class="hot" id="import" data-i="load"></button>
+      <button id="lang" data-i="lang"></button>
+      <a id="githubStar" href="https://github.com/kkllhhgg/PromptDuet" target="_blank" rel="noopener noreferrer" data-i="starButton">点⭐</a>
+      <button class="hot" id="import" data-i="load"></button>
     </nav>
   </header>
   <main id="studio">

@@ -19,8 +19,29 @@ button:disabled { cursor:default; opacity:.45 }
 header { padding:21px 0; border-bottom:1px solid #ffffff25 }
 .brand { gap:8px; font-size:24px; letter-spacing:-1.1px }
 nav > * { padding:8px 17px; font-size:14px }
-#language { border:0; padding-inline:6px }
+#language { border:0; padding-inline:6px; white-space:nowrap }
 .repo { color:var(--lime) }
+#githubStar {
+  display:inline-grid; place-items:center; flex:none; padding:0 13px; height:38px;
+  border:1px solid #ffd36b80; border-radius:99px; background:#ffcd4714;
+  color:#ffe499; white-space:nowrap; font:650 15px/1 system-ui,sans-serif;
+}
+#githubStar:hover, #githubStar:focus-visible {
+  background:#ffcd472b; border-color:#ffd36b; box-shadow:0 0 16px #ffcd4730;
+}
+#fullStudio { white-space:nowrap }
+#fullStudio span:last-child { display:none }
+@media(max-width:540px) {
+  #githubStar { padding:0 7px; height:32px; font-size:13px }
+}
+@media(max-width:435px) {
+  :lang(en) #fullStudio span:first-child { display:none }
+  :lang(en) #fullStudio span:last-child { display:inline }
+}
+@media(max-width:389px) {
+  #fullStudio span:first-child { display:none }
+  #fullStudio span:last-child { display:inline }
+}
 #studio {
   display:grid; grid-template-columns:1.1fr 1fr; column-gap:5%;
   padding:clamp(48px,5.5vw,80px) 0; align-items:center;
@@ -86,7 +107,7 @@ dialog p:empty { margin:0 }
   .actions button { font-size:14px; padding:11px 15px }
   .links { margin-top:8px }
 }
-@media(max-width:540px) {
+@media(max-width:590px) {
   header { padding:16px 0 }
   .brand { font-size:18px; gap:4px }
   .brand svg { width:24px }

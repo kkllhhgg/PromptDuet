@@ -16,10 +16,11 @@ async function run() {
       page.on('pageerror', e => issues.push(e.message))
       page.on('request', r => { if (/^https?:/.test(r.url())) issues.push(r.url()) })
       await page.goto(url)
+      await require('./star-browser.cjs')(page, '#language')
       assert.equal(await page.getAttribute('html', 'lang'), locale.slice(0, 2) === 'zh' ? locale : 'en')
-      assert.equal(await page.getAttribute('nav a', 'href'), repo)
+      assert.equal(await page.getAttribute('#fullStudio', 'href'), repo)
       const links = page.locator('a')
-      assert.equal(await links.count(), 5)
+      assert.equal(await links.count(), 6)
       for (const link of await links.all()) {
         assert.equal(await link.getAttribute('href'), repo)
         assert.equal(await link.getAttribute('target'), '_blank')

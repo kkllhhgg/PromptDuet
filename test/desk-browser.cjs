@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict')
 module.exports = async (p) => {
+  await require('./star-browser.cjs')(p, '#lang')
   const repo = p.locator('#studioCredit a')
   assert.equal(await repo.getAttribute('href'), 'https://github.com/kkllhhgg/PromptDuet')
   assert.equal(await repo.getAttribute('rel'), 'noopener noreferrer')
@@ -15,7 +16,7 @@ module.exports = async (p) => {
     audio.currentTime = 7
   })
   await p.waitForSelector('#studioCredit .liked')
-  assert.equal(await repo.textContent(), 'Star on GitHub')
+  assert.equal(await repo.textContent(), 'Tap ⭐ on GitHub')
   await p.click('#play')
   await p.waitForSelector('#deck:not(.spinning)')
   await p.click('#spin')
