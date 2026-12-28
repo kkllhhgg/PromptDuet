@@ -33,8 +33,29 @@ button:disabled { cursor:default; opacity:.45 }
 header { padding:21px 0; border-bottom:1px solid #ffffff25 }
 .brand { gap:8px; font-size:24px; letter-spacing:-1.1px }
 nav > * { padding:8px 17px; font-size:14px }
-#language { border:0; padding-inline:6px }
+#language { border:0; padding-inline:6px; white-space:nowrap }
 .repo { color:var(--lime) }
+#githubStar {
+  display:inline-grid; place-items:center; flex:none; padding:0 13px; height:38px;
+  border:1px solid #ffd36b80; border-radius:99px; background:#ffcd4714;
+  color:#ffe499; white-space:nowrap; font:650 15px/1 system-ui,sans-serif;
+}
+#githubStar:hover, #githubStar:focus-visible {
+  background:#ffcd472b; border-color:#ffd36b; box-shadow:0 0 16px #ffcd4730;
+}
+#fullStudio { white-space:nowrap }
+#fullStudio span:last-child { display:none }
+@media(max-width:540px) {
+  #githubStar { padding:0 7px; height:32px; font-size:13px }
+}
+@media(max-width:435px) {
+  :lang(en) #fullStudio span:first-child { display:none }
+  :lang(en) #fullStudio span:last-child { display:inline }
+}
+@media(max-width:389px) {
+  #fullStudio span:first-child { display:none }
+  #fullStudio span:last-child { display:inline }
+}
 #studio {
   display:grid; grid-template-columns:1.1fr 1fr; column-gap:5%;
   padding:clamp(48px,5.5vw,80px) 0; align-items:center;
@@ -100,7 +121,7 @@ dialog p:empty { margin:0 }
   .actions button { font-size:14px; padding:11px 15px }
   .links { margin-top:8px }
 }
-@media(max-width:540px) {
+@media(max-width:590px) {
   header { padding:16px 0 }
   .brand { font-size:18px; gap:4px }
   .brand svg { width:24px }
@@ -369,7 +390,11 @@ dialog p:empty { margin:0 }
     <circle cx="18" cy="18" r="17" fill="#d4fb70"/>
     <path d="M6 18h5m3-8v16m4-13v10m4-15v20m4-14v8m3-4h2" stroke="#17142d" stroke-width="2.5" stroke-linecap="round" transform="rotate(20 18 18)"/>
   </svg>PromptDuet</strong>
-  <nav><button id="language"></button><a class="repo" data-i="header"></a></nav>
+  <nav>
+    <button id="language"></button>
+    <a class="repo" id="githubStar" data-i="starButton">点⭐</a>
+    <a class="repo" id="fullStudio"><span data-i="header"></span><span>GitHub ↗</span></a>
+  </nav>
 </header>
 <main>
   <section id="studio">
@@ -1466,13 +1491,15 @@ let lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 const labels = {
   edition: ['WEB SAMPLER', '在线体验版'],
   header: ['Full studio on GitHub ↗', 'GitHub 完整版 ↗'],
+  starButton: ['Tap ⭐', '点⭐'],
   next: ['Meet your AI persona · Free on GitHub ↗', '测测 AI 人格 · 去 GitHub 获取完整版 ↗'],
   collection: ['Flip the record.', '翻到 B 面，听见更多。'],
   preview: ['Preview six tracks from the free full studio. Once downloaded, import your chats again to make them yours.', '点开下方封套，预览完整版的六种玩法。下载后重新导入记录，就能生成你自己的结果。'],
   peek: ['FULL STUDIO · PREVIEW', '完整版 · 玩法预览'],
   download: ['Get the free studio on GitHub ↗', '去 GitHub 免费下载完整版 ↗'],
   formats: ['Choose the offline HTML or Windows app in the README.', '在仓库首页选择离线 HTML 或 Windows 客户端，双击打开。'],
-  star: ['Enjoyed the record? Give PromptDuet a Star to find it again.', '喜欢这张唱片？欢迎点个 Star 收藏 PromptDuet。'],
+  starHint: ['Give PromptDuet a ⭐ on GitHub (opens a new tab)', '去 GitHub 点⭐收藏 PromptDuet（新标签页打开）'],
+  star: ['Enjoyed the record? Give PromptDuet a ⭐ to find it again.', '喜欢这张唱片？欢迎点⭐收藏 PromptDuet。'],
   title: ['Your AI chats,', '把 AI 对话'],
   vinyl: ['on vinyl.', '变成唱片。'],
   intro: ['Each second plays two hours of your chat activity. Hear the demo, then make your own 12-second mix.', '把一天浓缩成 12 秒，每秒对应两小时的提问节奏。先听听示例，再做一张自己的。'],
@@ -1647,6 +1674,9 @@ el('files').onchange = async e => {
 function translate() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
   el('language').textContent = lang === 'zh' ? 'EN' : '中文'
+  el('githubStar').title = t('starHint')
+  el('githubStar').setAttribute('aria-label', t('starHint'))
+  el('fullStudio').setAttribute('aria-label', t('header'))
   document.querySelectorAll('[data-i]').forEach(node => node.textContent = t(node.dataset.i))
   document.querySelectorAll('.close').forEach(btn => btn.setAttribute('aria-label', t('close')))
   showSleeves()
